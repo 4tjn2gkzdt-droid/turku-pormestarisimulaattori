@@ -43,25 +43,25 @@ const TOPICS = [
      facts:['Investointimenot: 309 milj. € (2027), 338 (2028), 274 (2029) ja 280 milj. € (2030). Yhteensä 1 200,7 milj. €. (s. 44–45, 48)','Infrainvestoinnit 2027: 196,7 milj. €, josta hankekokonaisuudet 124,2 milj. € ja korjausvelkaa alentavat 18,5 milj. €. (s. 86)','Merkittäviä hankkeita ovat Turun Tiedepuiston hankekokonaisuus Kupittaalla, sataman yhteisterminaalin edellyttämä infra ja joukkoliikennekäytävä, johon sisältyy Tuomiokirkkosillan remontti. Kaava-alueista mainitaan Karhunaukio, Pihlajaniemi, Vaasanpuisto, Harkkionmäki ja Särkilahti. (s. 46–47)','Lisäksi yhtiömuotoisia tilahankkeita on noin 454,4 milj. € ja pitkiä vuokrakohteita noin 137,1 milj. €. Ne eivät ole kaupungin omassa investointiosassa, vaan niiden kustannus maksetaan vuokrina. (s. 47)'],
      src:'Lähde: '+TA+'.' },
    cards:[
-    { id:'i1', t:'Lykkää isot tilahankkeet, joiden toteutustapaa ei ole päätetty, vuoden 2030 yli', y:[0,0,0,0], inv:[8,59,115.75,120.6], conf:1, src:'ta', hit:'lapset',
+    { id:'i1', life:40, t:'Lykkää isot tilahankkeet, joiden toteutustapaa ei ole päätetty, vuoden 2030 yli', y:[0,0,0,0], inv:[8,59,115.75,120.6], conf:1, src:'ta', hit:'lapset',
       talous:'Talousarviossa on rivi "Suunnitellut hankkeet > 3 M€ (toteutusmuotoa ei ole päätetty)": 8,0 milj. € (2027), 59,0 (2028), 115,75 (2029) ja 120,6 milj. € (2030). Yhteensä 303,35 milj. €. Lykkäys pienentää lainanottoa saman verran. Tulos paranee vain korkojen kautta, koska poistot alkavat vasta, kun rakennus valmistuu. Pelin laskelma käyttää talousarvion 3,0 %:n korko-oletusta.',
       ihmiset:'Rivillä on tilahankkeita, eli kouluja, päiväkoteja ja muita palvelutiloja. Talousarvion mukaan asukasmäärä kasvaa 212 481:stä (2026) 224 897:ään (2030). Jos tiloja ei rakenneta, kasvava asukasmäärä on palveltava nykyisissä tai vuokratiloissa.',
       aika:'Lykkäys ei poista tarvetta. Rakennus valmistuu myöhemmin, ja sen hinta voi nousta tai laskea. Velka siirtyy vuoden 2030 jälkeiseen aikaan, jota peli ei tältä osin laske.',
       laki:'Kunnan on järjestettävä esimerkiksi perusopetus (perusopetuslaki 628/1998) ja varhaiskasvatus (varhaiskasvatuslaki 540/2018). Laki ei määrää, omistaako kunta tilat itse vai vuokraako ne.',
       esim:'Raisio linjasi talousarviokehyksessään 2027, että investoinnit tehdään ilman uutta velkaantumista ja lainamäärän kasvu taittuu vuodesta 2030 alkaen. (Raision kaupunki, talousarviokehys 2027, 22.4.2026)',
       lahde:TA+', s. 86 (Tilainvestoinnit, Kh/Tilaomaisuus 1603).' },
-    { id:'i2', t:'Karsi neljännes infran hankekokonaisuuksista vuosina 2027–2028', y:[0,0,0,0], inv:[31.04,27.21,0,0], conf:2, src:'calc', hit:'tuleva',
+    { id:'i2', life:20, t:'Karsi neljännes infran hankekokonaisuuksista vuosina 2027–2028', y:[0,0,0,0], inv:[31.04,27.21,0,0], conf:2, src:'calc', hit:'tuleva',
       talous:'Hankekokonaisuuksiin on varattu 124,17 milj. € (2027) ja 108,86 milj. € (2028). Neljännes niistä on 31,0 ja 27,2 milj. €. Neljännes on pelin oma valinta; kaupunki ei ole esittänyt tällaista leikkausta.',
       ihmiset:'Hankekokonaisuudet ovat isoja kokonaisuuksia, kuten Kupittaan Tiedepuisto ja joukkoliikennekäytävä. Leikkaus viivästyttää niitä.',
       aika:'Jos uusien alueiden kunnallistekniikka viivästyy, myös tontinmyynti, asuntorakentaminen ja niistä tulevat verotulot voivat viivästyä. Tätä vaikutusta ei ole laskettu, joten se on epävarma.',
       laki:'Osa hankkeista on sidottu sopimuksiin, kuten MAL-hankkeena mainittu joukkoliikennekäytävä. Sopimusten ehdot pitää tarkistaa ennen leikkausta.',
       lahde:TA+', s. 86 (Infrainvestoinnit). Neljänneksen leikkaus on pelin laskelma.' },
-    { id:'i3', t:'Puolita korjausvelkaa alentavat infrainvestoinnit', group:'korj', y:[0,0,0,0], inv:[9.26,8.25,9.65,9.70], conf:2, src:'calc', hit:'kaikki',
+    { id:'i3', life:20, t:'Puolita korjausvelkaa alentavat infrainvestoinnit', group:'korj', y:[0,0,0,0], inv:[9.26,8.25,9.65,9.70], conf:2, src:'calc', hit:'kaikki',
       talous:'Korjausvelkaa alentaviin infrainvestointeihin on varattu 18,5 milj. € (2027), 16,5 (2028), 19,3 (2029) ja 19,4 milj. € (2030). Puolet niistä on yhteensä 36,9 milj. €.',
       ihmiset:'Korjausvelka tarkoittaa katuja, siltoja ja muuta infraa, jonka kunto heikkenee. Se näkyy arjessa esimerkiksi katujen kunnossa.',
       aika:'Korjaamatta jätetty kohde voi tulla myöhemmin kalliimmaksi. Peli ei laske tätä, joten pitkän aikavälin vaikutus on epävarma.',
       lahde:TA+', s. 86 (Infrainvestoinnit, rivi Korjausvelkaa alentavat).' },
-    { id:'i5', t:'Lisää korjausvelan vähentämiseen 10 milj. € vuodessa', group:'korj', y:[0,0,0,0], inv:[-10,-10,-10,-10], conf:1, src:'own', hit:'kaikki',
+    { id:'i5', life:20, t:'Lisää korjausvelan vähentämiseen 10 milj. € vuodessa', group:'korj', y:[0,0,0,0], inv:[-10,-10,-10,-10], conf:1, src:'own', hit:'kaikki',
       talous:'Korjausvelkaa alentaviin infrainvestointeihin on varattu 18,5–19,4 milj. € vuodessa. Lisäys 10 milj. € on pelaajan valinta ja otetaan velaksi.',
       ihmiset:'Kadut, sillat ja muu infra kunnostuvat nopeammin.',
       aika:'Peli ei laske, paljonko myöhempiä korjauksia tämä säästää. Hyöty on epävarma ja tulee vasta pitkällä aikavälillä.',
@@ -274,7 +274,7 @@ const TOPICS = [
 
 // Veroprosentin kortit: tekstit muodostetaan muutoksesta d (prosenttiyksikköä).
 const TAXBASE = { rate:7.1, yield:[354.913,371.621,390.087,401.790] }; // kunnan tulovero 2027–2030, s. 44
-TOPICS.find(t=>t.id==='vero').cards.forEach(c=>{
+TOPICS.find(t=>t.id==='vero').cards.filter(c=>c.slide==='ktax').forEach(c=>{
   const k=c.d/TAXBASE.rate; c.y=TAXBASE.yield.map(v=>Math.round(v*k*100)/100); c.pay=c.d;
   const up=c.d>0, a=Math.abs(c.d).toString().replace('.',','), e=(TAXBASE.yield[0]/TAXBASE.rate*Math.abs(c.d)).toFixed(1).replace('.',',');
   c.t=(up?'Nosta':'Laske')+' tuloveroprosenttia '+a+' prosenttiyksikköä';
@@ -286,7 +286,7 @@ TOPICS.find(t=>t.id==='vero').cards.forEach(c=>{
   c.lahde=TA+', s. 40 ja 44 (verotulot). Prosenttiyksikön tuotto on pelin laskelma: tulovero jaettuna veroprosentilla.';
 });
 // Huom. veroprosenttimuutos 2027: korjataan alkamaan 2028, koska vuoden 2027 prosentti on jo ilmoitettu.
-TOPICS.find(t=>t.id==='vero').cards.forEach(c=>{ c.y[0]=0; });
+TOPICS.find(t=>t.id==='vero').cards.filter(c=>c.slide==='ktax').forEach(c=>{ c.y[0]=0; });
 
 const SLIDES = { ktax:{ title:'Tuloveroprosentti', lead:'Valitse taso. Vasemmalla kevennykset, oikealla korotukset. Muutos tulee voimaan vuodesta 2028, koska vuoden 2027 prosentti on jo päätetty.', lo:'Kevennä', hi:'Nosta', zero:'Ennallaan: 7,10 %', zeroTxt:'Tuloveroprosentti pysyy 7,1:ssä, kuten talousarviossa.', n:6 } };
 const PAYS = [2000,3000,4000,6000];
