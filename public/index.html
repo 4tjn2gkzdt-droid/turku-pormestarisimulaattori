@@ -574,6 +574,8 @@ table.pay td.r{padding-left:8px}
     <p><b>Lähteet</b></p>
     <ul class="plain" id="srcList"></ul>
     <p>Peli ei ole Turun kaupungin tuottama eikä ota kantaa siihen, mitä pitäisi valita. Apurit ovat keksittyjä hahmoja.</p>
+    <p>Avoin lähdekoodi: ohjelmakoodi MIT-lisenssillä, tekstit ja kuvat CC BY 4.0 -lisenssillä. Peliä saa käyttää, upottaa ja kehittää vapaasti, kun lähde mainitaan. Kävijälaskuri tallentaa vain avauskertojen määrän päivittäin, ei evästeitä eikä henkilötietoja.</p>
+    <p><a href="https://github.com/4tjn2gkzdt-droid/turku-pormestarisimulaattori" target="_blank" rel="noopener">Lähdekoodi, upotusohje ja laskentamenetelmät GitHubissa</a></p>
   </footer>
 </main>
 <div class="scene" id="scene" hidden><div class="scene-in"><div id="scIcon" class="sc-icon"></div><span class="stamp" id="scStamp"></span><div class="bar"></div><h2 id="scTitle"></h2><p id="scText"></p><button class="btn" type="button" id="scBtn">Jatka</button></div></div>
@@ -855,8 +857,13 @@ function scene(key,then){
   $('scIcon').innerHTML=stage(key,s); $('scStamp').textContent=s.stamp; $('scTitle').textContent=s.title; $('scText').textContent=s.text;
   $('scene').hidden=false; $('scBtn').onclick=()=>{ $('scene').hidden=true; then(); }; $('scBtn').focus();
 }
+// Kävijälaskuri: lähettää vain tapahtuman nimen (avaus, pelaa, yhteenveto). Ei evästeitä eikä henkilötietoja.
+let HIT_SUM=false;
+function hit(e){ try{ if(!/^https?:$/.test(location.protocol)) return; fetch('/api/hit?e='+e,{method:'POST',keepalive:true}).catch(()=>{}); }catch(_){} }
+hit('avaus');
 function go(n){
   const f=()=>{ S.step=n; render(); window.scrollTo({top:0,behavior:'auto'}); };
+  if(n===SUM()&&!HIT_SUM){ HIT_SUM=true; hit('yhteenveto'); }
   if(n>=1&&n<=N()) return scene(TL()[n-1].id,f);
   if(n===SUM()&&S.step!==SUM()) return scene('call',f);
   f();
@@ -888,7 +895,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.open){ const id=b.dataset.open; S.open[id]=S.open[id]?null:'talous'; return render(); }
   if(b.dataset.view){ const [id,v]=b.dataset.view.split(':'); S.open[id]=v; return render(); }
   if(b.dataset.lang) return setLang(b.dataset.lang);
-  if(b.id==='playBtn'){ document.body.classList.remove('is-title'); window.scrollTo({top:0,behavior:'auto'}); return; }
+  if(b.id==='playBtn'){ hit('pelaa'); document.body.classList.remove('is-title'); window.scrollTo({top:0,behavior:'auto'}); return; }
   if(b.id==='introBtn'){ document.body.classList.remove('is-intro'); window.scrollTo({top:0,behavior:'auto'}); return; }
   if(b.id==='startBtn') return go(1);
   if(b.id==='prevBtn') return go(S.step-1);
