@@ -32,7 +32,14 @@ const SOURCES = [
  ['Turun kaupunki: ajankohtaiskatsaus järjestöille 9.6.2026', 'https://www.turku.fi/sites/default/files/document/infotilaisuus-jarjestoille-9.6.2026-ajankohtaiskatsaus.pdf', 'Väestöennuste 2024–2045.'],
  ['Työmarkkinatori: Varsinais-Suomen työllisyyskatsaus toukokuu 2026', 'https://tyomarkkinatori.fi/en/regional-news/varsinais-suomen_tyottomyys_laski_kausivaihtelun_mukaan_toukokuussa?a=7052', 'Turun työttömyysaste 14,5 %.'],
  ['VM: Kunnan peruspalvelujen valtionosuus 2027, lopullinen laskelma (joulukuu 2026, Excel)', 'https://vm.fi/valtionosuuslaskelmia', 'Turun valtionosuus, sote-erät, tasaus ja ikäryhmähinnat.'],
- ['Turun asukasbudjetti 2026–2027', 'https://asukasbudjetti.turku.fi/processes/budjetti-2026/f/14/budgets/30/projects', 'Asukasbudjetti 3 milj. €.']
+ ['Turun asukasbudjetti 2026–2027', 'https://asukasbudjetti.turku.fi/processes/budjetti-2026/f/14/budgets/30/projects', 'Asukasbudjetti 3 milj. €.'],
+ ['Naantalin kaupunki: tiedote talousarviosta 2027 (STT)', 'https://www.sttinfo.fi/tiedote/72433753/naantalin-kuntatalous-pohjaa-koko-maan-talouden-kasvunakymiin?lang=fi', 'Naantalin tuloveroprosentti 6,4 vuonna 2027.'],
+ ['Helsingin kaupunki: pormestarin talousarvioehdotus 2027 (tiedotustilaisuus 19.10.2026)', 'https://www.hel.fi/fi/uutiset/pormestari-sazonovin-ehdotus-helsingin-talousarvioksi-vuodelle-2027-parempaa-lukutaitoa-nopeampaa', 'Helsingin tuloveroprosentti 5,3 vuonna 2027.'],
+ ['Helsingin kaupunki: Kaupunginvaltuusto hyväksyi Helsingin veroprosentit vuodelle 2027 (4.11.2026)', 'https://www.hel.fi/fi/uutiset/kaupunginvaltuusto-hyvaksyi-helsingin-veroprosentit-vuodelle-2027', 'Helsingin kiinteistöveroprosentit 2027.'],
+ ['Helsingin kaupunki: Kuutoskaupunkien palvelut ovat laajassa käytössä (kuutoskaupunkivertailu)', 'https://www.hel.fi/fi/uutiset/kuutoskaupunkien-palvelut-ovat-laajassa-kaytossa-uutta-vertailutietoa-julkaistu', 'Kirjasto- ja uimahallikäynnit kuutoskaupungeissa 2025.'],
+ ['Raision kaupunki: talousarviokehys 2027 (22.4.2026)', 'https://julkaisut.raisio.fi/dynasty10/kokous/2026701-6-56088.PDF', 'Investoinnit ilman uutta velkaantumista.'],
+ ['Taloustaito: Kunnallisvero nousee 29 kunnassa (18.11.2026)', 'https://www.taloustaito.fi/Vero/kunnallisvero-nousee-29-kunnassa--suurin-korotus-koski-tlssa/', 'Veroprosentit 2027 ja korottajat.'],
+ ['Verohallinto: kiinteistön arvo ja kiinteistöveroprosentit', 'https://vero.fi/henkiloasiakkaat/omaisuus/kiinteistovero/kiinteiston-arvo-ja-kiinteistoveroprosentit/', 'Kiinteistöveroprosenttien ala- ja ylärajat.']
 ];
 
 const TOPICS = [
@@ -309,16 +316,16 @@ const OVERLAPS = [
 ];
 
 const ADVISORS = [
- { id:'kam', name:'Kamreeri', role:'Laskee, riittääkö', line:'Velkajarrulinja', color:'#6d5a9c',
+ { id:'kam', cost:'Koulu- ja päiväkotihankkeet viivästyvät, vaikka kaupunki kasvaa. Korjausvelka kasvaa, kun infran korjauksia ja tilojen kunnossapitoa karsitaan. Lasten palveluilta ja työllisyyspalveluilta vaaditaan tehostusta. Tulovero nousee 0,25 prosenttiyksikköä.', who:'Lapsiperheet, työnhakijat, kaikki tuloveron maksajat sekä ne, jotka käyttävät katuja ja tiloja myöhemmin.', name:'Kamreeri', role:'Laskee, riittääkö', line:'Velkajarrulinja', color:'#6d5a9c',
    pitch:'Ensin velka kuriin: lykätään avoimet tilahankkeet, puolitetaan korjausinvestoinnit ja pieni veronkorotus päälle. Palveluihin vain maltillinen tehostus.',
    picks:['i1','i3','b3','c2','k4','f2','o3','v3'] },
- { id:'rak', name:'Työmaapäällikkö', role:'Rakentaa kasvua', line:'Kasvulinja', color:'#b3401c',
+ { id:'rak', cost:'Tulovero nousee 0,5 prosenttiyksikköä ja kiinteistövero 10 %. Maanvuokrat nousevat, ja konserniyhtiöiltä vaaditaan suurempia osinkoja. Maata myydään enemmän, joten tulevia maanvuokria jää saamatta. Velkaa otetaan 40 milj. € enemmän korjausvelan purkamiseen.', who:'Kaikki tuloveron maksajat, kiinteistöjen omistajat ja vuokralaiset, vuokratonteilla asuvat ja yritykset sekä konserniyhtiöiden asiakkaat.', name:'Työmaapäällikkö', role:'Rakentaa kasvua', line:'Kasvulinja', color:'#b3401c',
    pitch:'Kasvava kaupunki tarvitsee rakentamista. Investoinnit pidetään, maata myydään enemmän ja korjausvelkaa puretaan. Lasku maksetaan veronkorotuksella.',
    picks:['i4','i5','c3','f4','o1','v4','p1'] },
- { id:'ope', name:'Luokanopettaja', role:'Kertoo, missä leikkaus näkyy', line:'Palvelulinja', color:'#3f8f8a',
+ { id:'ope', cost:'Tulovero nousee 0,5 prosenttiyksikköä. Isoja infrahankkeita, kuten Kupittaan Tiedepuistoa ja joukkoliikennekäytävää, karsitaan ja ne viivästyvät. Konserniyhtiöiltä vaaditaan suurempia osinkoja.', who:'Kaikki tuloveron maksajat, joukkoliikenteen ja uusien alueiden käyttäjät sekä konserniyhtiöiden asiakkaat.', name:'Luokanopettaja', role:'Kertoo, missä leikkaus näkyy', line:'Palvelulinja', color:'#3f8f8a',
    pitch:'Kouluihin ja päiväkoteihin ei kosketa, vaan niihin lisätään. Säästö haetaan isoista hankkeista ja veroista.',
    picks:['i2','b5','b8','c3','k6','o1','v4'] },
- { id:'opi', name:'Opiskelija', role:'Muistuttaa, kuka maksaa velan', line:'Sukupolvilinja', color:'#1f4fa3',
+ { id:'opi', cost:'Koulu- ja päiväkotihankkeet sekä isot infrahankkeet viivästyvät. Maata ja kiinteistöjä myydään, joten tulevia vuokratuloja jää saamatta. Työllisyyden edistämisen lisäraha perutaan. Fölin lipputuloja kasvatetaan, ja tulovero nousee 0,25 prosenttiyksikköä ja kiinteistövero 10 %.', who:'Lapsiperheet, työnhakijat, bussimatkustajat, kaikki tuloveron maksajat sekä kiinteistöjen omistajat ja vuokralaiset.', name:'Opiskelija', role:'Muistuttaa, kuka maksaa velan', line:'Sukupolvilinja', color:'#1f4fa3',
    pitch:'Velka on minun laskuni vuonna 2040. Investointeja karsitaan, myös avoimia koulu- ja päiväkotihankkeita lykätään, maata myydään ja veroa nostetaan vähän. Opetuksen käyttömenoista ei leikata.',
    picks:['i1','i2','i4','c1','f1','o4','v3','p1'] },
 ];
@@ -333,6 +340,7 @@ const SCENES = {
  vero:{ icon:'cup', stamp:'Kauppatori · lokakuu 2027, torstai klo 12.00', title:'Torikahvi', text:'Kahvikojun myyjä kysyy, nouseeko vero. Lupaat vastata heti, kun olet laskenut. Korvapuusti ehtii jäähtyä.' },
  hext:{ icon:'phone', stamp:'Kotona · tiistai klo 6.10', title:'Mitä ihmettä?', text:'Aamun uutisotsikossa lukee taantuma. Verotuloennusteesta katoaa kahden vuoden kasvu ennen kuin kahvi on keitetty.' },
  hbad:{ icon:'slides', stamp:'Valtuustosali · maanantai klo 18.00', title:'Kaikki saavat kaiken', text:'Veroa lasketaan, palveluja lisätään ja jokainen hanke tehdään. Joku kysyy, millä tämä maksetaan. Kasvulla, vastaat. Salissa on hetken hyvin hiljaista.' },
+ hcut:{ icon:'crane', stamp:'Kaupungintalo · tiistai klo 8.15', title:'Leikataan liikaa', text:'Ensimmäisen vuoden luvut näyttävät hyviltä. Toisena vuonna koulu soittaa erityisen tuen tarpeesta, ja silta pyytää remonttia. Silta ei tosin soita, se vain natisee.' },
  call:{ icon:'phone', stamp:'Kaupungintalo · marraskuu 2027, perjantai klo 16.55', title:'Puhelin soi', text:'Pankki soittaa. Se kysyy aina samaa: paljonko ja mihin mennessä.' }
 };
 
@@ -342,6 +350,10 @@ const HORRORS = {
    text:'Pelin oletus: vuosina 2028 ja 2029 verotulot ja valtionosuudet kasvavat 3 prosenttiyksikköä talousarvion oletusta hitaammin, eikä menetys palaudu. Samalla korkotaso nousee 1,5 prosenttiyksikköä. Sinä et tehnyt mitään väärin.',
    ex:['Kuntien yhteenlaskettu vuosikate heikkeni vuonna 2025 noin 370 milj. eurolla. Talousarvion mukaan erityisesti työllisyyden heikkeneminen on kasvattanut kuntien menoja. (Talousarvio, s. 28 ja 39)','Turun pitkäaikaistyöttömien määrä kasvoi vuodessa 26 %. (Talousarvio, s. 71)'],
    lesson:'Velka tekee taloudesta herkän korolle. Katso, paljonko valintasi muuttavat käyrää tässä maailmassa.' },
+ cut:{ name:'Leikataan liikaa', kind:'Omat päätökset', scene:'hcut', opt:{ extra:-22.5, shock:{years:[2029,2030,2031], d:-0.01} },
+   text:'Pelin oletus: kaupunki leikkaa palveluista ja kunnossapidosta 45 milj. € vuodessa vuodesta 2028. Puolet säästöstä palaa kuluina muualle, esimerkiksi erityisenä tukena, työttömyyden rahoitusvastuuna ja kalliimpina korjauksina, joten nettosäästö on 22,5 milj. €. Samalla kaupungin vetovoima heikkenee: verotulot ja valtionosuudet kasvavat vuosina 2029–2031 prosenttiyksikön talousarvion oletusta hitaammin. Luvut ovat kuvitteellisia, eivät ennuste.',
+   ex:['Pelin korteissa arvioidaan, että mitä suurempi leikkaus, sitä todennäköisemmin osa kustannuksista siirtyy muualle, esimerkiksi erityisen tuen tarpeena. (Pelin arvio)','Talousarvion mukaan kunnilla on merkittävä rahoitusvastuu, ja työllisyyden heikkeneminen on kasvattanut kuntien menoja. Pitkäaikaistyöttömyys nimetään vuoden 2027 suureksi haasteeksi. (Talousarvio, s. 39 ja 70–71)'],
+   lesson:'Säästö näkyy heti, mutta sen haitat tulevat viiveellä. Vertaa käyriä vuonna 2036.' },
  bad:{ name:'Kaikki saavat kaiken', kind:'Omat päätökset', scene:'hbad', opt:{ extra:45, rAdd:0.01 },
    text:'Pelin oletus: kaupunki päättää vuodesta 2028 alkaen 45 milj. euron vuotuisista lisämenoista ja veronkevennyksistä ilman rahoitusta. Se on suunnilleen puolen prosenttiyksikön veronalennus ja 20 milj. euron palvelulisäys. Lainanantajat vaativat prosenttiyksikön korkeampaa korkoa. Tämä ei ole huonoa onnea.',
    ex:['Pormestariohjelmassa on sovittu menettelystä yllättävässä negatiivisessa poikkeustilanteessa: se käynnistyy, jos vuosikate painuu negatiiviseksi tai kertyneet ylijäämät laskevat alle 100 milj. euron. (Talousarvio, s. 39)','Kuntalain (410/2015) mukaan taseeseen kertynyt alijäämä on katettava neljän vuoden kuluessa. Turun taseessa oli ylijäämää 269,5 milj. € vuoden 2025 lopussa. (Tilinpäätös 2025)'],

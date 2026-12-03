@@ -2178,5 +2178,157 @@ const L_CONTENT = {
 "Tallenna tai jaa raportti ↓": [
 "Spara eller dela rapporten ↓",
 "Save or share the report ↓"
+],
+"Ei tavoitetta": [
+"Inget mål",
+"No target"
+],
+"ei tavoitetta": [
+"inget mål",
+"no target"
+],
+"Tutki valintojen vaikutuksia vapaasti. Peli näyttää tuloksen ja velan, mutta ei vertaa niitä tavoitteeseen.": [
+"Utforska valens effekter fritt. Spelet visar resultatet och skulden men jämför dem inte med något mål.",
+"Explore the effects of your choices freely. The game shows the result and the debt but does not compare them to a target."
+],
+"Tämä maksaa:": [
+"Det här kostar:",
+"What it costs:"
+],
+"Kenelle:": [
+"För vem:",
+"Who pays:"
+],
+"Koulu- ja päiväkotihankkeet viivästyvät, vaikka kaupunki kasvaa. Korjausvelka kasvaa, kun infran korjauksia ja tilojen kunnossapitoa karsitaan. Lasten palveluilta ja työllisyyspalveluilta vaaditaan tehostusta. Tulovero nousee 0,25 prosenttiyksikköä.": [
+"Skol- och daghemsprojekt försenas, fast staden växer. Reparationsskulden växer när infrareparationer och underhåll av lokaler skärs. Barntjänsterna och sysselsättningstjänsterna måste effektiviseras. Inkomstskatten höjs med 0,25 procentenheter.",
+"School and day care projects are delayed even though the city is growing. The repair backlog grows as infrastructure repairs and building maintenance are cut. Children’s services and employment services must become more efficient. Income tax rises by 0.25 percentage points."
+],
+"Lapsiperheet, työnhakijat, kaikki tuloveron maksajat sekä ne, jotka käyttävät katuja ja tiloja myöhemmin.": [
+"Barnfamiljer, arbetssökande, alla som betalar inkomstskatt och de som använder gatorna och lokalerna senare.",
+"Families with children, jobseekers, all income tax payers, and those who use the streets and buildings later."
+],
+"Tulovero nousee 0,5 prosenttiyksikköä ja kiinteistövero 10 %. Maanvuokrat nousevat, ja konserniyhtiöiltä vaaditaan suurempia osinkoja. Maata myydään enemmän, joten tulevia maanvuokria jää saamatta. Velkaa otetaan 40 milj. € enemmän korjausvelan purkamiseen.": [
+"Inkomstskatten höjs med 0,5 procentenheter och fastighetsskatten med 10 %. Arrendena stiger, och koncernbolagen krävs på större dividender. Mer mark säljs, så framtida arrendeintäkter uteblir. Staden lånar 40 mn € mer för att minska reparationsskulden.",
+"Income tax rises by 0.5 percentage points and property tax by 10%. Ground rents rise, and group companies must pay bigger dividends. More land is sold, so future ground rent is lost. The city borrows €40m more to reduce the repair backlog."
+],
+"Kaikki tuloveron maksajat, kiinteistöjen omistajat ja vuokralaiset, vuokratonteilla asuvat ja yritykset sekä konserniyhtiöiden asiakkaat.": [
+"Alla som betalar inkomstskatt, fastighetsägare och hyresgäster, boende och företag på arrendetomter samt koncernbolagens kunder.",
+"All income tax payers, property owners and tenants, residents and companies on leased plots, and customers of the group companies."
+],
+"Tulovero nousee 0,5 prosenttiyksikköä. Isoja infrahankkeita, kuten Kupittaan Tiedepuistoa ja joukkoliikennekäytävää, karsitaan ja ne viivästyvät. Konserniyhtiöiltä vaaditaan suurempia osinkoja.": [
+"Inkomstskatten höjs med 0,5 procentenheter. Stora infraprojekt, som Kuppis vetenskapspark och kollektivtrafikkorridoren, skärs ner och försenas. Koncernbolagen krävs på större dividender.",
+"Income tax rises by 0.5 percentage points. Large infrastructure projects, such as Kupittaa Science Park and the public transport corridor, are cut back and delayed. Group companies must pay bigger dividends."
+],
+"Kaikki tuloveron maksajat, joukkoliikenteen ja uusien alueiden käyttäjät sekä konserniyhtiöiden asiakkaat.": [
+"Alla som betalar inkomstskatt, kollektivtrafikens användare och invånarna i nya områden samt koncernbolagens kunder.",
+"All income tax payers, public transport users and people in new areas, and customers of the group companies."
+],
+"Koulu- ja päiväkotihankkeet sekä isot infrahankkeet viivästyvät. Maata ja kiinteistöjä myydään, joten tulevia vuokratuloja jää saamatta. Työllisyyden edistämisen lisäraha perutaan. Fölin lipputuloja kasvatetaan, ja tulovero nousee 0,25 prosenttiyksikköä ja kiinteistövero 10 %.": [
+"Skol- och daghemsprojekt samt stora infraprojekt försenas. Mark och fastigheter säljs, så framtida hyresintäkter uteblir. Tilläggsanslaget för att främja sysselsättningen återkallas. Fölis biljettintäkter ökas, inkomstskatten höjs med 0,25 procentenheter och fastighetsskatten med 10 %.",
+"School, day care and large infrastructure projects are delayed. Land and property are sold, so future rental income is lost. The extra funding for employment promotion is cancelled. Föli ticket revenue is increased, income tax rises by 0.25 percentage points and property tax by 10%."
+],
+"Lapsiperheet, työnhakijat, bussimatkustajat, kaikki tuloveron maksajat sekä kiinteistöjen omistajat ja vuokralaiset.": [
+"Barnfamiljer, arbetssökande, bussresenärer, alla som betalar inkomstskatt samt fastighetsägare och hyresgäster.",
+"Families with children, jobseekers, bus passengers, all income tax payers, and property owners and tenants."
+],
+"Leikataan liikaa": [
+"Vi skär för mycket",
+"Cutting too much"
+],
+"Piirros: pormestari ja leikataan liikaa": [
+"Teckning: borgmästaren och vi skär för mycket",
+"Drawing: the mayor and cutting too much"
+],
+"Ensimmäisen vuoden luvut näyttävät hyviltä. Toisena vuonna koulu soittaa erityisen tuen tarpeesta, ja silta pyytää remonttia. Silta ei tosin soita, se vain natisee.": [
+"Det första årets siffror ser bra ut. Andra året ringer skolan om behovet av särskilt stöd, och bron ber om en renovering. Bron ringer visserligen inte, den bara knakar.",
+"The first year’s numbers look good. In the second year the school calls about the need for special support, and the bridge asks for a renovation. The bridge does not actually call; it just creaks."
+],
+"Pelin oletus: kaupunki leikkaa palveluista ja kunnossapidosta 45 milj. € vuodessa vuodesta 2028. Puolet säästöstä palaa kuluina muualle, esimerkiksi erityisenä tukena, työttömyyden rahoitusvastuuna ja kalliimpina korjauksina, joten nettosäästö on 22,5 milj. €. Samalla kaupungin vetovoima heikkenee: verotulot ja valtionosuudet kasvavat vuosina 2029–2031 prosenttiyksikön talousarvion oletusta hitaammin. Luvut ovat kuvitteellisia, eivät ennuste.": [
+"Spelets antagande: från 2028 skär staden 45 mn € per år i tjänster och underhåll. Hälften av besparingen kommer tillbaka som kostnader på annat håll, till exempel som särskilt stöd, finansieringsansvar för arbetslösheten och dyrare reparationer, så nettobesparingen är 22,5 mn €. Samtidigt försvagas stadens dragningskraft: skatteintäkterna och statsandelarna växer en procentenhet långsammare än budgetens antagande 2029–2031. Siffrorna är fiktiva, ingen prognos.",
+"Game assumption: from 2028 the city cuts €45m a year from services and maintenance. Half of the saving comes back as costs elsewhere, for example special support, responsibility for unemployment costs and more expensive repairs, so the net saving is €22.5m. At the same time the city becomes less attractive: tax revenue and state grants grow one percentage point slower than the budget assumes in 2029–2031. The figures are illustrative, not a forecast."
+],
+"Pelin korteissa arvioidaan, että mitä suurempi leikkaus, sitä todennäköisemmin osa kustannuksista siirtyy muualle, esimerkiksi erityisen tuen tarpeena. (Pelin arvio)": [
+"Spelets kort bedömer att ju större nedskärning, desto troligare flyttar en del av kostnaderna någon annanstans, till exempel som behov av särskilt stöd. (Spelets bedömning)",
+"The game’s cards estimate that the bigger the cut, the more likely some costs move elsewhere, for example into a need for special support. (Game’s estimate)"
+],
+"Talousarvion mukaan kunnilla on merkittävä rahoitusvastuu, ja työllisyyden heikkeneminen on kasvattanut kuntien menoja. Pitkäaikaistyöttömyys nimetään vuoden 2027 suureksi haasteeksi. (Talousarvio, s. 39 ja 70–71)": [
+"Enligt budgeten har kommunerna ett betydande finansieringsansvar, och den försvagade sysselsättningen har ökat kommunernas utgifter. Långtidsarbetslösheten nämns som en stor utmaning för 2027. (Budgeten, s. 39 och 70–71)",
+"According to the budget, municipalities carry significant financing responsibility, and weaker employment has increased their spending. Long-term unemployment is named as a major challenge for 2027. (Budget, pp. 39 and 70–71)"
+],
+"Säästö näkyy heti, mutta sen haitat tulevat viiveellä. Vertaa käyriä vuonna 2036.": [
+"Besparingen syns direkt, men nackdelarna kommer med fördröjning. Jämför kurvorna år 2036.",
+"The saving shows at once, but the downsides come with a delay. Compare the curves in 2036."
+],
+"Vaikutus vuoden 2030 tulokseen": [
+"Effekt på resultatet 2030",
+"Effect on the 2030 result"
+],
+"Investointien ja myyntien vaikutus velkaan 2030": [
+"Investeringarnas och försäljningarnas effekt på skulden 2030",
+"Effect of investments and sales on debt in 2030"
+],
+"Velkavaikutus ryhmittäin": [
+"Skuldeffekt per grupp",
+"Debt effect by group"
+],
+"Luokittelu on pelin oma ja karkea: jokainen kortti on sijoitettu siihen ryhmään, johon se ensisijaisesti osuu. Ylempi palkki mittaa jokaisen kortin vaikutusta vuoden 2030 tulokseen, alempi investointien ja omaisuuden myynnin vaikutusta lainakantaan vuonna 2030. Mukana ovat sekä säästöt että lisäykset itseisarvoina.": [
+"Klassificeringen är spelets egen och grov: varje kort har placerats i den grupp som det främst träffar. Den övre stapeln mäter varje korts effekt på resultatet 2030, den nedre investeringarnas och fastighetsförsäljningarnas effekt på lånestocken 2030. Med finns både besparingar och tillägg som absolutbelopp.",
+"The grouping is the game’s own and rough: each card is placed in the group it mainly affects. The upper bar measures each card’s effect on the 2030 result, the lower one the effect of investments and asset sales on the 2030 loan stock. Both savings and additions are included as absolute values."
+],
+"Naantalin kaupunki: tiedote talousarviosta 2027 (STT)": [
+"Nådendals stad: meddelande om budgeten 2027 (STT)",
+"City of Naantali: release on the 2027 budget (STT)"
+],
+"Naantalin tuloveroprosentti 6,4 vuonna 2027.": [
+"Nådendals inkomstskattesats 6,4 år 2027.",
+"Naantali income tax rate 6.4 in 2027."
+],
+"Helsingin kaupunki: pormestarin talousarvioehdotus 2027 (tiedotustilaisuus 19.10.2026)": [
+"Helsingfors stad: borgmästarens budgetförslag 2027 (presskonferens 19.10.2026)",
+"City of Helsinki: mayor’s 2027 budget proposal (press conference 19.10.2026)"
+],
+"Helsingin tuloveroprosentti 5,3 vuonna 2027.": [
+"Helsingfors inkomstskattesats 5,3 år 2027.",
+"Helsinki income tax rate 5.3 in 2027."
+],
+"Helsingin kaupunki: Kaupunginvaltuusto hyväksyi Helsingin veroprosentit vuodelle 2027 (4.11.2026)": [
+"Helsingfors stad: Stadsfullmäktige godkände Helsingfors skattesatser för 2027 (4.11.2026)",
+"City of Helsinki: City Council approved Helsinki’s tax rates for 2027 (4.11.2026)"
+],
+"Helsingin kiinteistöveroprosentit 2027.": [
+"Helsingfors fastighetsskattesatser 2027.",
+"Helsinki property tax rates 2027."
+],
+"Helsingin kaupunki: Kuutoskaupunkien palvelut ovat laajassa käytössä (kuutoskaupunkivertailu)": [
+"Helsingfors stad: Sexstädernas tjänster används flitigt (sexstadsjämförelsen)",
+"City of Helsinki: Six largest cities’ services widely used (six cities comparison)"
+],
+"Kirjasto- ja uimahallikäynnit kuutoskaupungeissa 2025.": [
+"Biblioteks- och simhallsbesök i sexstäderna 2025.",
+"Library and swimming pool visits in the six largest cities 2025."
+],
+"Raision kaupunki: talousarviokehys 2027 (22.4.2026)": [
+"Reso stad: budgetram 2027 (22.4.2026)",
+"City of Raisio: budget framework 2027 (22.4.2026)"
+],
+"Investoinnit ilman uutta velkaantumista.": [
+"Investeringar utan ny skuldsättning.",
+"Investments without new borrowing."
+],
+"Taloustaito: Kunnallisvero nousee 29 kunnassa (18.11.2026)": [
+"Taloustaito: Kommunalskatten stiger i 29 kommuner (18.11.2026)",
+"Taloustaito: Municipal tax rises in 29 municipalities (18.11.2026)"
+],
+"Veroprosentit 2027 ja korottajat.": [
+"Skattesatser 2027 och kommuner som höjer.",
+"Tax rates 2027 and which municipalities raise them."
+],
+"Verohallinto: kiinteistön arvo ja kiinteistöveroprosentit": [
+"Skatteförvaltningen: fastighetens värde och fastighetsskattesatser",
+"Tax Administration: property value and property tax rates"
+],
+"Kiinteistöveroprosenttien ala- ja ylärajat.": [
+"Fastighetsskattesatsernas nedre och övre gränser.",
+"Lower and upper limits for property tax rates."
 ]
 };

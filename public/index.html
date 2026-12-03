@@ -260,6 +260,7 @@ body.is-intro .hud,body.is-intro main>header,body.is-intro .steps,body.is-intro 
 .slread{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .slread b{font-size:1.08rem}
 .box.fundbox b{display:block}
+.adv .cost{margin:0}.adv .cost .lbl{font-weight:700}
 .stat .lab{overflow-wrap:anywhere;hyphens:auto}
 .stat{min-width:0}details.more{min-width:0;max-width:100%}
 .vtabs{flex-wrap:wrap;-webkit-mask-image:none!important;mask-image:none!important}
@@ -343,6 +344,7 @@ table.pay td.r{padding-left:8px}
       <div class="goals" id="targetSeg" role="group" aria-label="Tavoite vuodelle 2030">
         <button type="button" data-t="25"><b>Puolita alijäämä</b><span>Menot ylittävät tulot enää noin 25 milj. eurolla. Säästöjä tai lisätuloja tarvitaan 25 milj. €.</span></button>
         <button type="button" data-t="50.7"><b>Tasapaino</b><span>Tulot ja menot ovat tasan. Säästöjä tai lisätuloja tarvitaan 50,7 milj. €.</span></button>
+        <button type="button" data-t="0"><b>Ei tavoitetta</b><span>Tutki valintojen vaikutuksia vapaasti. Peli näyttää tuloksen ja velan, mutta ei vertaa niitä tavoitteeseen.</span></button>
         <button type="button" data-t="70.7"><b>Tasapaino ja puskuri</b><span>Kaupunki jää 20 milj. € plussalle. Säästöjä tai lisätuloja tarvitaan 70,7 milj. €.</span></button>
       </div>
       <p class="muted small">Kaupungilla ei ole virallista euromääräistä säästötavoitetta. Tavoitteet ovat pelin tarjoamia vaihtoehtoja. Kaupunki käsittelee taloutensa linjaa puolivälitarkastelussa keväällä 2027. (Taloussuunnitelma 2027–2030, s. 43)</p>
@@ -531,9 +533,13 @@ table.pay td.r{padding-left:8px}
 
     <div style="display:flex;flex-direction:column;gap:8px">
       <h3>Kehen valintasi osuvat</h3>
+      <p class="small"><b>Vaikutus vuoden 2030 tulokseen</b></p>
       <div class="cbar" id="hitBar" role="img" aria-label="Valintojen jakauma ryhmittäin"></div>
       <div class="legend" id="hitLegend"></div>
-      <p class="small muted">Luokittelu on pelin oma ja karkea: jokainen kortti on sijoitettu siihen ryhmään, johon se ensisijaisesti osuu. Mukana ovat sekä säästöt että lisäykset itseisarvoina, investointien osalta vuosien 2027–2030 summa.</p>
+      <div id="hitBoxD" style="display:flex;flex-direction:column;gap:8px"><p class="small"><b>Investointien ja myyntien vaikutus velkaan 2030</b></p>
+      <div class="cbar" id="hitBarD" role="img" aria-label="Velkavaikutus ryhmittäin"></div>
+      <div class="legend" id="hitLegendD"></div></div>
+      <p class="small muted">Luokittelu on pelin oma ja karkea: jokainen kortti on sijoitettu siihen ryhmään, johon se ensisijaisesti osuu. Ylempi palkki mittaa jokaisen kortin vaikutusta vuoden 2030 tulokseen, alempi investointien ja omaisuuden myynnin vaikutusta lainakantaan vuonna 2030. Mukana ovat sekä säästöt että lisäykset itseisarvoina.</p>
     </div>
 
     <details class="more"><summary>Lisää mittareita ja taustaa</summary>
@@ -665,9 +671,9 @@ function impOf(ids){ return project(totals(ids),0,B.r0)[3].res - BASEP[3].res; }
 function cardImp(c){ return impOf([c.id]); }
 function cumInv(c){ return (c.inv||[0,0,0,0]).reduce((a,b)=>a+b,0); }
 function sums(){
-  const ids=[...S.picked]; const z={ imp:impOf(ids), conf:{1:0,2:0,3:0}, hit:{lapset:0,tyo:0,kaikki:0,tuleva:0}, tax:0, spend:0, inv:0 };
-  for(const id of ids){ const c=CARD[id]; const m=cardImp(c), w=Math.abs(m)+Math.abs(cumInv(c));
-    if(m>0) z.conf[c.conf]+=m; z.hit[c.hit||'kaikki']+=w;
+  const ids=[...S.picked]; const z={ imp:impOf(ids), conf:{1:0,2:0,3:0}, hit:{lapset:0,tyo:0,kaikki:0,tuleva:0}, hitD:{lapset:0,tyo:0,kaikki:0,tuleva:0}, tax:0, spend:0, inv:0 };
+  for(const id of ids){ const c=CARD[id]; const m=cardImp(c), w=Math.abs(m);
+    if(m>0) z.conf[c.conf]+=m; z.hit[c.hit||'kaikki']+=w; if(cumInv(c)) z.hitD[c.hit||'kaikki']+=Math.abs(project(totals([c.id]),0,B.r0)[3].debt-BASEP[3].debt);
     if(c.topic.kind==='Tulot') z.tax+=m; else if(c.topic.kind==='Investoinnit') z.inv+=m; else z.spend+=m; }
   z.over=activeOverlaps(); return z;
 }
@@ -691,10 +697,10 @@ function renderSteps(){
 }
 function renderHud(){
   const z=sums(), p=project(totals([...S.picked]),(S.g)/100,S.r/100);
-  $('hY1').textContent = `${sM(z.imp)} / ${nf(S.target)}`;
+  $('hY1').textContent = S.target ? `${sM(z.imp)} / ${nf(S.target)}` : sM(z.imp);
   $('hY4').textContent = `${sM(p[3].sur,0)}`;
   const f=(el,v,t)=>{ el.style.width=Math.max(0,Math.min(100,Math.abs(v)/t*100))+'%'; el.classList.toggle('neg',v<0); };
-  f($('hY1f'),z.imp,S.target); f($('hY4f'),p[3].sur,B.sur26); $('hY4f').classList.toggle('neg',p[3].sur<100); $('hY4f').classList.toggle('warn',p[3].sur>=100&&p[3].sur<150);
+  f($('hY1f'),z.imp,S.target||Math.max(50.7,Math.abs(z.imp))); f($('hY4f'),p[3].sur,B.sur26); $('hY4f').classList.toggle('neg',p[3].sur<100); $('hY4f').classList.toggle('warn',p[3].sur>=100&&p[3].sur<150);
   $('hDebtV').textContent = eur(p[3].pc)+'/as';
 }
 function confHTML(c){ const n=4-c.conf; return `<span class="conf c${c.conf}"><span class="dots">${[1,2,3].map(i=>`<i class="${i<=n?'f':''}"></i>`).join('')}</span>${c.src==='own'?'Oma valinta':CONF[c.conf]}</span>`; }
@@ -720,7 +726,7 @@ function kindTag(c){
 }
 function cardHTML(c,topic,compact){
   const on=S.picked.has(c.id), m=cardImp(c), ci=cumInv(c); const cls=(m>0.005||ci>0)?'gain':(m<-0.005||ci<0)?'cost':'zero';
-  const share=Math.abs(m)/S.target;
+  const share=S.target?Math.abs(m)/S.target:0;
   const views=[['talous','Talous'],['ihmiset','Ihmiset'],['aika','Aikajänne'],['laki','Laki'],['esim','Muualla'],['lahde','Lähde']].filter(v=>c[v[0]]);
   const ov=S.open[c.id];
   if(compact) return `<div class="slcard" id="c-${c.id}">${c.pay?payHTML(c.pay):''}<div class="tags">${confHTML(c)}<span class="tag ${SRC[c.src][0]}">${SRC[c.src][1]}</span></div>
@@ -728,7 +734,7 @@ function cardHTML(c,topic,compact){
     ${ov?`<div class="views"><div class="vtabs" role="tablist">${views.map(v=>`<button type="button" role="tab" data-view="${c.id}:${v[0]}" aria-selected="${ov===v[0]}">${v[1]}</button>`).join('')}</div><p class="vbody">${c[ov]||c.talous}</p></div>`:''}</div>`;
   return `<article class="card ${on?'on':''}" id="c-${c.id}">
     <div class="card-top"><h3>${c.t}</h3><span class="amt ${cls}">${amtTxt(c)}</span></div>
-    ${Math.abs(m)>0.005?`<div class="rel"><div class="track"><div class="fill ${m<0?'neg':''}" style="width:${Math.min(100,share*100)}%"></div></div><span class="cap">${m<0?'Kasvattaa tarvetta '+pct(share):pct(share)+' tavoitteesta'}${ci?` · tulos 2030 ${fmtM(m)} (korot ja poistot, pelin laskelma)`:(Math.abs(m-(c.y?c.y[3]:0))>0.05?` · korkoineen ${fmtM(m)} (pelin laskelma)`:'')}</span></div>`:''}
+    ${Math.abs(m)>0.005?`<div class="rel"><div class="track"><div class="fill ${m<0?'neg':''}" style="width:${Math.min(100,share*100)}%"></div></div><span class="cap">${!S.target?('tulos 2030 '+fmtM(m)):m<0?'Kasvattaa tarvetta '+pct(share):pct(share)+' tavoitteesta'}${ci?` · tulos 2030 ${fmtM(m)} (korot ja poistot, pelin laskelma)`:(S.target&&Math.abs(m-(c.y?c.y[3]:0))>0.05?` · korkoineen ${fmtM(m)} (pelin laskelma)`:'')}</span></div>`:''}
     ${c.pay?payHTML(c.pay):''}
     <div class="tags">${confHTML(c)}${c.src==='own'?'':`<span class="tag ${SRC[c.src][0]}">${c.src==='hist'?'Tehty myös '+c.hist:SRC[c.src][1]}</span>`}${kindTag(c)}${c.group?'<span class="tag">Vaihtoehto: vain yksi voidaan valita</span>':''}</div>
     ${overlapsFor(c.id).map(x=>`<div class="note small"><b>${on?'Päällekkäinen':'Jos valitset tämän, huomaa päällekkäisyys'}: ${x.other.t}.</b> ${x.o.txt}</div>`).join('')}
@@ -783,7 +789,7 @@ function renderChart(p,b,pl,ph,pn){
 function advisorSay(z,p){
   const a=ADVISORS.find(a=>a.id===S.adv); if(!a) return '';
   let t;
-  if(a.id==='kam') t = z.imp>=S.target ? 'Tavoite täyttyy paperilla. Katso silti varmuuspalkkia ja velkakattoa: jos ne näyttävät huonolta, lasken tämän uudestaan puolivälitarkastelussa.' : `Puuttuu ${nf(S.target-z.imp)} milj. €. Jokainen puuttuva miljoona on ensi valtuustokauden korkomenoissa.`;
+  if(a.id==='kam') t = !S.target ? `Valintasi muuttavat vuoden 2030 tulosta ${fmtM(z.imp)}. Katso varmuuspalkkia ja velkakattoa ennen kuin päätät.` : z.imp>=S.target ? 'Tavoite täyttyy paperilla. Katso silti varmuuspalkkia ja velkakattoa: jos ne näyttävät huonolta, lasken tämän uudestaan puolivälitarkastelussa.' : `Puuttuu ${nf(S.target-z.imp)} milj. €. Jokainen puuttuva miljoona on ensi valtuustokauden korkomenoissa.`;
   if(a.id==='rak') t = `Lainakanta on ${eur(p[3].pc)} asukasta kohden vuonna 2030. Kasvava kaupunki maksaa sen takaisin veroina, jos asukkaat todella tulevat. Siksi tontit on saatava myyntiin.`;
   if(a.id==='ope'){ const cut=TOPICS.find(t=>t.id==='lnp').cards.filter(c=>S.picked.has(c.id)).reduce((s,c)=>s+c.y[3],0); t = cut>0 ? `Lasten ja nuorten palveluista lähtee ${nf(cut)} milj. € vuodessa. Avaa korttien Ihmiset-välilehti ennen kuin lyöt tämän lukkoon.` : 'Kouluihin ja päiväkoteihin ei leikata. Lasku näkyy velassa ja veroissa, ja se on reilua sanoa ääneen.'; }
   if(a.id==='opi') t = `Lainakanta on ${eur(p[9].pc)} asukasta kohden vuonna 2036. Sen korot maksaa se, joka silloin asuu Turussa.`;
@@ -795,8 +801,8 @@ function renderSummary(){
   const p=project(totals(ids),g,r,opt), pl=project(totals(ids,c=>fac(c,1)),g,r,{...opt,extDg:0.005}), ph=project(totals(ids,c=>fac(c,-1)),g,r,{...opt,extDg:-0.005}), b=project(totals([]),g,r,opt);
   const pn=H?project(totals(ids),g,r):null;
   const pr=H?pn:p, gap=(BASEP[3].res+S.target)-pr[3].res, alt=(S.g!==0||S.r!==3);
-  $('sumHead').textContent = (gap<=0 ? 'Vuoden 2030 tavoite täyttyy' : `Tavoitteesta puuttuu ${nf(gap)} milj. €`)+(alt?' omilla oletuksillasi':'');
-  $('sumLede').textContent = `Valintasi muuttavat vuoden 2030 tulosta ${fmtM(z.imp)} talousarvion oletuksilla, kun tavoite on ${nf(S.target)} milj. €. ` + ((S.g!==0||S.r!==3||H) ? `Omilla oletuksillasi tulos on ${sM(pr[3].res)} milj. € (kaupungin suunnitelma samoilla oletuksilla ${sM((H?project(totals([]),g,r):b)[3].res)}).` : `Tulos on silloin ${sM(p[3].res)} milj. € (suunnitelmassa ${sM(b[3].res)}).`);
+  $('sumHead').textContent = !S.target ? `Tilikauden tulos 2030: ${sM(pr[3].res)} milj. €` : (gap<=0 ? 'Vuoden 2030 tavoite täyttyy' : `Tavoitteesta puuttuu ${nf(gap)} milj. €`)+(alt?' omilla oletuksillasi':'');
+  $('sumLede').textContent = `Valintasi muuttavat vuoden 2030 tulosta ${fmtM(z.imp)} talousarvion oletuksilla${S.target?`, kun tavoite on ${nf(S.target)} milj. €`:''}. ` + ((S.g!==0||S.r!==3||H) ? `Omilla oletuksillasi tulos on ${sM(pr[3].res)} milj. € (kaupungin suunnitelma samoilla oletuksilla ${sM((H?project(totals([]),g,r):b)[3].res)}).` : `Tulos on silloin ${sM(p[3].res)} milj. € (suunnitelmassa ${sM(b[3].res)}).`);
   $('sumSay').innerHTML=advisorSay(z,p);
   { const A=S.adv&&ADVISORS.find(a=>a.id===S.adv); $('advNote').innerHTML = A ? `<div class="box small"><b>${A.name}: ${A.line||''}</b><p>Linjassa on ${S.picked.size} valintaa, ja ne näkyvät alla kohdassa Päätöksesi. Voit muuttaa niitä aihe kerrallaan.</p><div class="card-act"><button class="btn" type="button" data-go="1">Muokkaa aiheittain</button></div></div>` : ''; }
   renderChart(p,b,ph,pl,pn);
@@ -819,18 +825,22 @@ function renderSummary(){
   const ht=Object.values(z.hit).reduce((a,b)=>a+b,0);
   $('hitBar').innerHTML = ht ? Object.keys(HITS).map(k=>`<i style="width:${z.hit[k]/ht*100}%;background:${HITS[k][1]}"></i>`).join('') : '';
   $('hitLegend').innerHTML = ht ? Object.keys(HITS).map(k=>`<span class="k"><span class="sw" style="background:${HITS[k][1]}"></span><span>${HITS[k][0]}</span></span><span class="v">${pct(z.hit[k]/ht)}</span>`).join('') : '<span class="muted">Ei vielä valintoja.</span>';
+  const hd=Object.values(z.hitD).reduce((a,b)=>a+b,0); $('hitBoxD').hidden=!hd;
+  $('hitBarD').innerHTML = hd ? Object.keys(HITS).map(k=>`<i style="width:${z.hitD[k]/hd*100}%;background:${HITS[k][1]}"></i>`).join('') : '';
+  $('hitLegendD').innerHTML = hd ? Object.keys(HITS).filter(k=>z.hitD[k]).map(k=>`<span class="k"><span class="sw" style="background:${HITS[k][1]}"></span><span>${HITS[k][0]}</span></span><span class="v">${nf(z.hitD[k],0)} milj. €</span>`).join('') : '';
   const rows=[...S.picked].map(id=>CARD[id]).filter(Boolean);
   $('sumTable').innerHTML = `<thead><tr><th>Toimi, milj. € vuonna 2030</th><th class="r">Tulos</th><th class="r">Velka</th></tr></thead><tbody>${
     rows.length?rows.map(c=>{ const m=cardImp(c), dd=project(totals([c.id]),0,B.r0)[3].debt-BASEP[3].debt; return `<tr><td>${c.t}<br><span class="muted small">${c.topic.name} · ${(c.src==='own'?'oma valinta':CONF[c.conf].toLowerCase())}</span></td><td class="r">${tM(m)}</td><td class="r">${tM(dd)}</td></tr>`; }).join(''):'<tr><td colspan="3" class="muted">Et ole vielä valinnut yhtään toimea. Talous kehittyy silloin kaupungin suunnitelman mukaan.</td></tr>'
   }</tbody><tfoot><tr><td>Yhteensä</td><td class="r">${tM(z.imp)}</td><td class="r">${tM(project(totals(ids),0,B.r0)[3].debt-BASEP[3].debt)}</td></tr></tfoot>`;
   $('sumNote').textContent = rows.length ? 'Velka-sarakkeessa negatiivinen luku tarkoittaa, että lainakanta on vuonna 2030 pienempi kuin suunnitelmassa. Luvut talousarvion oletuksilla (kasvu ennallaan, korko 3,0 %). Rivit on pyöristetty, joten niiden summa voi poiketa yhteissummasta.' : '';
 }
+function advSum(a){ const v=impOf(a.picks); return S.target ? `Linja muuttaa vuoden 2030 tulosta ${fmtM(v)}, kun tavoite on ${nf(S.target)} milj. €.` : `Linja muuttaa vuoden 2030 tulosta ${fmtM(v)}.`; }
 function renderAdvs(){
-  $('advs').innerHTML = ADVISORS.map(a=>`<div class="adv ${S.adv===a.id?'on':''}"><div class="adv-top">${avatar(a)}<div><b>${a.name}</b><div class="role">${a.role}</div></div></div><span class="eyebrow">${a.line}</span><p class="pitch">${a.pitch}</p><button class="btn" type="button" data-adv="${a.id}">Kokeile tätä linjaa</button></div>`).join('');
+  $('advs').innerHTML = ADVISORS.map(a=>`<div class="adv ${S.adv===a.id?'on':''}"><div class="adv-top">${avatar(a)}<div><b>${a.name}</b><div class="role">${a.role}</div></div></div><span class="eyebrow">${a.line}</span><p class="pitch">${a.pitch}</p><p class="small cost"><span class="lbl">Tämä maksaa:</span> ${a.cost}</p><p class="small cost"><span class="lbl">Kenelle:</span> ${a.who}</p><p class="small muted">${advSum(a)}</p><button class="btn" type="button" data-adv="${a.id}">Kokeile tätä linjaa</button></div>`).join('');
   $('topicPick').innerHTML = TOPICS.map(t=>`<button class="btn ${S.topics.has(t.id)?'primary':'ghost'}" type="button" data-topic="${t.id}" aria-pressed="${S.topics.has(t.id)}">${S.topics.has(t.id)?'✓ ':''}${t.name}</button>`).join('');
 }
 function saveState(){ if(!S._ready) return; try{ localStorage.setItem('turkusim-state', JSON.stringify({p:[...S.picked],t:S.target,g:S.g,r:S.r,tp:[...S.topics],a:S.adv})); }catch(e){} }
-function loadState(){ S._ready=true; try{ const o=JSON.parse(localStorage.getItem('turkusim-state')||'null'); if(!o) return; S.picked=new Set((o.p||[]).filter(id=>CARD[id])); if(o.t) S.target=o.t; S.g=o.g||0; S.r=o.r||3; if(o.tp&&o.tp.length) S.topics=new Set(o.tp.filter(k=>TOPICS.some(t=>t.id===k))); S.adv=o.a||null; $('gSl').value=S.g; $('rSl').value=S.r; }catch(e){} }
+function loadState(){ S._ready=true; try{ const o=JSON.parse(localStorage.getItem('turkusim-state')||'null'); if(!o) return; S.picked=new Set((o.p||[]).filter(id=>CARD[id])); if(o.t!==undefined) S.target=o.t; S.g=o.g||0; S.r=o.r||3; if(o.tp&&o.tp.length) S.topics=new Set(o.tp.filter(k=>TOPICS.some(t=>t.id===k))); S.adv=o.a||null; $('gSl').value=S.g; $('rSl').value=S.r; }catch(e){} }
 function render(){
   saveState();
   document.querySelectorAll('[data-step]').forEach(s=>{ const k=s.dataset.step; s.hidden = !(k==='topic' ? (S.step>=1&&S.step<=N()) : k==='sum' ? S.step===SUM() : S.step===0); });
@@ -856,7 +866,7 @@ const ICONS = {
  chimney:'<path d="M18 82V48l18-10v10l18-10v10l18-10v44z" '+W+'/><path d="M66 38V14h8v24" '+W+'/><path class="st s1" d="M70 10c-4-4 4-6 0-10" '+W+'/><path class="st s2" d="M78 12c-4-4 4-6 0-10" '+W+'/><rect x="28" y="60" width="8" height="8" fill="#7fa8ee"/><rect x="46" y="60" width="8" height="8" fill="#7fa8ee"/><path d="M6 82h84" '+W+'/>',
  phone:'<g class="ring"><rect x="32" y="16" width="32" height="64" rx="6" '+W+'/><path d="M43 70h10" '+W+'/></g><path class="st s1" d="M74 30c5 6 5 14 0 20" '+W+'/><path class="st s2" d="M22 30c-5 6-5 14 0 20" '+W+'/>'
 };
-function stage(key,s){ const mood = key==='hext'||key==='hbad' ? 'bad' : key==='vero'||key==='call'||key==='kons' ? 'hm' : 'ok';
+function stage(key,s){ const mood = key==='hext'||key==='hbad'||key==='hcut' ? 'bad' : key==='vero'||key==='call'||key==='kons' ? 'hm' : 'ok';
   return '<svg viewBox="0 0 320 150" role="img" aria-label="Piirros: pormestari ja '+s.title.toLowerCase()+'"><path d="M8 132h304" '+W+'/>'+CATHEDRAL+MAYOR(mood)+'<g transform="translate(166,2) scale(1.12)">'+(ICONS[s.icon]||'')+'</g></svg>'; }
 function scene(key,then){
   if(!S.scenes||(S.seen[key]&&key[0]!=='h')) return then();
@@ -950,7 +960,7 @@ function rowAmt(c){ const m=cardImp(c), ci=cumInv(c), dd=project(totals([c.id]),
 function reportTextFi(){
   const {z,p,b,rows,name,date}=reportData();
   const L=['MINUN VALINTANI TURUN PORMESTARINA'+(name?' – '+name:''), date, '',
-    `Tuloksen parannus 2030: ${fmtM(z.imp)} (tavoite ${nf(S.target)} milj. €)`,
+    (S.target?`Tuloksen parannus 2030: ${fmtM(z.imp)} (tavoite ${nf(S.target)} milj. €)`:`Tuloksen parannus 2030: ${fmtM(z.imp)} (ei tavoitetta)`),
     `Tilikauden tulos 2030: ${sM(p[3].res)} milj. € (suunnitelmassa ${sM(b[3].res)})`,
     `Lainakanta 2030: ${eur(p[3].pc)} asukasta kohden (suunnitelmassa ${eur(b[3].pc)})`,
     `Kertynyt ylijäämä 2030: ${sM(p[3].sur,0)} milj. € (hälytysraja 100 milj. €)`,
@@ -967,7 +977,7 @@ function reportHTMLFi(){
   const trs=rows.map(c=>`<tr><td><b>${esc(c.t)}</b><br><small>${esc(c.topic.name)} · ${esc(c.src==='own'?'Oma valinta':CONF[c.conf])}<br>${esc(c.talous)}<br><i>Lähde: ${esc(c.lahde)}</i></small></td><td class="r">${esc(rowAmt(c))}</td></tr>`).join('');
   return `<!DOCTYPE html><html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Minun valintani Turun pormestarina</title><style>body{font:16px/1.5 system-ui,sans-serif;color:#12233b;max-width:760px;margin:0 auto;padding:24px}h1{font-size:2rem;line-height:1.1;border-top:8px solid #1f4fa3;padding-top:16px}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #d5dbe3;padding:8px 4px;text-align:left;vertical-align:top}.r{text-align:right;white-space:nowrap;font-family:ui-monospace,monospace}small{color:#5b6b80}.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.k div{border:1px solid #d5dbe3;border-radius:8px;padding:12px}.k b{display:block;font-size:1.5rem;font-family:ui-monospace,monospace}.n{background:#f6ecd2;border-left:4px solid #8a6100;padding:10px 12px;font-size:.9rem}@media (prefers-color-scheme:dark){body{background:#0e1622;color:#e7edf5}small{color:#9aa9bc}td,th,.k div{border-color:#2a3a50}.n{background:#33290f}}</style></head><body>
 <p><small>Turun pormestarisimulaattori · ${esc(date)}</small></p><h1>Minun valintani Turun pormestarina</h1>${name?`<p><b>${esc(name)}</b></p>`:''}
-<div class="k"><div>Tuloksen parannus 2030<b>${esc(sM(z.imp))} milj. €</b><small>tavoite ${esc(nf(S.target))} milj. €</small></div><div>Tilikauden tulos 2030<b>${esc(sM(p[3].res))} milj. €</b><small>suunnitelmassa ${esc(sM(b[3].res))}</small></div><div>Lainakanta 2030<b>${esc(eur(p[3].pc))}/as</b><small>suunnitelmassa ${esc(eur(b[3].pc))}</small></div><div>Kertynyt ylijäämä 2030<b>${esc(sM(p[3].sur,0))} milj. €</b><small>hälytysraja 100 milj. €</small></div></div>
+<div class="k"><div>Tuloksen parannus 2030<b>${esc(sM(z.imp))} milj. €</b><small>${S.target?'tavoite '+esc(nf(S.target))+' milj. €':'ei tavoitetta'}</small></div><div>Tilikauden tulos 2030<b>${esc(sM(p[3].res))} milj. €</b><small>suunnitelmassa ${esc(sM(b[3].res))}</small></div><div>Lainakanta 2030<b>${esc(eur(p[3].pc))}/as</b><small>suunnitelmassa ${esc(eur(b[3].pc))}</small></div><div>Kertynyt ylijäämä 2030<b>${esc(sM(p[3].sur,0))} milj. €</b><small>hälytysraja 100 milj. €</small></div></div>
 <p><small>Oletukset: verorahoituksen kasvu talousarvion oletus ${esc((S.g>=0?'+':'−')+Math.abs(S.g).toFixed(2).replace('.',','))} %-yks., korko ${esc(S.r.toFixed(2).replace('.',','))} %.</small></p>
 <h2>Päätökseni</h2><table><thead><tr><th>Toimi</th><th class="r">Vaikutus</th></tr></thead><tbody>${trs||'<tr><td colspan="2">Ei muutoksia kaupungin suunnitelmaan.</td></tr>'}</tbody></table>
 <h2>Kuinka varmoja luvut ovat</h2><p>Varmat luvut ${esc(nf(z.conf[1]))} milj. €, staattiset arviot ${esc(nf(z.conf[2]))} milj. €, epävarmat arviot ${esc(nf(z.conf[3]))} milj. € (vuoden 2030 tulosparannus).</p>
