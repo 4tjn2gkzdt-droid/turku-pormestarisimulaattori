@@ -2330,5 +2330,21 @@ const L_CONTENT = {
 "Kiinteistöveroprosenttien ala- ja ylärajat.": [
 "Fastighetsskattesatsernas nedre och övre gränser.",
 "Lower and upper limits for property tax rates."
+],
+"Yle: Tampereen pormestarin talousarvioesitys 2026 (tuloveroprosentti 7,60)": [
+"Yle: Tammerfors borgmästares budgetförslag 2026 (inkomstskattesats 7,60)",
+"Yle: Tampere mayor’s 2026 budget proposal (income tax rate 7.60)"
+],
+"Tampereen tuloveroprosentti; vuoden 2027 lukua ei löytynyt.": [
+"Tammerfors inkomstskattesats; siffran för 2027 hittades inte.",
+"Tampere income tax rate; the 2027 figure was not found."
+],
+"Tilastokeskus: Väestörakenne 2025 (1.4.2026)": [
+"Statistikcentralen: Befolkningsstruktur 2025 (1.4.2026)",
+"Statistics Finland: Population structure 2025 (1.4.2026)"
+],
+"Väkiluku ja väestönkasvu kunnittain. Pelin vertailutaulukon kasvuluvut ovat ennakkotietoja Espoon tilinpäätöksen kautta.": [
+"Folkmängd och befolkningstillväxt per kommun. Tillväxtsiffrorna i spelets jämförelsetabell är förhandsuppgifter via Esbo stads bokslut.",
+"Population and population growth by municipality. The growth figures in the game’s comparison table are preliminary data via the City of Espoo financial statements."
 ]
 };
