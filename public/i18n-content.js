@@ -1023,10 +1023,6 @@ const L_CONTENT = {
 "Detta går i motsatt riktning mot budgetens 2027 tilläggsanslag för mindre gruppstorlekar.",
 "This goes in the opposite direction to the 2027 budget’s extra funding for smaller classes."
 ],
-"Vuoden 2025 lopussa Turussa asui 209 809 ihmistä, 3 736 enemmän kuin vuotta aiemmin (+1,8 %).": [
-"I slutet av 2025 bodde 209 809 personer i Åbo, 3 736 fler än året innan (+1,8 %).",
-"At the end of 2025, 209,809 people lived in Turku, 3,736 more than a year earlier (+1.8%)."
-],
 "Turun toteuttamat sopeutustoimet vuodelle 2024 (65 toimenpidettä, yhteensä noin 11,5 milj. €).": [
 "Åbos genomförda anpassningsåtgärder för 2024 (65 åtgärder, sammanlagt cirka 11,5 mn €).",
 "Turku’s implemented adjustment measures for 2024 (65 measures, about €11.5m in total)."
@@ -1819,10 +1815,6 @@ const L_CONTENT = {
 "”Nya lokalpriser 7–19 år” i anpassningslistan för 2025 gav enligt Åbos uppskattning 1,1 mn € mer i intäkter. Spelet använder samma summa, men en ny höjning kan ge mindre om föreningarna minskar sina turer.",
 "“New facility prices for ages 7–19” in the 2025 adjustment list brought €1.1m more revenue by Turku’s estimate. The game uses the same amount, but a new increase may yield less if clubs cut their bookings."
 ],
-"Lähteet: Turun kaupunki, ajankohtaiskatsaus 9.6.2026 (väestöennuste 2024–2045); Espoon tilinpäätös 2025 (Tilastokeskuksen ennakkotiedot); talousarviopuhe 16.11.2026; Muutoksen tuulet 2/2026 (kieliryhmät).": [
-"Källor: Åbo stad, aktuell översikt 9.6.2026 (befolkningsprognos 2024–2045); Esbo stads bokslut 2025 (Statistikcentralens förhandsuppgifter); budgettalet 16.11.2026; Förändringens vindar 2/2026 (språkgrupper).",
-"Sources: City of Turku, update 9.6.2026 (population forecast 2024–2045); City of Espoo financial statements 2025 (Statistics Finland preliminary data); budget speech 16.11.2026; Winds of change 2/2026 (language groups)."
-],
 "Investoinnin karsiminen pienentää velkaa heti, mutta tulosta vain vähitellen poistojen ja korkojen kautta. Peli laskee poistot investointikorteille tasapoistoina seuraavasta vuodesta alkaen (pelin laskelma).": [
 "Att skära i en investering minskar skulden direkt, men resultatet bara gradvis via avskrivningar och räntor. Spelet räknar avskrivningarna för investeringskorten som linjära avskrivningar från följande år (spelets beräkning).",
 "Cutting an investment reduces debt at once, but the result only gradually through depreciation and interest. The game calculates depreciation for investment cards as straight-line from the following year (game’s calculation)."
@@ -2062,10 +2054,6 @@ const L_CONTENT = {
 "Valtionosuuden verotuloihin perustuva tasaus lasketaan keskimääräisellä tuloveroprosentilla (7,54), ei kunnan omalla. Turun oma veroprosentin muutos ei siis muuta tasausta. Turun laskennalliset verotulot ovat 2 341 € asukasta kohden, hieman yli tasausrajan 2 327,50 €, joten Turku maksaa pienen tasausvähennyksen: 0,29 milj. €. (VM, valtionosuuslaskelma 2027, joulukuu 2026)": [
 "Statsandelens utjämning på basis av skatteinkomster beräknas med den genomsnittliga inkomstskattesatsen (7,54), inte kommunens egen. Åbos egen ändring av skattesatsen ändrar alltså inte utjämningen. Åbos kalkylerade skatteinkomster är 2 341 € per invånare, något över utjämningsgränsen 2 327,50 €, så Åbo betalar ett litet utjämningsavdrag: 0,29 mn €. (FM, statsandelskalkyl 2027, december 2026)",
 "Tax-based equalisation of state grants is calculated with the average income tax rate (7.54), not the municipality’s own. Changing Turku’s own rate therefore does not change equalisation. Turku’s calculated tax income is €2,341 per resident, slightly above the €2,327.50 threshold, so Turku pays a small equalisation deduction: €0.29m. (Ministry of Finance, state grant calculation 2027, December 2026)"
-],
-"Lähteet: Kuntaliitto, kuntien tilinpäätökset 2025 (investoinnit ja tulos); Espoon tilinpäätös 2025, Tilastokeskuksen ennakkotiedot (väestönkasvu); Kuntaliitto ja Taloustaito 18.11.2026 (veroprosentit 2027). Tampereen veroprosentti on vuodelta 2026 (Yle), koska vuoden 2027 lukua ei löytynyt. Kaupunkien tehtävät ja konsernirakenteet eroavat, joten luvut ovat suuntaa antavia.": [
-"Källor: Kommunförbundet, kommunernas bokslut 2025 (investeringar och resultat); Esbo stads bokslut 2025, Statistikcentralens förhandsuppgifter (befolkningstillväxt); Kommunförbundet och Taloustaito 18.11.2026 (skattesatser 2027). Tammerfors skattesats gäller 2026 (Yle), eftersom siffran för 2027 inte hittades. Städernas uppgifter och koncernstrukturer skiljer sig, så siffrorna är riktgivande.",
-"Sources: Association of Finnish Municipalities, municipal financial statements 2025 (investments and result); City of Espoo financial statements 2025, Statistics Finland preliminary data (population growth); Association of Finnish Municipalities and Taloustaito 18.11.2026 (tax rates 2027). Tampere’s rate is for 2026 (Yle), as the 2027 figure was not found. Cities’ duties and group structures differ, so the figures are indicative."
 ],
 ": pormestariohjelman mukaan oikaistu lainakanta (lainakanta miinus antolainat, mukaan lukien kaupungin rahoitusvastuulla olevien kiinteistöyhtiöiden lainat) saa olla vuoden 2029 lopussa enintään 7 200 € asukasta kohden. Talousarvio ei kerro ennustettua oikaistua lainakantaa. Peli laskee sen tilinpäätöksen 2025 lainakannasta ja antolainasaamisista sekä talousarvion rahoituslaskelmasta ja lisää osavuosikatsauksen ja oman laskelman eron vuodelta 2025 (noin 47 milj. €) kiinteistöyhtiöiden lainojen arvioksi. Luku on epävarma.": [
 ": enligt borgmästarprogrammet får den justerade lånestocken (lånestock minus utlåning, inklusive lånen i fastighetsbolag som staden har finansieringsansvar för) vara högst 7 200 € per invånare i slutet av 2029. Budgeten anger inte den prognostiserade justerade lånestocken. Spelet beräknar den ur lånestocken och utlåningsfordringarna i bokslutet 2025 samt budgetens finansieringsanalys och lägger till skillnaden mellan delårsrapporten och den egna kalkylen för 2025 (cirka 47 mn €) som en uppskattning av fastighetsbolagens lån. Siffran är osäker.",
@@ -2343,8 +2331,20 @@ const L_CONTENT = {
 "Statistikcentralen: Befolkningsstruktur 2025 (1.4.2026)",
 "Statistics Finland: Population structure 2025 (1.4.2026)"
 ],
-"Väkiluku ja väestönkasvu kunnittain. Pelin vertailutaulukon kasvuluvut ovat ennakkotietoja Espoon tilinpäätöksen kautta.": [
-"Folkmängd och befolkningstillväxt per kommun. Tillväxtsiffrorna i spelets jämförelsetabell är förhandsuppgifter via Esbo stads bokslut.",
-"Population and population growth by municipality. The growth figures in the game’s comparison table are preliminary data via the City of Espoo financial statements."
+"Vuoden 2025 lopussa Turussa asui 209 633 ihmistä, 3 560 enemmän kuin vuotta aiemmin (+1,7 %).": [
+"I slutet av 2025 bodde 209 633 personer i Åbo, 3 560 fler än året innan (+1,7 %).",
+"At the end of 2025, 209,633 people lived in Turku, 3,560 more than a year earlier (+1.7%)."
+],
+"Lähteet: Turun kaupunki, ajankohtaiskatsaus 9.6.2026 (väestöennuste 2024–2045); Tilastokeskus, väestörakenne 2025 (taulukko 11ra); talousarviopuhe 16.11.2026; Muutoksen tuulet 2/2026 (kieliryhmät).": [
+"Källor: Åbo stad, aktuell översikt 9.6.2026 (befolkningsprognos 2024–2045); Statistikcentralen, befolkningsstruktur 2025 (tabell 11ra); budgettalet 16.11.2026; Förändringens vindar 2/2026 (språkgrupper).",
+"Sources: City of Turku, update 9.6.2026 (population forecast 2024–2045); Statistics Finland, population structure 2025 (table 11ra); budget speech 16.11.2026; Winds of change 2/2026 (language groups)."
+],
+"Lähteet: Kuntaliitto, kuntien tilinpäätökset 2025 (investoinnit ja tulos); Tilastokeskus, väestörakenne 2025, taulukko 11ra (väestönkasvu); Kuntaliitto ja Taloustaito 18.11.2026 (veroprosentit 2027). Tampereen veroprosentti on vuodelta 2026 (Yle), koska vuoden 2027 lukua ei löytynyt. Kaupunkien tehtävät ja konsernirakenteet eroavat, joten luvut ovat suuntaa antavia.": [
+"Källor: Kommunförbundet, kommunernas bokslut 2025 (investeringar och resultat); Statistikcentralen, befolkningsstruktur 2025, tabell 11ra (befolkningstillväxt); Kommunförbundet och Taloustaito 18.11.2026 (skattesatser 2027). Tammerfors skattesats gäller 2026 (Yle), eftersom siffran för 2027 inte hittades. Städernas uppgifter och koncernstrukturer skiljer sig, så siffrorna är riktgivande.",
+"Sources: Association of Finnish Municipalities, municipal financial statements 2025 (investments and result); Statistics Finland, population structure 2025, table 11ra (population growth); Association of Finnish Municipalities and Taloustaito 18.11.2026 (tax rates 2027). Tampere’s rate is for 2026 (Yle), as the 2027 figure was not found. Cities’ duties and group structures differ, so the figures are indicative."
+],
+"Väkiluku 31.12.2024 ja 31.12.2025 kunnittain (taulukko 11ra). Pelin vertailutaulukon kasvuluvut on laskettu näistä.": [
+"Folkmängd 31.12.2024 och 31.12.2025 per kommun (tabell 11ra). Tillväxtsiffrorna i spelets jämförelsetabell är beräknade ur dessa.",
+"Population on 31.12.2024 and 31.12.2025 by municipality (table 11ra). The growth figures in the game’s comparison table are calculated from these."
 ]
 };

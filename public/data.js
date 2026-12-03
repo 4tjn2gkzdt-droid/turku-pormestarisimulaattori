@@ -40,7 +40,7 @@ const SOURCES = [
  ['Raision kaupunki: talousarviokehys 2027 (22.4.2026)', 'https://julkaisut.raisio.fi/dynasty10/kokous/2026701-6-56088.PDF', 'Investoinnit ilman uutta velkaantumista.'],
  ['Taloustaito: Kunnallisvero nousee 29 kunnassa (18.11.2026)', 'https://www.taloustaito.fi/Vero/kunnallisvero-nousee-29-kunnassa--suurin-korotus-koski-tlssa/', 'Veroprosentit 2027 ja korottajat.'],
  ['Yle: Tampereen pormestarin talousarvioesitys 2026 (tuloveroprosentti 7,60)', 'https://yle.fi/a/74-20189729', 'Tampereen tuloveroprosentti; vuoden 2027 lukua ei löytynyt.'],
- ['Tilastokeskus: Väestörakenne 2025 (1.4.2026)', 'https://stat.fi/fi/tilasto/vaerak', 'Väkiluku ja väestönkasvu kunnittain. Pelin vertailutaulukon kasvuluvut ovat ennakkotietoja Espoon tilinpäätöksen kautta.'],
+ ['Tilastokeskus: Väestörakenne 2025 (1.4.2026)', 'https://stat.fi/fi/tilasto/vaerak', 'Väkiluku 31.12.2024 ja 31.12.2025 kunnittain (taulukko 11ra). Pelin vertailutaulukon kasvuluvut on laskettu näistä.'],
  ['Verohallinto: kiinteistön arvo ja kiinteistöveroprosentit', 'https://vero.fi/henkiloasiakkaat/omaisuus/kiinteistovero/kiinteiston-arvo-ja-kiinteistoveroprosentit/', 'Kiinteistöveroprosenttien ala- ja ylärajat.']
 ];
 
