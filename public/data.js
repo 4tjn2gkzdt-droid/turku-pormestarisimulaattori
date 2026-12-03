@@ -44,7 +44,7 @@ const TOPICS = [
      src:'Lähde: '+TA+'.' },
    cards:[
     { id:'i1', life:40, t:'Lykkää isot tilahankkeet, joiden toteutustapaa ei ole päätetty, vuoden 2030 yli', y:[0,0,0,0], inv:[8,59,115.75,120.6], conf:1, src:'ta', hit:'lapset',
-      talous:'Talousarviossa on rivi "Suunnitellut hankkeet > 3 M€ (toteutusmuotoa ei ole päätetty)": 8,0 milj. € (2027), 59,0 (2028), 115,75 (2029) ja 120,6 milj. € (2030). Yhteensä 303,35 milj. €. Lykkäys pienentää lainanottoa saman verran. Tulos paranee vain korkojen kautta, koska poistot alkavat vasta, kun rakennus valmistuu. Pelin laskelma käyttää talousarvion 3,0 %:n korko-oletusta.',
+      talous:'Talousarviossa on rivi "Suunnitellut hankkeet > 3 M€ (toteutusmuotoa ei ole päätetty)": 8,0 milj. € (2027), 59,0 (2028), 115,75 (2029) ja 120,6 milj. € (2030). Yhteensä 303,35 milj. €. Lykkäys pienentää lainanottoa saman verran. Tulos paranee korkojen ja poistojen kautta. Peli olettaa poistojen alkavan vuosi menon jälkeen ja kestävän 40 vuotta (Turun poistosuunnitelma, palvelurakennukset), ja se käyttää talousarvion 3,0 %:n korko-oletusta.',
       ihmiset:'Rivillä on tilahankkeita, eli kouluja, päiväkoteja ja muita palvelutiloja. Talousarvion mukaan asukasmäärä kasvaa 212 481:stä (2026) 224 897:ään (2030). Jos tiloja ei rakenneta, kasvava asukasmäärä on palveltava nykyisissä tai vuokratiloissa.',
       aika:'Lykkäys ei poista tarvetta. Rakennus valmistuu myöhemmin, ja sen hinta voi nousta tai laskea. Velka siirtyy vuoden 2030 jälkeiseen aikaan, jota peli ei tältä osin laske.',
       laki:'Kunnan on järjestettävä esimerkiksi perusopetus (perusopetuslaki 628/1998) ja varhaiskasvatus (varhaiskasvatuslaki 540/2018). Laki ei määrää, omistaako kunta tilat itse vai vuokraako ne.',
