@@ -61,7 +61,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 .hud{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--paper);border-bottom:3px solid var(--accent)}
 .hud-in{max-width:680px;margin:0 auto;padding:10px 16px;display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
 .meter{display:flex;flex-direction:column;gap:4px;min-width:0}
-.meter .lab{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;opacity:.75}
+.meter .lab{font-size:.64rem;text-transform:uppercase;letter-spacing:.03em;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .meter .val{font-family:var(--mono);font-size:.86rem;white-space:nowrap}
 .track{height:6px;background:rgba(127,150,180,.35);border-radius:3px;overflow:hidden}
 .fill{height:100%;width:0;background:var(--gain);transition:width .25s}
@@ -260,6 +260,10 @@ body.is-intro .hud,body.is-intro main>header,body.is-intro .steps,body.is-intro 
 .slread{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .slread b{font-size:1.08rem}
 .box.fundbox b{display:block}
+.fill.warn{background:var(--warn)!important}
+.slcard{display:flex;flex-direction:column;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--rule)}
+.card .card-act{flex-wrap:nowrap}.card .card-act .btn{flex:1;padding-left:8px;padding-right:8px;font-size:.92rem}
+.vtabs{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
 table.dfc td:first-child{font-size:.84rem}
 table.dfc tr.sum td{font-weight:700;border-top:1.5px solid var(--ink)}
 table.dfc td.neg{color:var(--cost)}
@@ -438,7 +442,7 @@ table.pay td.r{padding-left:8px}
         <span class="conf c1"><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i></span>Budjettiluku tai oma valintasi: summa on kaupungin talousarviossa tai päätät sen itse.</span>
         <span class="conf c2"><span class="dots"><i class="f"></i><i class="f"></i><i></i></span>Staattinen arvio: peli on laskenut sen kaupungin luvuista olettaen, ettei kukaan muuta käyttäytymistään.</span>
         <span class="conf c3"><span class="dots"><i class="f"></i><i></i><i></i></span>Epävarma arvio: tulos riippuu siitä, miten ihmiset, yritykset, markkinat tai muut kunnat reagoivat.</span>
-        <span class="muted">Merkintä "Turun keino 2024" tai "Turun keino 2025" tarkoittaa, että kaupunki on jo käyttänyt samaa keinoa. Summa on kaupungin silloinen arvio. Koska keino on käytetty kerran, uusi säästö voi olla pienempi, ja siksi nämä kortit ovat epävarmoja arvioita.</span>
+        <span class="muted">Merkintä "Tehty myös 2024" tai "Tehty myös 2025" tarkoittaa, että kaupunki on jo käyttänyt samaa keinoa. Summa on kaupungin silloinen arvio. Koska keino on jo käytetty kerran, uusi säästö voi olla pienempi, ja siksi nämä kortit ovat epävarmoja arvioita.</span>
         <span class="muted">Merkintä "Pelin laskelma" kertoo, että peli on johtanut luvun itse kaupungin aineistosta. Vuosien 2031–2036 velkakäyrä on kokonaan pelin oma yksinkertaistus.</span>
       </div>
     </div>
@@ -463,6 +467,32 @@ table.pay td.r{padding-left:8px}
     <p class="lede" id="sumLede"></p>
     <div id="sumSay"></div>
     <div id="sumOverlap"></div>
+    <div id="advNote"></div>
+    <div class="stats">
+      <div class="stat"><div class="lab">Tilikauden tulos 2030</div><div class="big" id="sRes"></div><div class="sub" id="sResB"></div></div>
+      <div class="stat"><div class="lab">Velka eli lainakanta 2030</div><div class="big" id="sDebt"></div><div class="sub" id="sDebtB"></div></div>
+      <div class="stat"><div class="lab">Puskuri eli kertynyt ylijäämä 2030</div><div class="big" id="sSur"></div><div class="sub" id="sSurB"></div></div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <h3>Päätöksesi</h3>
+      <div style="overflow-x:auto"><table id="sumTable"></table></div>
+      <p class="muted small" id="sumNote"></p>
+    </div>
+
+    <div class="box" id="reportBox">
+      <h3>Minun valintani Turun pormestarina</h3>
+      <p class="small">Tallenna valintasi jaettavaksi: kuva sopii viestiin tai someen, koko raportissa ovat mukana perustelut ja lähteet.</p>
+      <label class="small" for="nameIn">Nimi raporttiin (ei pakollinen)</label>
+      <input id="nameIn" type="text" maxlength="40" autocomplete="off" style="font:inherit;padding:9px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--sheet);color:var(--ink)">
+      <div class="card-act">
+        <button class="btn primary" type="button" id="dlPng" hidden>Lataa kuva jaettavaksi</button>
+        <button class="btn" type="button" id="dlHtml" hidden>Lataa koko raportti</button>
+        <button class="btn ghost" type="button" id="cpTxt">Kopioi tekstinä</button>
+      </div>
+      <p class="small muted" id="repMsg" role="status"></p>
+      <textarea id="repTxt" hidden readonly rows="8" style="font:inherit;font-size:.85rem;width:100%;border:1px solid var(--rule);border-radius:6px;background:var(--sheet);color:var(--ink)"></textarea>
+    </div>
 
     <div style="display:flex;flex-direction:column;gap:8px">
       <h3>Lainakanta asukasta kohden 2026–2036</h3>
@@ -471,36 +501,6 @@ table.pay td.r{padding-left:8px}
       <p class="muted small">Vuodet 2027–2030 perustuvat kaupungin taloussuunnitelmaan ja valintoihisi. Pystyviivan jälkeen käyrä on pelin oma jatke: investoinnit pysyvät vuoden 2030 tasolla, toimintakate kasvaa 2,4 % ja verotulot sekä valtionosuudet kasvuoletuksen mukaan.</p>
     </div>
 
-    <div class="stats">
-      <div class="stat"><div class="lab">Tilikauden tulos 2030</div><div class="big" id="sRes"></div><div class="sub" id="sResB"></div></div>
-      <div class="stat"><div class="lab">Lainakanta 2030</div><div class="big" id="sDebt"></div><div class="sub" id="sDebtB"></div></div>
-      <div class="stat"><div class="lab">Kertynyt ylijäämä 2030</div><div class="big" id="sSur"></div><div class="sub" id="sSurB"></div></div>
-      <div class="stat"><div class="lab">Velkakatto 2029</div><div class="big" id="sAdj"></div><div class="sub" id="sAdjB"></div></div>
-      <div class="stat"><div class="lab">Toimintakatteen kasvu 2026–2029</div><div class="big" id="sTk"></div><div class="sub" id="sTkB"></div></div>
-      <div class="stat"><div class="lab">Lainakanta 2036</div><div class="big" id="sD36"></div><div class="sub" id="sD36B"></div></div>
-    </div>
-    <details class="box info">
-      <summary><b>Mitä valtuustossa sanottiin marraskuussa 2026</b></summary>
-      <p class="small">Valtuusto hyväksyi talousarvion 2027 yksimielisesti. Sen sisällöstä ei äänestetty, mutta keskustelua käytiin noin puolitoista tuntia. Yle kokosi siitä esimerkiksi seuraavat näkemykset:</p>
-      <ul class="plain">
-        <li>Velaksi eläminen ei voi olla oikea toimintatapa.</li>
-        <li>Talousarvio ei korjaa tilannetta, joten vaikeimmat päätökset siirtyvät ensi vuoteen.</li>
-        <li>Sopeutusta ei pidä tehdä pelkillä leikkauksilla, vaan myös verotulot pitää ottaa mukaan neuvotteluihin.</li>
-        <li>Väestönkasvu ei lisää verotuloja, joten hyvätuloiset asukkaat pitää pitää kaupungissa.</li>
-        <li>Päätökset pitää tehdä harkiten, koska talouden elpyminen voi tuoda lisää työllisyyttä ja verotuloja.</li>
-      </ul>
-      <p class="small">Puolivälitarkastelussa keväällä 2027 vaihtoehtoina mainittiin veronkorotukset, investointien tarkistaminen ja palvelujen sopeuttaminen. Ylen mukaan velka voi lähestyä kolmea miljardia euroa vuosikymmenen lopulla.</p>
-      <p class="small muted">Lähde: Yle 16.11.2026. Peli ei nimeä puhujia eikä puolueita.</p>
-    </details>
-    <details class="box info">
-      <summary><b>Miten mittarit lasketaan</b></summary>
-      <ul class="plain">
-        <li><b>Kertynyt ylijäämä</b>: tilinpäätöksen 2025 ylijäämä 269,5 milj. €, josta vähennetään vuoden 2026 talousarvion alijäämä 19,0 milj. € ja vuosien 2027–2030 tulokset. Pormestariohjelman poikkeustilannemenettely käynnistyy, jos kertyneet ylijäämät laskevat alle 100 milj. euron.</li>
-        <li><b>Velkakatto</b>: pormestariohjelman mukaan oikaistu lainakanta (lainakanta miinus antolainat, mukaan lukien kaupungin rahoitusvastuulla olevien kiinteistöyhtiöiden lainat) saa olla vuoden 2029 lopussa enintään 7 200 € asukasta kohden. Talousarvio ei kerro ennustettua oikaistua lainakantaa. Peli laskee sen tilinpäätöksen 2025 lainakannasta ja antolainasaamisista sekä talousarvion rahoituslaskelmasta ja lisää osavuosikatsauksen ja oman laskelman eron vuodelta 2025 (noin 47 milj. €) kiinteistöyhtiöiden lainojen arvioksi. Luku on epävarma.</li>
-        <li><b>Toimintakatteen kasvu</b>: pormestariohjelman talouden perusuran mukaan toimintakate saa kasvaa vuosina 2026–2029 keskimäärin enintään 3,0 % vuodessa. Peli laskee kasvun vuoden 2025 tilinpäätöksestä vuoden 2029 suunnitelmaan.</li>
-        <li><b>Korot</b>: talousarvio olettaa 3,0 %:n keskikoron. Korkosäätimen muutos siirtyy lainakantaan neljässä vuodessa, koska osa lainoista on suojattu.</li>
-      </ul>
-    </details>
 
     <div class="slider">
       <label for="gSl"><span>Verotulojen ja valtionosuuksien kasvu</span><output id="gOut"></output></label>
@@ -532,28 +532,40 @@ table.pay td.r{padding-left:8px}
       <p class="small muted">Luokittelu on pelin oma ja karkea: jokainen kortti on sijoitettu siihen ryhmään, johon se ensisijaisesti osuu. Mukana ovat sekä säästöt että lisäykset itseisarvoina, investointien osalta vuosien 2027–2030 summa.</p>
     </div>
 
-    <div style="display:flex;flex-direction:column;gap:8px">
-      <h3>Päätöksesi</h3>
-      <div style="overflow-x:auto"><table id="sumTable"></table></div>
-      <p class="muted small" id="sumNote"></p>
+    <details class="more"><summary>Lisää mittareita ja taustaa</summary>
+      <div style="display:flex;flex-direction:column;gap:14px;margin-top:14px">
+    <div class="stats">
+      <div class="stat"><div class="lab">Velkakatto 2029</div><div class="big" id="sAdj"></div><div class="sub" id="sAdjB"></div></div>
+      <div class="stat"><div class="lab">Toimintakatteen kasvu 2026–2029</div><div class="big" id="sTk"></div><div class="sub" id="sTkB"></div></div>
+      <div class="stat"><div class="lab">Lainakanta 2036</div><div class="big" id="sD36"></div><div class="sub" id="sD36B"></div></div>
     </div>
+    <details class="box info">
+      <summary><b>Mitä valtuustossa sanottiin marraskuussa 2026</b></summary>
+      <p class="small">Valtuusto hyväksyi talousarvion 2027 yksimielisesti. Sen sisällöstä ei äänestetty, mutta keskustelua käytiin noin puolitoista tuntia. Yle kokosi siitä esimerkiksi seuraavat näkemykset:</p>
+      <ul class="plain">
+        <li>Velaksi eläminen ei voi olla oikea toimintatapa.</li>
+        <li>Talousarvio ei korjaa tilannetta, joten vaikeimmat päätökset siirtyvät ensi vuoteen.</li>
+        <li>Sopeutusta ei pidä tehdä pelkillä leikkauksilla, vaan myös verotulot pitää ottaa mukaan neuvotteluihin.</li>
+        <li>Väestönkasvu ei lisää verotuloja, joten hyvätuloiset asukkaat pitää pitää kaupungissa.</li>
+        <li>Päätökset pitää tehdä harkiten, koska talouden elpyminen voi tuoda lisää työllisyyttä ja verotuloja.</li>
+      </ul>
+      <p class="small">Puolivälitarkastelussa keväällä 2027 vaihtoehtoina mainittiin veronkorotukset, investointien tarkistaminen ja palvelujen sopeuttaminen. Ylen mukaan velka voi lähestyä kolmea miljardia euroa vuosikymmenen lopulla.</p>
+      <p class="small muted">Lähde: Yle 16.11.2026. Peli ei nimeä puhujia eikä puolueita.</p>
+    </details>
+    <details class="box info">
+      <summary><b>Miten mittarit lasketaan</b></summary>
+      <ul class="plain">
+        <li><b>Kertynyt ylijäämä</b>: tilinpäätöksen 2025 ylijäämä 269,5 milj. €, josta vähennetään vuoden 2026 talousarvion alijäämä 19,0 milj. € ja vuosien 2027–2030 tulokset. Pormestariohjelman poikkeustilannemenettely käynnistyy, jos kertyneet ylijäämät laskevat alle 100 milj. euron.</li>
+        <li><b>Velkakatto</b>: pormestariohjelman mukaan oikaistu lainakanta (lainakanta miinus antolainat, mukaan lukien kaupungin rahoitusvastuulla olevien kiinteistöyhtiöiden lainat) saa olla vuoden 2029 lopussa enintään 7 200 € asukasta kohden. Talousarvio ei kerro ennustettua oikaistua lainakantaa. Peli laskee sen tilinpäätöksen 2025 lainakannasta ja antolainasaamisista sekä talousarvion rahoituslaskelmasta ja lisää osavuosikatsauksen ja oman laskelman eron vuodelta 2025 (noin 47 milj. €) kiinteistöyhtiöiden lainojen arvioksi. Luku on epävarma.</li>
+        <li><b>Toimintakatteen kasvu</b>: pormestariohjelman talouden perusuran mukaan toimintakate saa kasvaa vuosina 2026–2029 keskimäärin enintään 3,0 % vuodessa. Peli laskee kasvun vuoden 2025 tilinpäätöksestä vuoden 2029 suunnitelmaan.</li>
+        <li><b>Korot</b>: talousarvio olettaa 3,0 %:n keskikoron. Korkosäätimen muutos siirtyy lainakantaan neljässä vuodessa, koska osa lainoista on suojattu.</li>
+      </ul>
+    </details>
 
-    <div class="box" id="reportBox">
-      <h3>Minun valintani Turun pormestarina</h3>
-      <p class="small">Tallenna valintasi jaettavaksi: kuva sopii viestiin tai someen, koko raportissa ovat mukana perustelut ja lähteet.</p>
-      <label class="small" for="nameIn">Nimi raporttiin (ei pakollinen)</label>
-      <input id="nameIn" type="text" maxlength="40" autocomplete="off" style="font:inherit;padding:9px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--sheet);color:var(--ink)">
-      <div class="card-act">
-        <button class="btn primary" type="button" id="dlPng" hidden>Lataa kuva jaettavaksi</button>
-        <button class="btn" type="button" id="dlHtml" hidden>Lataa koko raportti</button>
-        <button class="btn ghost" type="button" id="cpTxt">Kopioi tekstinä</button>
       </div>
-      <p class="small muted" id="repMsg" role="status"></p>
-      <textarea id="repTxt" hidden readonly rows="8" style="font:inherit;font-size:.85rem;width:100%;border:1px solid var(--rule);border-radius:6px;background:var(--sheet);color:var(--ink)"></textarea>
-    </div>
-
+    </details>
     <div class="note">
-      <b>Mitä laskuri ei huomioi.</b> Kortit ovat pääosin staattisia arvioita kaupungin omista luvuista. Investointien vähentäminen pienentää myöhemmin myös poistoja, mutta peli ei laske sitä, koska poistoaikoja ei ole aineistossa. Valintojen vaikutusta muuttoliikkeeseen, työllisyyteen ja yritysten sijoittumiseen ei ole laskettu. Velkakäyrä vuoden 2030 jälkeen on pelin oma yksinkertaistus, ei kaupungin ennuste.
+      <b>Mitä laskuri ei huomioi.</b> Kortit ovat pääosin staattisia arvioita kaupungin omista luvuista. Investointikorttien poistot peli laskee itse Turun poistosuunnitelman ajoilla tasapoistoina. Valintojen vaikutusta muuttoliikkeeseen, työllisyyteen ja yritysten sijoittumiseen ei ole laskettu. Velkakäyrä vuoden 2030 jälkeen on pelin oma yksinkertaistus, ei kaupungin ennuste.
     </div>
     <div class="navrow"><button class="btn ghost" type="button" id="backBtn">Edellinen</button><button class="btn ghost" type="button" id="resetBtn">Aloita alusta</button></div>
   </section>
@@ -676,7 +688,7 @@ function renderHud(){
   $('hY1').textContent = `${sM(z.imp)} / ${nf(S.target)}`;
   $('hY4').textContent = `${nf(p[3].sur,0)}`;
   const f=(el,v,t)=>{ el.style.width=Math.max(0,Math.min(100,Math.abs(v)/t*100))+'%'; el.classList.toggle('neg',v<0); };
-  f($('hY1f'),z.imp,S.target); f($('hY4f'),p[3].sur,B.sur26); $('hY4f').classList.toggle('neg',p[3].sur<100);
+  f($('hY1f'),z.imp,S.target); f($('hY4f'),p[3].sur,B.sur26); $('hY4f').classList.toggle('neg',p[3].sur<100); $('hY4f').classList.toggle('warn',p[3].sur>=100&&p[3].sur<150);
   $('hDebtV').textContent = eur(p[3].pc)+'/as';
 }
 function confHTML(c){ const n=4-c.conf; return `<span class="conf c${c.conf}"><span class="dots">${[1,2,3].map(i=>`<i class="${i<=n?'f':''}"></i>`).join('')}</span>${c.src==='own'?'Oma valinta':CONF[c.conf]}</span>`; }
@@ -686,7 +698,7 @@ function payHTML(d){
   const row=m=>{ const yv=taxable(m)*d/100; return `<tr><td>${m.toString().replace(/\B(?=(\d{3})+$)/g,' ')} €/kk</td><td class="r">${e(yv/12)}</td><td class="r">${e0(yv)}</td></tr>`; };
   return `<div class="rel paybox"><span class="cap" style="color:var(--ink)"><b>Esimerkki: palkansaajan kunnallisvero ${d<0?'pienenee':'kasvaa'}</b></span><table class="pay"><thead><tr><th>Bruttopalkka</th><th class="r">/ kk</th><th class="r">/ vuosi</th></tr></thead><tbody>${PAYS.map(row).join('')}</tbody></table><span class="cap"><span class="tag calc">Pelin laskelma</span> Vuosiansio 12,5 kuukauden palkka, josta vähennetty noin 9 % vakuutusmaksuja ja 750 € tulonhankkimisvähennys. Kunnallisverotuksen vähennykset (esimerkiksi ansiotulovähennys ja perusvähennys) pienentävät verotettavaa tuloa tätä enemmän, joten luvut ovat yläraja. Mitä pienempi tulo, sitä suurempi on vähennysten osuus.</span></div>`;
 }
-function wd(c,v){ const rev=c.rev!==undefined?c.rev:c.topic.kind==='Tulot'; return (v>=0?(rev?'Tuo ':'Säästää '):(rev?'Vie tuloja ':'Maksaa '))+nf(v)+' milj. €'; }
+function wd(c,v){ c=CARD[c.id]||c; const rev=c.rev!==undefined?c.rev:c.topic.kind==='Tulot'; return (v>=0?(rev?'Tuo ':'Säästää '):(rev?'Vie tuloja ':'Maksaa '))+nf(v)+' milj. €'; }
 function amtTxt(c){
   const yy=c.y||[0,0,0,0], ci=cumInv(c);
   if(ci && !yy.some(v=>v)) return `Velkaa ${nf(ci,0)} milj. € ${ci>0?'vähemmän':'enemmän'} 2030`;
@@ -700,20 +712,23 @@ function kindTag(c){
   if(cumInv(c)&&!(c.y||[]).some(v=>v)) return '<span class="tag">Kertaluonteinen: vaikuttaa velkaan, ei poistoja</span>';
   return '<span class="tag">Käyttötalous: vaikuttaa joka vuosi</span>';
 }
-function cardHTML(c,topic){
+function cardHTML(c,topic,compact){
   const on=S.picked.has(c.id), m=cardImp(c), ci=cumInv(c); const cls=(m>0.005||ci>0)?'gain':(m<-0.005||ci<0)?'cost':'zero';
   const share=Math.abs(m)/S.target;
-  const views=[['talous','Talous'],['ihmiset','Ihmiset'],['aika','Aikajänne'],['laki','Laki ja sopimukset'],['esim','Muualla'],['lahde','Lähde']].filter(v=>c[v[0]]);
+  const views=[['talous','Talous'],['ihmiset','Ihmiset'],['aika','Aikajänne'],['laki','Laki'],['esim','Muualla'],['lahde','Lähde']].filter(v=>c[v[0]]);
   const ov=S.open[c.id];
+  if(compact) return `<div class="slcard" id="c-${c.id}">${c.pay?payHTML(c.pay):''}<div class="tags">${confHTML(c)}<span class="tag ${SRC[c.src][0]}">${SRC[c.src][1]}</span></div>
+    <div class="card-act"><button class="btn ghost" type="button" data-open="${c.id}" aria-expanded="${!!ov}">${ov?'Sulje':'Seuraukset'}</button></div>
+    ${ov?`<div class="views"><div class="vtabs" role="tablist">${views.map(v=>`<button type="button" role="tab" data-view="${c.id}:${v[0]}" aria-selected="${ov===v[0]}">${v[1]}</button>`).join('')}</div><p class="vbody">${c[ov]||c.talous}</p></div>`:''}</div>`;
   return `<article class="card ${on?'on':''}" id="c-${c.id}">
     <div class="card-top"><h3>${c.t}</h3><span class="amt ${cls}">${amtTxt(c)}</span></div>
-    ${Math.abs(m)>0.005?`<div class="rel"><div class="track"><div class="fill ${m<0?'neg':''}" style="width:${Math.min(100,share*100)}%"></div></div><span class="cap">${m<0?'Kasvattaa tarvetta':'Kattaa'} ${pct(share)} vuoden 2030 tavoitteesta · tulos 2030 ${fmtM(m)}${(ci||Math.abs(m-(c.y?c.y[3]:0))>0.05)?' korot ja poistot mukaan lukien, pelin laskelma':''}</span></div>`:''}
+    ${Math.abs(m)>0.005?`<div class="rel"><div class="track"><div class="fill ${m<0?'neg':''}" style="width:${Math.min(100,share*100)}%"></div></div><span class="cap">${m<0?'Kasvattaa tarvetta '+pct(share):pct(share)+' tavoitteesta'}${ci?` · tulos 2030 ${fmtM(m)} (korot ja poistot, pelin laskelma)`:''}</span></div>`:''}
     ${c.pay?payHTML(c.pay):''}
-    <div class="tags">${kindTag(c)}${confHTML(c)}<span class="tag ${SRC[c.src][0]}">${c.src==='hist'?'Turun keino '+c.hist:SRC[c.src][1]}</span>${c.group?'<span class="tag">Vaihtoehto: vain yksi voidaan valita</span>':''}</div>
+    <div class="tags">${confHTML(c)}${c.src==='own'?'':`<span class="tag ${SRC[c.src][0]}">${c.src==='hist'?'Tehty myös '+c.hist:SRC[c.src][1]}</span>`}${kindTag(c)}${c.group?'<span class="tag">Vaihtoehto: vain yksi voidaan valita</span>':''}</div>
     ${overlapsFor(c.id).map(x=>`<div class="note small"><b>${on?'Päällekkäinen':'Jos valitset tämän, huomaa päällekkäisyys'}: ${x.other.t}.</b> ${x.o.txt}</div>`).join('')}
     <div class="card-act">
       <button class="btn pick" type="button" data-pick="${c.id}" aria-pressed="${on}">${on?'Valittu · poista':'Valitse'}</button>
-      <button class="btn ghost" type="button" data-open="${c.id}" aria-expanded="${!!ov}">${ov?'Sulje tarkastelu':'Tarkastele seurauksia'}</button>
+      <button class="btn ghost" type="button" data-open="${c.id}" aria-expanded="${!!ov}">${ov?'Sulje':'Seuraukset'}</button>
     </div>
     ${ov?`<div class="views"><div class="vtabs" role="tablist">${views.map(v=>`<button type="button" role="tab" data-view="${c.id}:${v[0]}" aria-selected="${ov===v[0]}">${v[1]}</button>`).join('')}</div><p class="vbody">${c[ov]||c.talous}</p></div>`:''}
   </article>`;
@@ -723,9 +738,9 @@ function slideHTML(t){
   return groups.map(g=>{ const G=SLIDES[g], cs=t.cards.filter(c=>c.slide===g), cur=cs.find(c=>S.picked.has(c.id)), zero=[...Array(G.n).keys()].find(i=>!cs.some(c=>c.pos===i)), i=cur?cur.pos:zero;
     return `<div class="card slidebox ${cur?'on':''}"><h3>${G.title}</h3><p class="small muted">${G.lead}</p>
       <div class="slrow"><button class="btn" type="button" data-slstep="${g}:-1" aria-label="${G.lo}" ${i<=0?'disabled':''}>−</button><input type="range" data-slide="${g}" min="0" max="${G.n-1}" step="1" value="${i}" aria-label="${G.title}"><button class="btn" type="button" data-slstep="${g}:1" aria-label="${G.hi}" ${i>=G.n-1?'disabled':''}>+</button></div>
-      <div class="slends"><span>← ${G.lo}</span><span>${i+1} / ${G.n}</span><span>${G.hi} →</span></div>
-      <div class="slread"><b>${cur?cur.sl:G.zero}</b><span class="amt ${cur?(cur.d>0?'gain':'cost'):'zero'}">${cur?'2028: '+fmtM(cur.y[1])+' · 2030: '+fmtM(cur.y[3]):'±0 €'}</span></div>
-      ${cur?'':`<p class="small">${G.zeroTxt}</p>`}</div>${cur?cardHTML(cur,t):''}`; }).join('');
+      <div class="slends"><span>← ${G.lo}</span><span><b>${(G.base+(cur?cur.d:0)).toFixed(2).replace('.',',')} %</b></span><span>${G.hi} →</span></div>
+      <div class="slread"><b>${cur?G.base.toFixed(2).replace('.',',')+' % → '+(G.base+cur.d).toFixed(2).replace('.',',')+' %':G.zero}</b><span class="amt ${cur?(cur.d>0?'gain':'cost'):'zero'}">${cur?wd(CARD[cur.id],cur.y[3])+' vuonna 2030':'±0 €'}</span></div>
+      ${cur?'':`<p class="small">${G.zeroTxt}</p>`}${cur?cardHTML(cur,t,true):''}</div>`; }).join('');
 }
 function setSlide(g,i){ const t=TOPICS.find(t=>t.cards.some(c=>c.slide===g)); t.cards.filter(c=>c.slide===g).forEach(c=>S.picked.delete(c.id)); const c=t.cards.find(c=>c.slide===g&&c.pos===i); if(c) S.picked.add(c.id); render(); }
 function renderTopic(){
@@ -777,6 +792,7 @@ function renderSummary(){
   $('sumHead').textContent = (gap<=0 ? 'Vuoden 2030 tavoite täyttyy' : `Tavoitteesta puuttuu ${nf(gap)} milj. €`)+(alt?' omilla oletuksillasi':'');
   $('sumLede').textContent = `Valintasi parantavat vuoden 2030 tulosta ${fmtM(z.imp)}, kun tavoite on ${nf(S.target)} milj. €. Tulos on silloin ${sM(p[3].res)} milj. € (suunnitelmassa −50,7). Luku on laskettu talousarvion kasvu- ja korko-oletuksilla; säätimet muuttavat alla olevia mittareita.`;
   $('sumSay').innerHTML=advisorSay(z,p);
+  { const A=S.adv&&ADVISORS.find(a=>a.id===S.adv); $('advNote').innerHTML = A ? `<div class="box small"><b>${A.name}: ${A.line||''}</b><p>Linjassa on ${S.picked.size} valintaa, ja ne näkyvät alla kohdassa Päätöksesi. Voit muuttaa niitä aihe kerrallaan.</p><div class="card-act"><button class="btn" type="button" data-go="1">Muokkaa aiheittain</button></div></div>` : ''; }
   renderChart(p,b,ph,pl,pn);
   $('keyNorm').hidden=!H;
   $('sumOverlap').innerHTML = z.over.length ? `<div class="note"><b>Päällekkäisiä valintoja: ${z.over.length}.</b> Kortit on laskettu erikseen, joten yhteisvaikutus voi poiketa summasta.<ul class="plain" style="margin-top:6px">${z.over.map(o=>`<li><b>${CARD[o.a].t}</b> ja <b>${CARD[o.b].t}</b>: ${o.txt}</li>`).join('')}</ul></div>` : '';
@@ -810,6 +826,7 @@ function renderAdvs(){
 function render(){
   document.querySelectorAll('[data-step]').forEach(s=>{ const k=s.dataset.step; s.hidden = !(k==='topic' ? (S.step>=1&&S.step<=N()) : k==='sum' ? S.step===SUM() : S.step===0); });
   document.querySelectorAll('#targetSeg button').forEach(b=>b.setAttribute('aria-pressed', +b.dataset.t===S.target));
+  document.querySelector('footer').hidden = S.step>=1&&S.step<=N();
   renderSteps(); renderHud();
   if(S.step===0) renderAdvs();
   if(S.step>=1&&S.step<=N()) renderTopic();
