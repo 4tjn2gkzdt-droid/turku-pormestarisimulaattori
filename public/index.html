@@ -4,10 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Turun pormestarisimulaattori</title>
-<meta name="description" content="Olet Turun pormestari. Tee kaupungin linja vuosille 2027–2030 kaupungin omilla talousluvuilla ja katso, mihin velka päätyy.">
+<meta name="description" content="Ota Turku haltuun. Tee Turun talousarvio kaupungin omilla luvuilla ja katso, mihin velka päätyy.">
 <meta property="og:title" content="Turun pormestarisimulaattori">
-<meta property="og:description" content="Tee Turun talousarvio kaupungin omilla luvuilla. Mitä rakennetaan, mistä säästetään, millä veroprosentilla?">
+<meta property="og:description" content="Ota Turku haltuun">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://turku-pormestarisimulaattori.fym5tctscr-1d5.workers.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Turun pormestarisimulaattori">
+<meta property="og:url" content="https://turku-pormestarisimulaattori.fym5tctscr-1d5.workers.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Turun pormestarisimulaattori">
+<meta name="twitter:description" content="Ota Turku haltuun">
+<meta name="twitter:image" content="https://turku-pormestarisimulaattori.fym5tctscr-1d5.workers.dev/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
@@ -251,6 +260,12 @@ body.is-intro .hud,body.is-intro main>header,body.is-intro .steps,body.is-intro 
 .slread{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .slread b{font-size:1.08rem}
 .box.fundbox b{display:block}
+.goals{display:flex;flex-direction:column;gap:8px}
+.goals button{text-align:left;border:1.5px solid var(--rule);border-radius:10px;background:var(--sheet);padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+.goals button b{font-family:var(--display);font-size:1.1rem}
+.goals button span{font-size:.88rem;color:var(--muted)}
+.goals button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 4px 0 0 var(--accent)}
+.goals button[aria-pressed="true"] span{color:var(--ink)}
 .tag.hist{border-color:#6d5a9c;color:#6d5a9c}
 :root[data-theme="dark"] .tag.hist{border-color:#b9a6e8;color:#b9a6e8}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tag.hist{border-color:#b9a6e8;color:#b9a6e8}}
@@ -270,8 +285,8 @@ table.pay td.r{padding-left:8px}
 
 <div class="hud" role="status" aria-live="polite">
   <div class="hud-in">
-    <div class="meter"><span class="lab">Tavoite 2030, milj. €</span><span class="val" id="hY1"></span><div class="track"><div class="fill" id="hY1f"></div></div></div>
-    <div class="meter"><span class="lab">Puskuri 2030, milj. €</span><span class="val" id="hY4"></span><div class="track"><div class="fill" id="hY4f"></div></div></div>
+    <div class="meter"><span class="lab">Kasassa / tavoite, M€</span><span class="val" id="hY1"></span><div class="track"><div class="fill" id="hY1f"></div></div></div>
+    <div class="meter"><span class="lab">Puskuri 2030, M€</span><span class="val" id="hY4"></span><div class="track"><div class="fill" id="hY4f"></div></div></div>
     <button class="debt" id="hDebt" type="button" aria-label="Näytä velkanäkymä"><small>Velka 2030</small><b id="hDebtV"></b></button>
   </div>
 </div>
@@ -299,7 +314,6 @@ table.pay td.r{padding-left:8px}
     <div><button class="btn primary" type="button" id="introBtn" data-i="go"></button></div>
   </section>
   <header style="padding-top:22px;display:flex;flex-direction:column;gap:6px">
-    <span class="eyebrow">Prototyyppi 2 · 7 aihetta · 39 korttia · tiedot 3.12.2026</span>
     <h1 style="overflow-wrap:anywhere;font-size:clamp(1.45rem,6.6vw,2.4rem)">Turun pormestari&shy;simulaattori</h1>
   </header>
 
@@ -311,13 +325,14 @@ table.pay td.r{padding-left:8px}
     <p class="lede">Valitse ensin, kuinka paljon aiot parantaa kaupungin tulosta vuoteen 2030 mennessä. Sen alla näet, mihin rahat menevät, mistä ne tulevat ja mikä taloutta painaa.</p>
 
     <div style="display:flex;flex-direction:column;gap:8px">
-      <h3>Valitse tavoite vuodelle 2030</h3>
-      <div class="seg" id="targetSeg" role="group" aria-label="Tavoite vuodelle 2030">
-        <button type="button" data-t="25"><b>25</b><span>milj. €: puolita alijäämä</span></button>
-        <button type="button" data-t="50.7"><b>50,7</b><span>milj. €: alijäämä nollaan</span></button>
-        <button type="button" data-t="70"><b>70</b><span>milj. €: ylijäämää 20 milj. €</span></button>
+      <h3>Mihin pyrit vuonna 2030?</h3>
+      <p class="small">Jos mitään ei muuteta, kaupungin menot ovat vuonna 2030 tuloja 50,7 milj. € suuremmat. Valitse, kuinka paljon haluat parantaa tilannetta.</p>
+      <div class="goals" id="targetSeg" role="group" aria-label="Tavoite vuodelle 2030">
+        <button type="button" data-t="25"><b>Puolita alijäämä</b><span>Menot ylittävät tulot enää noin 25 milj. eurolla. Säästöjä tai lisätuloja tarvitaan 25 milj. €.</span></button>
+        <button type="button" data-t="50.7"><b>Tasapaino</b><span>Tulot ja menot ovat tasan. Säästöjä tai lisätuloja tarvitaan 50,7 milj. €.</span></button>
+        <button type="button" data-t="70"><b>Tasapaino ja puskuri</b><span>Kaupunki jää 20 milj. € plussalle. Säästöjä tai lisätuloja tarvitaan 70 milj. €.</span></button>
       </div>
-      <p class="muted small">Kaupungilla ei ole virallista euromääräistä sopeutustavoitetta. Taloussuunnitelman mukaan vuoden 2030 alijäämä on 50,7 milj. €, ja jokainen vuosi 2027–2030 on alijäämäinen. Tavoitteet ovat pelin tarjoamia vaihtoehtoja. Kaupunki käsittelee talouden kehystä, velkakattoa ja verolinjaa puolivälitarkastelussa keväällä 2027.</p>
+      <p class="muted small">Kaupungilla ei ole virallista euromääräistä säästötavoitetta. Tavoitteet ovat pelin tarjoamia vaihtoehtoja. Kaupunki käsittelee taloutensa linjaa puolivälitarkastelussa keväällä 2027. (Taloussuunnitelma 2027–2030, s. 43)</p>
     </div>
 
     <div style="display:flex;flex-direction:column;gap:8px">
