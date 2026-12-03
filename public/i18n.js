@@ -119,7 +119,20 @@ const L_RULES = [
  [/^Tilikauden tulos 2030: (.+) \(suunnitelmassa (.+)\)$/, 'Räkenskapsperiodens resultat 2030: $1 (i planen $2)', 'Result for 2030: $1 (plan: $2)'],
  [/^Tuloksen parannus 2030: (.+) \(tavoite (.+)\)$/, 'Resultatförbättring 2030: $1 (mål $2)', 'Result improvement 2030: $1 (target $2)'],
  [/^Varmat luvut (.+), staattiset arviot (.+), epävarmat arviot (.+) \(vuoden 2030 tulosparannus\)\.$/, 'Säkra siffror $1, statiska uppskattningar $2, osäkra uppskattningar $3 (resultatförbättring 2030).', 'Certain figures $1, static estimates $2, uncertain estimates $3 (2030 result improvement).'],
- [/^• (.+): ((?:velka )?[+−]?[\d  ,]+ milj\. € \(2030\)) \((.+)\)$/, '• {1}: {2} ({3})', '• {1}: {2} ({3})'],
+ [/^• (.+): ((?:velka )?[+−]?[\d  ,]+ milj\. € \(\d{4}\)(?:, velka [+−]?[\d  ,]+ milj\. €)?) \((.+)\)$/, '• {1}: {2} ({3})', '• {1}: {2} ({3})'],
+ [/^([+−]?[\d  ,]+ milj\. €) \((\d{4})\), velka (.+)$/, '$1 ($2), skuld $3', '$1 ($2), debt $3'],
+ [/^([+−]?[\d  ,]+ milj\. €) \((\d{4})\)$/, '$1 ($2)', '$1 ($2)'],
+ [/^Tuo (.+)\/v$/, 'Ger $1/år', 'Brings in $1/yr'],
+ [/^(\d{4}): Tuo (.+)$/, '$1: ger $2', '$1: brings in $2'],
+ [/^korkoineen (.+) \(pelin laskelma\)$/, 'med räntor $1 (spelets beräkning)', 'with interest $1 (game’s calculation)'],
+ [/^Valintasi muuttavat vuoden 2030 tulosta (.+) talousarvion oletuksilla, kun tavoite on (.+)\. Omilla oletuksillasi tulos on (.+) \(kaupungin suunnitelma samoilla oletuksilla (.+)\)\.$/, 'Dina val ändrar resultatet för 2030 med $1 med budgetens antaganden, när målet är $2. Med dina antaganden blir resultatet $3 (stadens plan med samma antaganden $4).', 'Your choices change the 2030 result by $1 on the budget’s assumptions, against a target of $2. On your assumptions the result is $3 (the city’s plan on the same assumptions: $4).'],
+ [/^Valintasi muuttavat vuoden 2030 tulosta (.+) talousarvion oletuksilla, kun tavoite on (.+)\. Tulos on silloin (.+) \(suunnitelmassa (.+)\)\.$/, 'Dina val ändrar resultatet för 2030 med $1 med budgetens antaganden, när målet är $2. Resultatet blir då $3 (i planen $4).', 'Your choices change the 2030 result by $1 on the budget’s assumptions, against a target of $2. The result is then $3 (plan: $4).'],
+ [/^Varmuus: varmat (.+)$/, 'Säkerhet: säkra $1', 'Certainty: certain $1'],
+ [/^staattiset arviot (.+)$/, 'statiska uppskattningar $1', 'static estimates $1'],
+ [/^epävarmat (.+)$/, 'osäkra $1', 'uncertain $1'],
+ [/^suunnitelma (.+)$/, 'i planen $1', 'plan $1'],
+ [/^velka ([+−].+)$/, 'skuld $1', 'debt $1'],
+ [/^ja (\d+) muuta päätöstä$/, 'och $1 andra beslut', 'and $1 more decisions'],
  [/^(\S+kuu) 2027, (\S+) klo (.+)$/, '{1} 2027, {2} kl. $3', '{1} 2027, {2} at $3'],
  [/^(maanantai|tiistai|keskiviikko|torstai|perjantai|lauantai|sunnuntai) klo (.+)$/, '{1} kl. $2', '{1} at $2'],
  [/^Aihe (\d+)\/(\d+)$/, 'Ämne $1/$2', 'Topic $1/$2'],
@@ -143,8 +156,12 @@ const L_RULES = [
 ];
 let LANG = 'fi';
 function trUnits(s){
-  if(LANG==='sv') return s.replace(/milj\. €/g,'mn €').replace(/%-yks\./g,'procentenh.').replace(/€\/kk/g,'€/mån').replace(/\/ v\b/g,'/ år').replace(/\/as\b/g,'/inv.');
-  if(LANG==='en') return s.replace(/([+−\-±]?)(\d[\d  ]*(?:,\d+)?)\s?milj\. €/g,(m,a,b)=>a+'€'+b.trim().replace(/ /g,',')+'m').replace(/milj\. €/g,'€ million').replace(/%-yks\./g,'pp').replace(/€\/kk/g,'€/month').replace(/\/ v\b/g,'/ yr').replace(/\/as\b/g,'/resident').replace(/(\d),(\d)/g,'$1.$2').replace(/(\d) (\d{3})\b/g,'$1,$2').replace(/(\d) %/g,'$1%');
+  if(LANG==='sv') return s.replace(/milj\. €/g,'mn €').replace(/ M€/g,' mn €').replace(/%-yks\./g,'procentenh.').replace(/€\/kk/g,'€/mån').replace(/\/ v\b/g,'/ år').replace(/\/as\b/g,'/inv.');
+  if(LANG==='en'){ const N='(\\d{1,3}(?:[  ]\\d{3})*(?:,\\d+)?)', num=x=>x.replace(',','.').replace(/[  ](?=\d{3})/g,'\u2009');
+    return s.replace(new RegExp('([+−\\-±]?)'+N+'\\s?(?:milj\\. €|M€)','g'),(m,a,b)=>a+'€'+num(b)+'m')
+     .replace(new RegExp('([+−\\-±]?)'+N+'\\s?€(\\/kk|\\/as)?','g'),(m,a,b,u)=>a+'€'+num(b)+(u==='/kk'?'/month':u==='/as'?'/resident':''))
+     .replace(/\d{1,3}(?:[  ]\d{3})+(?:,\d+)?|\d+,\d+/g,m=>num(m))
+     .replace(/milj\. €/g,'€ million').replace(/%-yks\./g,'pp').replace(/€\/kk/g,'€/month').replace(/\/ v\b/g,'/ yr').replace(/\/as\b/g,'/resident').replace(/(\d) %/g,'$1%').replace(/\u2009/g,','); }
   return s;
 }
 function tr(s){

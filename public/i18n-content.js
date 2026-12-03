@@ -2027,10 +2027,6 @@ const L_CONTENT = {
 "Åbos inkomstskatt ger 354,9 mn € år 2027 med skattesatsen 7,1. En procentenhet motsvarar alltså cirka 50 mn €, och 0,5 procentenheter cirka 25,0 mn €. Åren 2028–2030 växer summan med skattebasen. Kalkylen är statisk: den antar att skattesatsen inte påverkar flyttningar eller inkomster.",
 "Turku’s income tax yields €354.9m in 2027 at a rate of 7.1. One percentage point is therefore about €50m, and 0.5 percentage points about €25.0m. In 2028–2030 the amount grows with the tax base. The calculation is static: it assumes the tax rate does not affect migration or incomes."
 ],
-"Kunnalla on perustuslain 121 §:n mukaan verotusoikeus. Valtuusto päättää veroprosentista vuosittain, ja se on ilmoitettava Verohallinnolle marraskuun puoliväliin mennessä. Vuoden 2027 prosentti on siis jo päätetty: muutos tulisi voimaan aikaisintaan vuonna 2028. Peli laskee sen yksinkertaisuuden vuoksi vuodesta 2027.": [
-"Kommunen har beskattningsrätt enligt 121 § i grundlagen. Fullmäktige beslutar om skattesatsen årligen, och den ska anmälas till Skatteförvaltningen före mitten av november. Skattesatsen för 2027 är alltså redan beslutad: en ändring träder i kraft tidigast 2028. Spelet räknar den för enkelhetens skull från 2027.",
-"Municipalities have the right to levy taxes under section 121 of the Constitution. The council sets the rate every year, and it must be reported to the Tax Administration by mid-November. The 2027 rate is therefore already set: a change would take effect in 2028 at the earliest. For simplicity, the game counts it from 2027."
-],
 "Turun tulovero tuottaa 354,9 milj. € vuonna 2027 veroprosentilla 7,1. Yksi prosenttiyksikkö vastaa siis noin 50 milj. euroa, ja 0,25 prosenttiyksikköä noin 12,5 milj. euroa. Vuosina 2028–2030 summa kasvaa veropohjan mukana. Laskelma on staattinen: se olettaa, ettei veroprosentti vaikuta muuttoliikkeeseen tai tuloihin.": [
 "Åbos inkomstskatt ger 354,9 mn € år 2027 med skattesatsen 7,1. En procentenhet motsvarar alltså cirka 50 mn €, och 0,25 procentenheter cirka 12,5 mn €. Åren 2028–2030 växer summan med skattebasen. Kalkylen är statisk: den antar att skattesatsen inte påverkar flyttningar eller inkomster.",
 "Turku’s income tax yields €354.9m in 2027 at a rate of 7.1. One percentage point is therefore about €50m, and 0.25 percentage points about €12.5m. In 2028–2030 the amount grows with the tax base. The calculation is static: it assumes the tax rate does not affect migration or incomes."
@@ -2078,5 +2074,109 @@ const L_CONTENT = {
 "Talousarviossa on rivi \"Suunnitellut hankkeet > 3 M€ (toteutusmuotoa ei ole päätetty)\": 8,0 milj. € (2027), 59,0 (2028), 115,75 (2029) ja 120,6 milj. € (2030). Yhteensä 303,35 milj. €. Lykkäys pienentää lainanottoa saman verran. Tulos paranee korkojen ja poistojen kautta. Peli olettaa poistojen alkavan vuosi menon jälkeen ja kestävän 40 vuotta (Turun poistosuunnitelma, palvelurakennukset), ja se käyttää talousarvion 3,0 %:n korko-oletusta.": [
 "Budgeten har raden ”Planerade projekt > 3 mn € (genomförandeform inte beslutad)”: 8,0 mn € (2027), 59,0 (2028), 115,75 (2029) och 120,6 mn € (2030). Sammanlagt 303,35 mn €. Uppskjutningen minskar upplåningen lika mycket. Resultatet förbättras via räntor och avskrivningar. Spelet antar att avskrivningarna börjar ett år efter utgiften och pågår i 40 år (Åbos avskrivningsplan, servicebyggnader), och använder budgetens ränteantagande på 3,0 %.",
 "The budget has the line “Planned projects > €3m (delivery model not decided)”: €8.0m (2027), 59.0 (2028), 115.75 (2029) and €120.6m (2030). €303.35m in total. Postponing reduces borrowing by the same amount. The result improves through interest and depreciation. The game assumes depreciation starts a year after the spending and lasts 40 years (Turku’s depreciation plan, service buildings), and uses the budget’s 3.0% interest assumption."
+],
+"Kunnalla on perustuslain 121 §:n mukaan verotusoikeus. Valtuusto päättää veroprosentista vuosittain, ja se on ilmoitettava Verohallinnolle marraskuun puoliväliin mennessä. Vuoden 2027 prosentti on siis jo päätetty: muutos tulisi voimaan aikaisintaan vuonna 2028.": [
+"Kommunen har beskattningsrätt enligt 121 § i grundlagen. Fullmäktige beslutar om skattesatsen årligen, och den ska anmälas till Skatteförvaltningen före mitten av november. Skattesatsen för 2027 är alltså redan beslutad: en ändring träder i kraft tidigast 2028.",
+"Municipalities have the right to levy taxes under section 121 of the Constitution. The council sets the rate every year, and it must be reported to the Tax Administration by mid-November. The 2027 rate is therefore already set: a change would take effect in 2028 at the earliest."
+],
+"Asukasbudjettiin on varattu 3 milj. € kahdelle vuodelle (2026–2027), eli 1,5 milj. € vuodessa. Peli olettaa, että asukasbudjetti jatkuisi samalla tasolla myös 2028–2030 (pelin oletus). Peli ei tiedä, miten summa jakautuu käyttötalouden ja investointien kesken, joten se laskee säästön investointina: velka pienenee, ja tulos paranee vain korkojen kautta.": [
+"För invånarbudgeten har 3 mn € reserverats för två år (2026–2027), dvs. 1,5 mn € per år. Spelet antar att invånarbudgeten skulle fortsätta på samma nivå även 2028–2030 (spelets antagande). Spelet vet inte hur summan fördelas mellan driftsekonomi och investeringar, så den räknar besparingen som investering: skulden minskar och resultatet förbättras bara via räntorna.",
+"€3m is earmarked for the residents’ budget for two years (2026–2027), i.e. €1.5m a year. The game assumes the residents’ budget would continue at the same level in 2028–2030 (game assumption). The game does not know how the amount splits between operating spending and investments, so it counts the saving as an investment: debt falls and the result improves only through interest."
+],
+"Jokaisesta tontista saadaan myyntitulo vain kerran. Tulo riippuu kysynnästä ja kaavoituksesta, joten arvio on epävarma.": [
+"Varje tomt ger försäljningsintäkt bara en gång. Intäkten beror på efterfrågan och planläggning, så uppskattningen är osäker.",
+"Each plot brings in sales income only once. The income depends on demand and zoning, so the estimate is uncertain."
+],
+"Kaupunki jää 20 milj. € plussalle. Säästöjä tai lisätuloja tarvitaan 70,7 milj. €.": [
+"Staden går 20 mn € på plus. Det behövs besparingar eller nya intäkter på 70,7 mn €.",
+"The city ends up €20m in surplus. You need €70.7m in savings or new revenue."
+],
+"Korotus osuu kaikkiin, joilla on ansio- tai eläketuloa, samassa suhteessa verotettavaan tuloon. Euroissa eniten maksavat suurituloiset. Kunnallisverossa ei ole progressiota, mutta vähennykset keventävät pienituloisten veroa.": [
+"Höjningen drabbar alla med förvärvs- eller pensionsinkomst i samma proportion till den beskattningsbara inkomsten. I euro betalar höginkomsttagare mest. Kommunalskatten är inte progressiv, men avdragen lättar skatten för låginkomsttagare.",
+"The increase hits everyone with earned or pension income in proportion to taxable income. In euros, high earners pay most. Municipal tax is not progressive, but deductions lighten the tax for low earners."
+],
+"Laske kaikkia kiinteistöveroprosentteja 10 % (esim. 0,45 → 0,405)": [
+"Sänk alla fastighetsskattesatser med 10 % (t.ex. 0,45 → 0,405)",
+"Lower all property tax rates by 10% (e.g. 0.45 → 0.405)"
+],
+"Nosta kaikkia kiinteistöveroprosentteja 10 % (esim. 0,45 → 0,495)": [
+"Höj alla fastighetsskattesatser med 10 % (t.ex. 0,45 → 0,495)",
+"Raise all property tax rates by 10% (e.g. 0.45 → 0.495)"
+],
+"Myynti tai rahoitus: vaikuttaa velkaan, tulokseen vain korkojen kautta": [
+"Försäljning eller finansiering: påverkar skulden, resultatet bara via räntorna",
+"Sale or financing: affects debt, the result only through interest"
+],
+"Valtionosuuden laskennallinen hinta on 9 109 € jokaista 0–5-vuotiasta, 8 304 € jokaista 7–12-vuotiasta ja 14 068 € jokaista 13–15-vuotiasta kohden. Kunnan omarahoitusosuus on 1 584,69 € jokaisesta asukkaasta. Kasvava lapsimäärä tuo siis myös valtionosuutta. VM:n laskelmassa Turun 0–5-vuotiaita on 9 729 ja 7–12-vuotiaita 10 379 (31.12.2025; luku poikkeaa hieman kaupungin omasta tilastosta). (VM, valtionosuuslaskelma 2027, joulukuu 2026)": [
+"Statsandelens kalkylerade pris är 9 109 € per 0–5-åring, 8 304 € per 7–12-åring och 14 068 € per 13–15-åring. Kommunens självfinansieringsandel är 1 584,69 € per invånare. Ett växande barnantal ger alltså också statsandel. I FM:s kalkyl har Åbo 9 729 barn i åldern 0–5 år och 10 379 i åldern 7–12 år (31.12.2025; siffran avviker något från stadens egen statistik). (FM, statsandelskalkyl 2027, december 2026)",
+"The state grant’s calculated price is €9,109 per child aged 0–5, €8,304 per child aged 7–12 and €14,068 per child aged 13–15. The municipality’s own funding share is €1,584.69 per resident. A growing number of children therefore also brings state grant. In the Ministry’s calculation, Turku has 9,729 children aged 0–5 and 10,379 aged 7–12 (31.12.2025; slightly different from the city’s own statistics). (Ministry of Finance, state grant calculation 2027, December 2026)"
+],
+"Valtionosuuden verotuloihin perustuva tasaus lasketaan koko maan keskimääräisellä tuloveroprosentilla (7,54, VM:n laskennassa käytetty luku; vuoden 2027 keskiarvo on 7,59), ei kunnan omalla. Turun oma veroprosentin muutos ei siis muuta tasausta. Turun laskennalliset verotulot ovat 2 341 € asukasta kohden, hieman yli tasausrajan 2 327,50 €, joten Turku maksaa pienen tasausvähennyksen: 0,29 milj. €. (VM, valtionosuuslaskelma 2027, joulukuu 2026)": [
+"Statsandelens utjämning på basis av skatteinkomster beräknas med hela landets genomsnittliga inkomstskattesats (7,54, den siffra FM använder i kalkylen; genomsnittet för 2027 är 7,59), inte kommunens egen. Åbos egen ändring av skattesatsen ändrar alltså inte utjämningen. Åbos kalkylerade skatteinkomster är 2 341 € per invånare, något över utjämningsgränsen 2 327,50 €, så Åbo betalar ett litet utjämningsavdrag: 0,29 mn €. (FM, statsandelskalkyl 2027, december 2026)",
+"Tax-based equalisation of state grants is calculated with the national average income tax rate (7.54, the figure used in the Ministry’s calculation; the 2027 average is 7.59), not the municipality’s own. Changing Turku’s own rate therefore does not change equalisation. Turku’s calculated tax income is €2,341 per resident, slightly above the €2,327.50 threshold, so Turku pays a small equalisation deduction: €0.29m. (Ministry of Finance, state grant calculation 2027, December 2026)"
+],
+"Velka on minun laskuni vuonna 2040. Investointeja karsitaan, myös avoimia koulu- ja päiväkotihankkeita lykätään, maata myydään ja veroa nostetaan vähän. Opetuksen käyttömenoista ei leikata.": [
+"Skulden är min nota år 2040. Investeringar skärs, även öppna skol- och daghemsprojekt skjuts upp, mark säljs och skatten höjs lite. Undervisningens driftsutgifter skärs inte.",
+"The debt is my bill in 2040. Investments are cut, including postponing open school and day care projects, land is sold and taxes go up a little. Teaching running costs are not cut."
+],
+"Velka-sarakkeessa negatiivinen luku tarkoittaa, että lainakanta on vuonna 2030 pienempi kuin suunnitelmassa. Luvut talousarvion oletuksilla (kasvu ennallaan, korko 3,0 %). Rivit on pyöristetty, joten niiden summa voi poiketa yhteissummasta.": [
+"I skuldkolumnen betyder ett negativt tal att lånestocken år 2030 är mindre än i planen. Siffror med budgetens antaganden (tillväxt oförändrad, ränta 3,0 %). Raderna är avrundade, så deras summa kan avvika från totalsumman.",
+"In the debt column, a negative number means the loan stock in 2030 is smaller than in the plan. Figures use the budget’s assumptions (growth unchanged, interest 3.0%). Rows are rounded, so their sum may differ from the total."
+],
+"Vuoden 2025 listassa uusien kiinteistöjen ja osakkeiden myynti toi 1,0 milj. €. Peli olettaa saman summan joka vuosi 2027–2030 (pelin oletus) ja laskee sen luovutustulona, joka pienentää velkaa. Myyntivoitto voisi parantaa myös tulosta, mutta sen osuutta ei tiedetä.": [
+"I listan för 2025 gav försäljningen av nya fastigheter och aktier 1,0 mn €. Spelet antar samma summa varje år 2027–2030 (spelets antagande) och räknar den som överlåtelseintäkt som minskar skulden. En försäljningsvinst kunde också förbättra resultatet, men dess andel är okänd.",
+"In the 2025 list, selling more properties and shares brought €1.0m. The game assumes the same amount every year 2027–2030 (game assumption) and counts it as sales income that reduces debt. A sales gain could also improve the result, but its share is not known."
+],
+"TURUN PORMESTARISIMULAATTORI": [
+"ÅBO BORGMÄSTARSIMULATOR",
+"TURKU MAYOR SIMULATOR"
+],
+"TULOS 2030": [
+"RESULTAT 2030",
+"RESULT 2030"
+],
+"VELKA 2030": [
+"SKULD 2030",
+"DEBT 2030"
+],
+"PUSKURI 2030": [
+"BUFFERT 2030",
+"BUFFER 2030"
+],
+"asukasta kohden": [
+"per invånare",
+"per resident"
+],
+"Suurimmat päätökseni": [
+"Mina största beslut",
+"My biggest decisions"
+],
+"Pidin kaupungin suunnitelman": [
+"Jag höll fast vid stadens plan",
+"I kept the city’s plan"
+],
+"Luvut: Turun talousarvioehdotus 2027, taloussuunnitelma 2027–2030, tilinpäätös 2025 ja pelin oma laskuri. Ei Turun kaupungin tuottama.": [
+"Siffror: Åbos budgetförslag 2027, ekonomiplan 2027–2030, bokslut 2025 och spelets egen kalkylator. Inte producerat av Åbo stad.",
+"Figures: Turku budget proposal 2027, financial plan 2027–2030, financial statements 2025 and the game’s own calculator. Not produced by the City of Turku."
+],
+"Vahvista: poista kaikki valinnat": [
+"Bekräfta: radera alla val",
+"Confirm: clear all choices"
+],
+"Karsit sekä infran että tilojen korjauksia. Korjausvelka kasvaa kahdesta suunnasta.": [
+"Du skär i både infra- och lokalreparationer. Reparationsskulden växer från två håll.",
+"You cut both infrastructure and building repairs. The repair backlog grows from two directions."
+],
+"Molemmat myyvät kaupungin omaisuutta. Mitä enemmän myydään, sitä vähemmän jää myöhemmin myytävää ja vuokrattavaa.": [
+"Båda säljer stadens egendom. Ju mer som säljs, desto mindre finns kvar att sälja och hyra ut senare.",
+"Both sell city property. The more is sold, the less is left to sell and rent out later."
+],
+"Lisäät lasten ja nuorten palveluihin rahaa mutta lykkäät tilahankkeita. Lisähenkilöstö tarvitsee tilat, joten tarkista, mihin raha käytännössä menee.": [
+"Du satsar mer på barn- och ungdomstjänster men skjuter upp lokalprojekt. Extra personal behöver lokaler, så kontrollera vart pengarna i praktiken går.",
+"You add money to children’s and youth services but postpone building projects. Extra staff need premises, so check where the money actually goes."
+],
+"Tallenna tai jaa raportti ↓": [
+"Spara eller dela rapporten ↓",
+"Save or share the report ↓"
 ]
 };

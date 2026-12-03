@@ -260,6 +260,9 @@ body.is-intro .hud,body.is-intro main>header,body.is-intro .steps,body.is-intro 
 .slread{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .slread b{font-size:1.08rem}
 .box.fundbox b{display:block}
+.stat .lab{overflow-wrap:anywhere;hyphens:auto}
+.stat{min-width:0}details.more{min-width:0;max-width:100%}
+.vtabs{flex-wrap:wrap;-webkit-mask-image:none!important;mask-image:none!important}
 .fill.warn{background:var(--warn)!important}
 .slcard{display:flex;flex-direction:column;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--rule)}
 .card .card-act{flex-wrap:nowrap}.card .card-act .btn{flex:1;padding-left:8px;padding-right:8px;font-size:.92rem}
@@ -340,7 +343,7 @@ table.pay td.r{padding-left:8px}
       <div class="goals" id="targetSeg" role="group" aria-label="Tavoite vuodelle 2030">
         <button type="button" data-t="25"><b>Puolita alijäämä</b><span>Menot ylittävät tulot enää noin 25 milj. eurolla. Säästöjä tai lisätuloja tarvitaan 25 milj. €.</span></button>
         <button type="button" data-t="50.7"><b>Tasapaino</b><span>Tulot ja menot ovat tasan. Säästöjä tai lisätuloja tarvitaan 50,7 milj. €.</span></button>
-        <button type="button" data-t="70"><b>Tasapaino ja puskuri</b><span>Kaupunki jää 20 milj. € plussalle. Säästöjä tai lisätuloja tarvitaan 70 milj. €.</span></button>
+        <button type="button" data-t="70.7"><b>Tasapaino ja puskuri</b><span>Kaupunki jää 20 milj. € plussalle. Säästöjä tai lisätuloja tarvitaan 70,7 milj. €.</span></button>
       </div>
       <p class="muted small">Kaupungilla ei ole virallista euromääräistä säästötavoitetta. Tavoitteet ovat pelin tarjoamia vaihtoehtoja. Kaupunki käsittelee taloutensa linjaa puolivälitarkastelussa keväällä 2027. (Taloussuunnitelma 2027–2030, s. 43)</p>
     </div>
@@ -353,6 +356,11 @@ table.pay td.r{padding-left:8px}
 
     <label class="switch small"><input type="checkbox" id="sceneChk" checked>Näytä välikohtaukset</label>
     <div class="navrow"><span></span><button class="btn primary" type="button" id="startBtn">Käy aiheet itse läpi</button></div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <h3>Tai aloita apurin valmiista linjasta</h3>
+      <p class="muted small">Neljä keksittyä apuria ehdottaa kukin yhden kokonaisuuden. Ne ovat lähtökohtia, eivät suosituksia, ja voit muokata niitä vapaasti.</p>
+      <div class="advs" id="advs"></div>
+    </div>
   
     <div style="display:flex;flex-direction:column;gap:8px">
       <h3>Mistä alijäämä tulee?</h3>
@@ -386,11 +394,6 @@ table.pay td.r{padding-left:8px}
       <p class="muted small">Lähteet: talousarvio 2027, s. 43–45 (tuloslaskelma ja rahoitus); Turun tilinpäätös 2025, liitetiedot s. 183–184 (poistosuunnitelma). Erittely on pelin laskema kaupungin luvuista.</p>
     </div>
 
-    <div style="display:flex;flex-direction:column;gap:8px">
-      <h3>Tai aloita apurin valmiista linjasta</h3>
-      <p class="muted small">Neljä keksittyä apuria ehdottaa kukin yhden kokonaisuuden. Ne ovat lähtökohtia, eivät suosituksia, ja voit muokata niitä vapaasti.</p>
-      <div class="advs" id="advs"></div>
-    </div>
     <details class="more"><summary>Lue lisää lähtötilanteesta: rahat, paineet, vertailu, aikataulu</summary>
       <div style="display:flex;flex-direction:column;gap:22px;margin-top:14px">
     <div style="display:flex;flex-direction:column;gap:8px">
@@ -468,6 +471,7 @@ table.pay td.r{padding-left:8px}
     <div id="sumSay"></div>
     <div id="sumOverlap"></div>
     <div id="advNote"></div>
+    <div class="card-act"><button class="btn" type="button" id="toReport">Tallenna tai jaa raportti ↓</button></div>
     <div class="stats">
       <div class="stat"><div class="lab">Tilikauden tulos 2030</div><div class="big" id="sRes"></div><div class="sub" id="sResB"></div></div>
       <div class="stat"><div class="lab">Velka eli lainakanta 2030</div><div class="big" id="sDebt"></div><div class="sub" id="sDebtB"></div></div>
@@ -623,7 +627,7 @@ function project(T, dg, r, opt){
       const rn = B.rn30 - (rEff*prev - B.r0*B.avgD30);
       const dep = T.dep?T.dep[i]:0;
       res = vv + tk + rn - B.pois30 + B.var30 + op - extra + dep;
-      debt = prev + (B.inv30 - B.korj30) - (res - dep + B.pois30);
+      debt = prev + (B.inv30 + B.korj30) - (res - dep + B.pois30);
       pop *= 1 + B.popG;
     }
     sur += res;
@@ -683,12 +687,12 @@ function renderSteps(){
   $('steps').innerHTML = names.map((n,i)=>{
     let cnt=''; if(i>=1&&i<=N()){ const k=TL()[i-1].cards.filter(c=>S.picked.has(c.id)).length; if(k) cnt=`<span class="cnt">${k}</span>`; }
     return `<button type="button" data-go="${i}" ${i===S.step?'aria-current="step"':''}>${n}${cnt}</button>`; }).join('');
-  const cur=$('steps').querySelector('[aria-current]'); if(cur&&cur.scrollIntoView) cur.scrollIntoView({block:'nearest',inline:'center'});
+  const cur=$('steps').querySelector('[aria-current]'); if(cur&&S._navStep!==S.step){ S._navStep=S.step; const nv=$('steps'); nv.scrollLeft=Math.max(0,cur.offsetLeft-(nv.clientWidth-cur.offsetWidth)/2); }
 }
 function renderHud(){
   const z=sums(), p=project(totals([...S.picked]),(S.g)/100,S.r/100);
   $('hY1').textContent = `${sM(z.imp)} / ${nf(S.target)}`;
-  $('hY4').textContent = `${nf(p[3].sur,0)}`;
+  $('hY4').textContent = `${sM(p[3].sur,0)}`;
   const f=(el,v,t)=>{ el.style.width=Math.max(0,Math.min(100,Math.abs(v)/t*100))+'%'; el.classList.toggle('neg',v<0); };
   f($('hY1f'),z.imp,S.target); f($('hY4f'),p[3].sur,B.sur26); $('hY4f').classList.toggle('neg',p[3].sur<100); $('hY4f').classList.toggle('warn',p[3].sur>=100&&p[3].sur<150);
   $('hDebtV').textContent = eur(p[3].pc)+'/as';
@@ -700,7 +704,7 @@ function payHTML(d){
   const row=m=>{ const yv=taxable(m)*d/100; return `<tr><td>${m.toString().replace(/\B(?=(\d{3})+$)/g,' ')} €/kk</td><td class="r">${e(yv/12)}</td><td class="r">${e0(yv)}</td></tr>`; };
   return `<div class="rel paybox"><span class="cap" style="color:var(--ink)"><b>Esimerkki: palkansaajan kunnallisvero ${d<0?'pienenee':'kasvaa'}</b></span><table class="pay"><thead><tr><th>Bruttopalkka</th><th class="r">/ kk</th><th class="r">/ vuosi</th></tr></thead><tbody>${PAYS.map(row).join('')}</tbody></table><span class="cap"><span class="tag calc">Pelin laskelma</span> Vuosiansio 12,5 kuukauden palkka, josta vähennetty noin 9 % vakuutusmaksuja ja 750 € tulonhankkimisvähennys. Kunnallisverotuksen vähennykset (esimerkiksi ansiotulovähennys ja perusvähennys) pienentävät verotettavaa tuloa tätä enemmän, joten luvut ovat yläraja. Mitä pienempi tulo, sitä suurempi on vähennysten osuus.</span></div>`;
 }
-function wd(c,v){ c=CARD[c.id]||c; const rev=c.rev!==undefined?c.rev:c.topic.kind==='Tulot'; return (v>=0?(rev?'Tuo ':'Säästää '):(rev?'Vie tuloja ':'Maksaa '))+nf(v)+' milj. €'; }
+function wd(c,v){ c=CARD[c.id]||c; const rev=c.inc||(c.rev!==undefined?c.rev:c.topic.kind==='Tulot'); return (v>=0?(rev?'Tuo ':'Säästää '):(rev?'Vie tuloja ':'Maksaa '))+nf(v)+' milj. €'; }
 function amtTxt(c){
   const yy=c.y||[0,0,0,0], ci=cumInv(c);
   if(ci && !yy.some(v=>v)) return `Velkaa ${nf(ci,0)} milj. € ${ci>0?'vähemmän':'enemmän'} 2030`;
@@ -711,7 +715,7 @@ function amtTxt(c){
 }
 function kindTag(c){
   if(c.life) return `<span class="tag">Investointi: velka muuttuu heti, tulos poistojen kautta ${c.life} vuoden ajan</span>`;
-  if(cumInv(c)&&!(c.y||[]).some(v=>v)) return '<span class="tag">Kertaluonteinen: vaikuttaa velkaan, ei poistoja</span>';
+  if(cumInv(c)&&!(c.y||[]).some(v=>v)) return '<span class="tag">Myynti tai rahoitus: vaikuttaa velkaan, tulokseen vain korkojen kautta</span>';
   return '<span class="tag">Käyttötalous: vaikuttaa joka vuosi</span>';
 }
 function cardHTML(c,topic,compact){
@@ -724,7 +728,7 @@ function cardHTML(c,topic,compact){
     ${ov?`<div class="views"><div class="vtabs" role="tablist">${views.map(v=>`<button type="button" role="tab" data-view="${c.id}:${v[0]}" aria-selected="${ov===v[0]}">${v[1]}</button>`).join('')}</div><p class="vbody">${c[ov]||c.talous}</p></div>`:''}</div>`;
   return `<article class="card ${on?'on':''}" id="c-${c.id}">
     <div class="card-top"><h3>${c.t}</h3><span class="amt ${cls}">${amtTxt(c)}</span></div>
-    ${Math.abs(m)>0.005?`<div class="rel"><div class="track"><div class="fill ${m<0?'neg':''}" style="width:${Math.min(100,share*100)}%"></div></div><span class="cap">${m<0?'Kasvattaa tarvetta '+pct(share):pct(share)+' tavoitteesta'}${ci?` · tulos 2030 ${fmtM(m)} (korot ja poistot, pelin laskelma)`:''}</span></div>`:''}
+    ${Math.abs(m)>0.005?`<div class="rel"><div class="track"><div class="fill ${m<0?'neg':''}" style="width:${Math.min(100,share*100)}%"></div></div><span class="cap">${m<0?'Kasvattaa tarvetta '+pct(share):pct(share)+' tavoitteesta'}${ci?` · tulos 2030 ${fmtM(m)} (korot ja poistot, pelin laskelma)`:(Math.abs(m-(c.y?c.y[3]:0))>0.05?` · korkoineen ${fmtM(m)} (pelin laskelma)`:'')}</span></div>`:''}
     ${c.pay?payHTML(c.pay):''}
     <div class="tags">${confHTML(c)}${c.src==='own'?'':`<span class="tag ${SRC[c.src][0]}">${c.src==='hist'?'Tehty myös '+c.hist:SRC[c.src][1]}</span>`}${kindTag(c)}${c.group?'<span class="tag">Vaihtoehto: vain yksi voidaan valita</span>':''}</div>
     ${overlapsFor(c.id).map(x=>`<div class="note small"><b>${on?'Päällekkäinen':'Jos valitset tämän, huomaa päällekkäisyys'}: ${x.other.t}.</b> ${x.o.txt}</div>`).join('')}
@@ -788,20 +792,20 @@ function advisorSay(z,p){
 function renderSummary(){
   const z=sums(); const H=S.horror?HORRORS[S.horror]:null, opt=H?H.opt:{};
   const ids=[...S.picked], g=S.g/100, r=S.r/100;
-  const p=project(totals(ids),g,r,opt), pl=project(totals(ids,c=>fac(c,1)),g,r,{...opt,extDg:0.005}), ph=project(totals(ids,c=>fac(c,-1)),g,r,{...opt,extDg:-0.005}), b=BASEP;
+  const p=project(totals(ids),g,r,opt), pl=project(totals(ids,c=>fac(c,1)),g,r,{...opt,extDg:0.005}), ph=project(totals(ids,c=>fac(c,-1)),g,r,{...opt,extDg:-0.005}), b=project(totals([]),g,r,opt);
   const pn=H?project(totals(ids),g,r):null;
-  const pr=H?pn:p, gap=(b[3].res+S.target)-pr[3].res, alt=(S.g!==0||S.r!==3);
+  const pr=H?pn:p, gap=(BASEP[3].res+S.target)-pr[3].res, alt=(S.g!==0||S.r!==3);
   $('sumHead').textContent = (gap<=0 ? 'Vuoden 2030 tavoite täyttyy' : `Tavoitteesta puuttuu ${nf(gap)} milj. €`)+(alt?' omilla oletuksillasi':'');
-  $('sumLede').textContent = `Valintasi parantavat vuoden 2030 tulosta ${fmtM(z.imp)}, kun tavoite on ${nf(S.target)} milj. €. Tulos on silloin ${sM(p[3].res)} milj. € (suunnitelmassa −50,7). Luku on laskettu talousarvion kasvu- ja korko-oletuksilla; säätimet muuttavat alla olevia mittareita.`;
+  $('sumLede').textContent = `Valintasi muuttavat vuoden 2030 tulosta ${fmtM(z.imp)} talousarvion oletuksilla, kun tavoite on ${nf(S.target)} milj. €. ` + ((S.g!==0||S.r!==3||H) ? `Omilla oletuksillasi tulos on ${sM(pr[3].res)} milj. € (kaupungin suunnitelma samoilla oletuksilla ${sM((H?project(totals([]),g,r):b)[3].res)}).` : `Tulos on silloin ${sM(p[3].res)} milj. € (suunnitelmassa ${sM(b[3].res)}).`);
   $('sumSay').innerHTML=advisorSay(z,p);
   { const A=S.adv&&ADVISORS.find(a=>a.id===S.adv); $('advNote').innerHTML = A ? `<div class="box small"><b>${A.name}: ${A.line||''}</b><p>Linjassa on ${S.picked.size} valintaa, ja ne näkyvät alla kohdassa Päätöksesi. Voit muuttaa niitä aihe kerrallaan.</p><div class="card-act"><button class="btn" type="button" data-go="1">Muokkaa aiheittain</button></div></div>` : ''; }
   renderChart(p,b,ph,pl,pn);
   $('keyNorm').hidden=!H;
   $('sumOverlap').innerHTML = z.over.length ? `<div class="note"><b>Päällekkäisiä valintoja: ${z.over.length}.</b> Kortit on laskettu erikseen, joten yhteisvaikutus voi poiketa summasta.<ul class="plain" style="margin-top:6px">${z.over.map(o=>`<li><b>${CARD[o.a].t}</b> ja <b>${CARD[o.b].t}</b>: ${o.txt}</li>`).join('')}</ul></div>` : '';
   $('horror').innerHTML = `<div class="card-act">${Object.entries(HORRORS).map(([k,h])=>`<button class="btn ${S.horror===k?'primary':''}" type="button" data-horror="${k}" aria-pressed="${S.horror===k}">${h.name}<br><span class="small" style="font-weight:400">${h.kind}</span></button>`).join('')}</div>`+(H?`<div class="box fundbox"><b>${H.kind}: ${H.name}</b><p class="small">${H.text}</p><ul class="plain">${H.ex.map(e=>`<li>${e}</li>`).join('')}</ul><p class="small"><b>${H.lesson}</b></p><p class="small muted">Skenaario on pelin oma havainnollistus, ei ennuste. Se näkyy vain tässä velkanäkymässä eikä tallennu raporttiin.</p><button class="btn ghost" type="button" data-horror="${S.horror}">Palaa tavalliseen maailmaan</button></div>`:'');
-  $('sRes').textContent=sM(p[3].res)+' milj. €'; $('sResB').textContent='suunnitelmassa −50,7 milj. €';
+  $('sRes').textContent=sM(p[3].res)+' milj. €'; $('sResB').textContent=`suunnitelmassa ${sM(b[3].res)} milj. €`;
   $('sDebt').textContent=eur(p[3].pc)+'/as'; $('sDebtB').textContent=`${nf(p[3].debt,0)} milj. € · suunnitelmassa ${eur(b[3].pc)}/as`;
-  $('sSur').textContent=nf(p[3].sur,0)+' milj. €'; $('sSurB').textContent=(p[3].sur<100?'alle 100 milj. euron hälytysrajan':'hälytysraja 100 milj. €')+` · suunnitelmassa ${nf(b[3].sur,0)}`;
+  $('sSur').textContent=sM(p[3].sur,0)+' milj. €'; $('sSurB').textContent=(p[3].sur<100?'alle 100 milj. euron hälytysrajan':'hälytysraja 100 milj. €')+` · suunnitelmassa ${sM(b[3].sur,0)}`;
   $('sSur').style.color=p[3].sur<100?'var(--cost)':'';
   $('sAdj').textContent=eur(p[2].adj)+'/as'; $('sAdjB').textContent=`katto 7 200 € · epävarma arvio · suunnitelmassa ${eur(b[2].adj)}`;
   $('sAdj').style.color=p[2].adj>7200?'var(--cost)':'';
@@ -819,13 +823,16 @@ function renderSummary(){
   $('sumTable').innerHTML = `<thead><tr><th>Toimi, milj. € vuonna 2030</th><th class="r">Tulos</th><th class="r">Velka</th></tr></thead><tbody>${
     rows.length?rows.map(c=>{ const m=cardImp(c), dd=project(totals([c.id]),0,B.r0)[3].debt-BASEP[3].debt; return `<tr><td>${c.t}<br><span class="muted small">${c.topic.name} · ${(c.src==='own'?'oma valinta':CONF[c.conf].toLowerCase())}</span></td><td class="r">${tM(m)}</td><td class="r">${tM(dd)}</td></tr>`; }).join(''):'<tr><td colspan="3" class="muted">Et ole vielä valinnut yhtään toimea. Talous kehittyy silloin kaupungin suunnitelman mukaan.</td></tr>'
   }</tbody><tfoot><tr><td>Yhteensä</td><td class="r">${tM(z.imp)}</td><td class="r">${tM(project(totals(ids),0,B.r0)[3].debt-BASEP[3].debt)}</td></tr></tfoot>`;
-  $('sumNote').textContent = rows.length ? 'Velka-sarakkeessa negatiivinen luku tarkoittaa, että lainakanta on vuonna 2030 pienempi kuin suunnitelmassa. Luvut talousarvion oletuksilla (kasvu ennallaan, korko 3,0 %).' : '';
+  $('sumNote').textContent = rows.length ? 'Velka-sarakkeessa negatiivinen luku tarkoittaa, että lainakanta on vuonna 2030 pienempi kuin suunnitelmassa. Luvut talousarvion oletuksilla (kasvu ennallaan, korko 3,0 %). Rivit on pyöristetty, joten niiden summa voi poiketa yhteissummasta.' : '';
 }
 function renderAdvs(){
   $('advs').innerHTML = ADVISORS.map(a=>`<div class="adv ${S.adv===a.id?'on':''}"><div class="adv-top">${avatar(a)}<div><b>${a.name}</b><div class="role">${a.role}</div></div></div><span class="eyebrow">${a.line}</span><p class="pitch">${a.pitch}</p><button class="btn" type="button" data-adv="${a.id}">Kokeile tätä linjaa</button></div>`).join('');
   $('topicPick').innerHTML = TOPICS.map(t=>`<button class="btn ${S.topics.has(t.id)?'primary':'ghost'}" type="button" data-topic="${t.id}" aria-pressed="${S.topics.has(t.id)}">${S.topics.has(t.id)?'✓ ':''}${t.name}</button>`).join('');
 }
+function saveState(){ if(!S._ready) return; try{ localStorage.setItem('turkusim-state', JSON.stringify({p:[...S.picked],t:S.target,g:S.g,r:S.r,tp:[...S.topics],a:S.adv})); }catch(e){} }
+function loadState(){ S._ready=true; try{ const o=JSON.parse(localStorage.getItem('turkusim-state')||'null'); if(!o) return; S.picked=new Set((o.p||[]).filter(id=>CARD[id])); if(o.t) S.target=o.t; S.g=o.g||0; S.r=o.r||3; if(o.tp&&o.tp.length) S.topics=new Set(o.tp.filter(k=>TOPICS.some(t=>t.id===k))); S.adv=o.a||null; $('gSl').value=S.g; $('rSl').value=S.r; }catch(e){} }
 function render(){
+  saveState();
   document.querySelectorAll('[data-step]').forEach(s=>{ const k=s.dataset.step; s.hidden = !(k==='topic' ? (S.step>=1&&S.step<=N()) : k==='sum' ? S.step===SUM() : S.step===0); });
   document.querySelectorAll('#targetSeg button').forEach(b=>b.setAttribute('aria-pressed', +b.dataset.t===S.target));
   document.querySelector('footer').hidden = S.step>=1&&S.step<=N();
@@ -862,7 +869,7 @@ let HIT_SUM=false;
 function hit(e){ try{ if(!/^https?:$/.test(location.protocol)) return; fetch('/api/hit?e='+e,{method:'POST',keepalive:true}).catch(()=>{}); }catch(_){} }
 hit('avaus');
 function go(n){
-  const f=()=>{ S.step=n; render(); window.scrollTo({top:0,behavior:'auto'}); };
+  const f=()=>{ if(n!==SUM()) S.horror=null; S.step=n; render(); window.scrollTo({top:0,behavior:'auto'}); };
   if(n===SUM()&&!HIT_SUM){ HIT_SUM=true; hit('yhteenveto'); }
   if(n>=1&&n<=N()) return scene(TL()[n-1].id,f);
   if(n===SUM()&&S.step!==SUM()) return scene('call',f);
@@ -876,8 +883,8 @@ function pick(id){
 }
 const INTRO = {
  fi:{ nameBig:'Turun pormestari­simulaattori', slogan:'Ota Turku haltuun', play:'Pelaa', name:'Turun pormestarisimulaattori', brief:'Toimeksianto', h:'Kevät 2027. Valtuustokauden puolivälitarkastelu alkaa, ja sinä olet pormestari.', p1:'Turku kasvaa: vuoden 2027 lopussa asukkaita on ennusteen mukaan 215 396. Kaupunki käyttää toimintaan 919 miljoonaa euroa ja investoi 309 miljoonaa. Vuoden 2027 talousarvio on 23,4 miljoonaa euroa alijäämäinen, ja lainakanta kasvaa 1,7 miljardiin euroon.', p2:'Tehtäväsi on tehdä linja vuosille 2027–2030: mitä rakennetaan, mistä säästetään ja millä veroprosentilla.', p3:'Peliä ei voi voittaa, mutta kun pelaat sen läpi, saat jaettavan raportin omista valinnoistasi.', p4:'Voit pelata nopeasti: valitse vain sinulle tärkeät aiheet, ja kaikki muu jää kaupungin nykyisen suunnitelman mukaiseksi. Tarjolla on myös neljän keksityn apurin valmiit linjat, joita voit kokeilla ja muokata.', go:'Ota tehtävä vastaan', note:'' },
- sv:{ nameBig:'Åbo borgmästar­simulator', slogan:'Ta över Åbo', play:'Spela', name:'Åbo borgmästarsimulator', brief:'Uppdraget', h:'Våren 2027. Fullmäktigeperiodens halvtidsöversyn börjar, och du är borgmästare.', p1:'Åbo växer: i slutet av 2027 väntas staden ha 215 396 invånare. Staden använder 919 miljoner euro för verksamheten och investerar 309 miljoner. Budgeten för 2027 visar ett underskott på 23,4 miljoner euro, och lånestocken växer till 1,7 miljarder euro.', p2:'Din uppgift är att dra upp linjen för 2027–2030: vad som byggs, var man sparar och vilken skattesats som gäller.', p3:'Spelet går inte att vinna, men när du har spelat igenom det får du en rapport över dina egna val som du kan dela.', p4:'Du kan spela snabbt: välj bara de ämnen som är viktiga för dig, så förblir allt annat enligt stadens nuvarande plan. Det finns också fyra påhittade rådgivares färdiga linjer som du kan pröva och ändra.', go:'Ta emot uppdraget', note:'Gränssnittet är översatt. Spelets innehåll (korten och källtexterna) är ännu på finska och översätts i nästa skede.' },
- en:{ nameBig:'Turku Mayor Simulator', slogan:'Take over Turku', play:'Play', name:'Turku Mayor Simulator', brief:'Your brief', h:'Spring 2027. The council term’s mid-term review begins, and you are the mayor.', p1:'Turku is growing: by the end of 2027 it is forecast to have 215,396 residents. The city spends €919 million on operations and invests €309 million. The 2027 budget shows a deficit of €23.4 million, and debt grows to €1.7 billion.', p2:'Your task is to set the course for 2027–2030: what gets built, where to save and what the tax rate should be.', p3:'You cannot win the game, but once you play it through you get a shareable report on your own choices.', p4:'You can play quickly: pick only the topics that matter to you, and everything else stays as the city currently plans. There are also four fictional advisers with ready-made lines you can try and adjust.', go:'Accept the brief', note:'The interface is translated. The game content (cards and source notes) is still in Finnish and will be translated next.' } };
+ sv:{ nameBig:'Åbo borgmästar­simulator', slogan:'Ta över Åbo', play:'Spela', name:'Åbo borgmästarsimulator', brief:'Uppdraget', h:'Våren 2027. Fullmäktigeperiodens halvtidsöversyn börjar, och du är borgmästare.', p1:'Åbo växer: i slutet av 2027 väntas staden ha 215 396 invånare. Staden använder 919 miljoner euro för verksamheten och investerar 309 miljoner. Budgeten för 2027 visar ett underskott på 23,4 miljoner euro, och lånestocken växer till 1,7 miljarder euro.', p2:'Din uppgift är att dra upp linjen för 2027–2030: vad som byggs, var man sparar och vilken skattesats som gäller.', p3:'Spelet går inte att vinna, men när du har spelat igenom det får du en rapport över dina egna val som du kan dela.', p4:'Du kan spela snabbt: välj bara de ämnen som är viktiga för dig, så förblir allt annat enligt stadens nuvarande plan. Det finns också fyra påhittade rådgivares färdiga linjer som du kan pröva och ändra.', go:'Ta emot uppdraget', note:'Översättningen är gjord med hjälp av AI. Källorna är på finska, och sidnumren hänvisar till de finska dokumenten.' },
+ en:{ nameBig:'Turku Mayor Simulator', slogan:'Take over Turku', play:'Play', name:'Turku Mayor Simulator', brief:'Your brief', h:'Spring 2027. The council term’s mid-term review begins, and you are the mayor.', p1:'Turku is growing: by the end of 2027 it is forecast to have 215,396 residents. The city spends €919 million on operations and invests €309 million. The 2027 budget shows a deficit of €23.4 million, and debt grows to €1.7 billion.', p2:'Your task is to set the course for 2027–2030: what gets built, where to save and what the tax rate should be.', p3:'You cannot win the game, but once you play it through you get a shareable report on your own choices.', p4:'You can play quickly: pick only the topics that matter to you, and everything else stays as the city currently plans. There are also four fictional advisers with ready-made lines you can try and adjust.', go:'Accept the brief', note:'This translation was made with the help of AI. The sources are in Finnish, and page numbers refer to the Finnish documents.' } };
 function setLang(l){ S.lang=l; LANG=l; const T=INTRO[l]; document.documentElement.lang=l; trStart();
   document.querySelectorAll('#intro [data-i],#title [data-i]').forEach(e=>{ e.textContent=T[e.dataset.i]||''; });
   document.querySelector('#intro .langnote').hidden=!T.note;
@@ -888,7 +895,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.go!==undefined) return go(+b.dataset.go);
   if(b.dataset.t){ S.target=+b.dataset.t; return render(); }
   if(b.dataset.pick) return pick(b.dataset.pick);
-  if(b.dataset.topic){ const k=b.dataset.topic; if(S.topics.has(k)){ if(S.topics.size>1) S.topics.delete(k); } else S.topics.add(k); return render(); }
+  if(b.dataset.topic){ const k=b.dataset.topic; if(S.topics.has(k)){ if(S.topics.size>1){ S.topics.delete(k); TOPICS.find(x=>x.id===k).cards.forEach(c=>S.picked.delete(c.id)); } } else S.topics.add(k); return render(); }
   if(b.dataset.horror){ const k=b.dataset.horror; if(S.horror===k){ S.horror=null; return render(); } S.horror=k; return scene(HORRORS[k].scene,render); }
   if(b.dataset.slstep){ const [g,dlt]=b.dataset.slstep.split(':'); const el=document.querySelector(`[data-slide="${g}"]`); return setSlide(g, Math.max(0,Math.min(SLIDES[g].n-1,+el.value+ +dlt))); }
   if(b.dataset.adv){ const a=ADVISORS.find(a=>a.id===b.dataset.adv); S.adv=a.id; S.picked=new Set(a.picks); S.topics=new Set(TOPICS.map(t=>t.id)); return go(SUM()); }
@@ -902,7 +909,8 @@ document.addEventListener('click',e=>{
   if(b.id==='nextBtn') return go(S.step+1);
   if(b.id==='backBtn') return go(N());
   if(b.id==='hDebt') return go(SUM());
-  if(b.id==='resetBtn'){ S.picked=new Set(); S.open={}; S.g=0; S.r=3; S.adv=null; S.horror=null; S.seen={}; S.target=50.7; S.topics=new Set(TOPICS.map(t=>t.id)); $('gSl').value=0; $('rSl').value=3; return go(0); }
+  if(b.id==='toReport'){ $('reportBox').scrollIntoView({behavior:'smooth',block:'start'}); return; }
+  if(b.id==='resetBtn'){ if(!b.dataset.armed){ b.dataset.armed='1'; b.textContent='Vahvista: poista kaikki valinnat'; b.classList.add('primary'); setTimeout(()=>{ delete b.dataset.armed; b.textContent='Aloita alusta'; b.classList.remove('primary'); },4000); return; } delete b.dataset.armed; b.textContent='Aloita alusta'; b.classList.remove('primary'); $('nameIn').value=''; S.picked=new Set(); S.open={}; S.g=0; S.r=3; S.adv=null; S.horror=null; S.seen={}; S.target=50.7; S.topics=new Set(TOPICS.map(t=>t.id)); $('gSl').value=0; $('rSl').value=3; return go(0); }
 });
 document.addEventListener('toggle',e=>{ if(e.target.matches&&e.target.matches('#tInfo .info')) S.info=e.target.open; },true);
 document.addEventListener('change',e=>{ if(e.target.id==='sceneChk') S.scenes=e.target.checked; const g=e.target.dataset&&e.target.dataset.slide; if(g) setSlide(g,+e.target.value); });
@@ -933,19 +941,19 @@ let DL=null;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const repMsg=t=>{ $('repMsg').textContent=t; };
 function reportData(){
-  const z=sums(), ids=[...S.picked], p=project(totals(ids),S.g/100,S.r/100), b=BASEP;
+  const z=sums(), ids=[...S.picked], p=project(totals(ids),S.g/100,S.r/100), b=project(totals([]),S.g/100,S.r/100);
   const rows=ids.map(id=>CARD[id]).filter(Boolean).sort((a,c)=>Math.abs(cardImp(c))+Math.abs(cumInv(c))-Math.abs(cardImp(a))-Math.abs(cumInv(a)));
   const name=$('nameIn').value.trim(), date=new Date().toLocaleDateString('fi-FI');
   return {z,p,b,rows,name,date};
 }
-function rowAmt(c){ const m=cardImp(c), ci=cumInv(c); return ci ? `velka ${ci>0?'−':'+'}${nf(ci)} milj. € (2030)` : fmtM(m)+' (2030)'; }
+function rowAmt(c){ const m=cardImp(c), ci=cumInv(c), dd=project(totals([c.id]),0,B.r0)[3].debt-BASEP[3].debt; if(ci) return `${fmtM(m)} (2030), velka ${tM(dd)} milj. €`; const yy=c.y||[0,0,0,0]; if(Math.abs(m)<0.05&&yy.some(v=>v)){ const i=yy.findIndex(v=>v); return fmtM(yy[i])+' ('+(2027+i)+')'; } return fmtM(m)+' (2030)'; }
 function reportTextFi(){
   const {z,p,b,rows,name,date}=reportData();
   const L=['MINUN VALINTANI TURUN PORMESTARINA'+(name?' – '+name:''), date, '',
     `Tuloksen parannus 2030: ${fmtM(z.imp)} (tavoite ${nf(S.target)} milj. €)`,
     `Tilikauden tulos 2030: ${sM(p[3].res)} milj. € (suunnitelmassa ${sM(b[3].res)})`,
     `Lainakanta 2030: ${eur(p[3].pc)} asukasta kohden (suunnitelmassa ${eur(b[3].pc)})`,
-    `Kertynyt ylijäämä 2030: ${nf(p[3].sur,0)} milj. € (hälytysraja 100 milj. €)`,
+    `Kertynyt ylijäämä 2030: ${sM(p[3].sur,0)} milj. € (hälytysraja 100 milj. €)`,
     `Oletukset: verorahoituksen kasvu ${S.g>=0?'+':'−'}${Math.abs(S.g).toFixed(2).replace('.',',')} %-yks., korko ${S.r.toFixed(2).replace('.',',')} %`, '', 'Päätökseni:'];
   rows.forEach(c=>L.push(`• ${c.t}: ${rowAmt(c)} (${c.src==='own'?'oma valinta':CONF[c.conf].toLowerCase()})`));
   if(!rows.length) L.push('• Ei muutoksia kaupungin suunnitelmaan.');
@@ -959,7 +967,7 @@ function reportHTMLFi(){
   const trs=rows.map(c=>`<tr><td><b>${esc(c.t)}</b><br><small>${esc(c.topic.name)} · ${esc(c.src==='own'?'Oma valinta':CONF[c.conf])}<br>${esc(c.talous)}<br><i>Lähde: ${esc(c.lahde)}</i></small></td><td class="r">${esc(rowAmt(c))}</td></tr>`).join('');
   return `<!DOCTYPE html><html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Minun valintani Turun pormestarina</title><style>body{font:16px/1.5 system-ui,sans-serif;color:#12233b;max-width:760px;margin:0 auto;padding:24px}h1{font-size:2rem;line-height:1.1;border-top:8px solid #1f4fa3;padding-top:16px}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #d5dbe3;padding:8px 4px;text-align:left;vertical-align:top}.r{text-align:right;white-space:nowrap;font-family:ui-monospace,monospace}small{color:#5b6b80}.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.k div{border:1px solid #d5dbe3;border-radius:8px;padding:12px}.k b{display:block;font-size:1.5rem;font-family:ui-monospace,monospace}.n{background:#f6ecd2;border-left:4px solid #8a6100;padding:10px 12px;font-size:.9rem}@media (prefers-color-scheme:dark){body{background:#0e1622;color:#e7edf5}small{color:#9aa9bc}td,th,.k div{border-color:#2a3a50}.n{background:#33290f}}</style></head><body>
 <p><small>Turun pormestarisimulaattori · ${esc(date)}</small></p><h1>Minun valintani Turun pormestarina</h1>${name?`<p><b>${esc(name)}</b></p>`:''}
-<div class="k"><div>Tuloksen parannus 2030<b>${esc(sM(z.imp))} milj. €</b><small>tavoite ${esc(nf(S.target))} milj. €</small></div><div>Tilikauden tulos 2030<b>${esc(sM(p[3].res))} milj. €</b><small>suunnitelmassa ${esc(sM(b[3].res))}</small></div><div>Lainakanta 2030<b>${esc(eur(p[3].pc))}/as</b><small>suunnitelmassa ${esc(eur(b[3].pc))}</small></div><div>Kertynyt ylijäämä 2030<b>${esc(nf(p[3].sur,0))} milj. €</b><small>hälytysraja 100 milj. €</small></div></div>
+<div class="k"><div>Tuloksen parannus 2030<b>${esc(sM(z.imp))} milj. €</b><small>tavoite ${esc(nf(S.target))} milj. €</small></div><div>Tilikauden tulos 2030<b>${esc(sM(p[3].res))} milj. €</b><small>suunnitelmassa ${esc(sM(b[3].res))}</small></div><div>Lainakanta 2030<b>${esc(eur(p[3].pc))}/as</b><small>suunnitelmassa ${esc(eur(b[3].pc))}</small></div><div>Kertynyt ylijäämä 2030<b>${esc(sM(p[3].sur,0))} milj. €</b><small>hälytysraja 100 milj. €</small></div></div>
 <p><small>Oletukset: verorahoituksen kasvu talousarvion oletus ${esc((S.g>=0?'+':'−')+Math.abs(S.g).toFixed(2).replace('.',','))} %-yks., korko ${esc(S.r.toFixed(2).replace('.',','))} %.</small></p>
 <h2>Päätökseni</h2><table><thead><tr><th>Toimi</th><th class="r">Vaikutus</th></tr></thead><tbody>${trs||'<tr><td colspan="2">Ei muutoksia kaupungin suunnitelmaan.</td></tr>'}</tbody></table>
 <h2>Kuinka varmoja luvut ovat</h2><p>Varmat luvut ${esc(nf(z.conf[1]))} milj. €, staattiset arviot ${esc(nf(z.conf[2]))} milj. €, epävarmat arviot ${esc(nf(z.conf[3]))} milj. € (vuoden 2030 tulosparannus).</p>
@@ -982,14 +990,14 @@ async function reportPNG(){
   x.fillStyle='#f3f5f7'; let fs=96; do{ fs-=4; x.font='700 '+fs+'px '+D; }while(x.measureText('TURUN PORMESTARINA').width>W-2*P&&fs>40); let y=wrapText(x,'MINUN VALINTANI TURUN PORMESTARINA',P,P+84,W-2*P,fs+6);
   if(name){ x.font='500 32px '+Bf; x.fillStyle='#7fa8ee'; x.fillText(name,P,y+4); y+=52; }
   y+=20; const tw=(W-2*P-40)/3;
-  [['TULOS 2030',sM(p[3].res)+' M€','suunnitelma '+sM(b[3].res)+' M€'],['VELKA 2030',eur(p[3].pc),'asukasta kohden'],['PUSKURI 2030',nf(p[3].sur,0)+' M€','hälytysraja 100 M€']].forEach((t,i)=>{
+  [['TULOS 2030',sM(p[3].res)+' M€','suunnitelma '+sM(b[3].res)+' M€'],['VELKA 2030',eur(p[3].pc),'asukasta kohden'],['PUSKURI 2030',sM(p[3].sur,0)+' M€','hälytysraja 100 M€']].forEach((t,i)=>{
     const tx=P+i*(tw+20); x.strokeStyle='#2a3a50'; x.lineWidth=2; x.strokeRect(tx,y,tw,170);
     x.fillStyle='#9aa9bc'; x.font='500 20px '+M; x.fillText(t[0],tx+18,y+18);
-    x.fillStyle='#f3f5f7'; let vs=54; do{ vs-=2; x.font='600 '+vs+'px '+M; }while(x.measureText(t[1]).width>tw-36&&vs>20); x.fillText(t[1],tx+18,y+56);
+    x.fillStyle='#f3f5f7'; let vs=54; do{ vs-=2; x.font='600 '+vs+'px '+M; }while(x.measureText(tr(t[1])).width>tw-36&&vs>20); x.fillText(t[1],tx+18,y+56);
     x.fillStyle='#9aa9bc'; x.font='400 21px '+Bf; x.fillText(t[2],tx+18,y+126); });
   y+=210; x.fillStyle='#f3f5f7'; x.font='600 36px '+D; x.fillText(rows.length?'Suurimmat päätökseni':'Pidin kaupungin suunnitelman',P,y); y+=58;
   const by=H-P-150; let max=Math.min(rows.length,Math.floor((by-20-y)/58)); if(rows.length>max) max=Math.max(0,max-1);
-  for(let i=0;i<max;i++){ const cd=rows[i]; const m=cardImp(cd), ci=cumInv(cd); const amt=ci?`velka ${ci>0?'−':'+'}${nf(ci,0)} M€`:fmtM(m); const good=ci?ci>0:m>0;
+  for(let i=0;i<max;i++){ const cd=rows[i]; const m=cardImp(cd), ci=cumInv(cd); const dd=ci?project(totals([cd.id]),0,B.r0)[3].debt-BASEP[3].debt:0; const amt=ci?`${tM(m)} M€ · velka ${dd<0?'−':'+'}${nf(dd,0)} M€`:fmtM(m); const good=ci?ci>0:m>0;
     x.font='600 26px '+M; x.fillStyle=good?'#5fc9a8':'#f08a66'; const aw=x.measureText(tr(amt)).width; x.fillText(amt,W-P-aw,y+2);
     x.fillStyle='#e7edf5'; x.font='400 27px '+Bf; wrapText(x,cd.t,P,y,W-2*P-aw-30,34,1);
     x.fillStyle='#2a3a50'; x.fillRect(P,y+44,W-2*P,1); y+=58; }
@@ -1011,6 +1019,7 @@ $('cpTxt').addEventListener('click',async()=>{ const t=reportText(); try{ await 
 if(!(window.claude&&window.claude.use)){ $('dlPng').hidden=false; $('dlHtml').hidden=false; }
 else{ window.claude.use('downloads').then(d=>{ DL=d; if(d){ $('dlPng').hidden=false; $('dlHtml').hidden=false; } else repMsg('Lataus ei ole käytettävissä tässä näkymässä. Voit kopioida raportin tekstinä.'); }).catch(()=>{}); }
 window.__report={reportPNG,reportHTML,reportText}; window.__S=S; window.__project=project; window.__BASEP=BASEP;
+loadState();
 (function(){ let l='fi'; try{ l=localStorage.getItem('turkusim-lang')||l; }catch(e){} setLang(INTRO[l]?l:'fi'); })();
 </script>
 </body>

@@ -43,7 +43,7 @@ const TOPICS = [
      facts:['Investointimenot: 309 milj. € (2027), 338 (2028), 274 (2029) ja 280 milj. € (2030). Yhteensä 1 200,7 milj. €. (s. 44–45, 48)','Infrainvestoinnit 2027: 196,7 milj. €, josta hankekokonaisuudet 124,2 milj. € ja korjausvelkaa alentavat 18,5 milj. €. (s. 86)','Merkittäviä hankkeita ovat Turun Tiedepuiston hankekokonaisuus Kupittaalla, sataman yhteisterminaalin edellyttämä infra ja joukkoliikennekäytävä, johon sisältyy Tuomiokirkkosillan remontti. Kaava-alueista mainitaan Karhunaukio, Pihlajaniemi, Vaasanpuisto, Harkkionmäki ja Särkilahti. (s. 46–47)','Lisäksi yhtiömuotoisia tilahankkeita on noin 454,4 milj. € ja pitkiä vuokrakohteita noin 137,1 milj. €. Ne eivät ole kaupungin omassa investointiosassa, vaan niiden kustannus maksetaan vuokrina. (s. 47)'],
      src:'Lähde: '+TA+'.' },
    cards:[
-    { id:'i1', life:40, t:'Lykkää isot tilahankkeet, joiden toteutustapaa ei ole päätetty, vuoden 2030 yli', y:[0,0,0,0], inv:[8,59,115.75,120.6], conf:1, src:'ta', hit:'lapset',
+    { id:'i1', life:40, t:'Lykkää isot tilahankkeet, joiden toteutustapaa ei ole päätetty, vuoden 2030 yli', y:[0,0,0,0], inv:[8,59,115.75,120.6], conf:2, src:'ta', hit:'lapset',
       talous:'Talousarviossa on rivi "Suunnitellut hankkeet > 3 M€ (toteutusmuotoa ei ole päätetty)": 8,0 milj. € (2027), 59,0 (2028), 115,75 (2029) ja 120,6 milj. € (2030). Yhteensä 303,35 milj. €. Lykkäys pienentää lainanottoa saman verran. Tulos paranee korkojen ja poistojen kautta. Peli olettaa poistojen alkavan vuosi menon jälkeen ja kestävän 40 vuotta (Turun poistosuunnitelma, palvelurakennukset), ja se käyttää talousarvion 3,0 %:n korko-oletusta.',
       ihmiset:'Rivillä on tilahankkeita, eli kouluja, päiväkoteja ja muita palvelutiloja. Talousarvion mukaan asukasmäärä kasvaa 212 481:stä (2026) 224 897:ään (2030). Jos tiloja ei rakenneta, kasvava asukasmäärä on palveltava nykyisissä tai vuokratiloissa.',
       aika:'Lykkäys ei poista tarvetta. Rakennus valmistuu myöhemmin, ja sen hinta voi nousta tai laskea. Velka siirtyy vuoden 2030 jälkeiseen aikaan, jota peli ei tältä osin laske.',
@@ -69,14 +69,14 @@ const TOPICS = [
     { id:'i4', t:'Myy kaupungin maata enemmän: luovutustulot 20 milj. € vuodessa 10 milj. euron sijaan', y:[0,0,0,0], inv:[0,10,10,10], conf:3, src:'calc', hit:'tuleva',
       talous:'Talousarviossa maan ja muun omaisuuden luovutustuloiksi arvioidaan 41 milj. € (2027) ja 10 milj. € vuodessa 2028–2030. Kaksinkertaistus on pelin oletus. Peli laskee vain velan pienenemisen. Myyntivoitto voisi parantaa myös tulosta, mutta sen osuutta ei tiedetä.',
       ihmiset:'Tontit menevät rakentajille ja yrityksille. Jos maa myydään vuokraamisen sijaan, kaupunki menettää tulevat maanvuokrat.',
-      aika:'Myyntitulo tulee kerran. Se riippuu kysynnästä ja kaavoituksesta, joten arvio on epävarma.',
+      aika:'Jokaisesta tontista saadaan myyntitulo vain kerran. Tulo riippuu kysynnästä ja kaavoituksesta, joten arvio on epävarma.',
       lahde:TA+', s. 44–45 (rahoituslaskelma, Pysyvien vastaavien hyödykkeiden luovutustulot). Kaksinkertaistus on pelin oletus.' }
    ] },
  { id:'lnp', name:'Varhaiskasvatus ja koulut', kind:'Palvelut',
    lede:'Lasten ja nuorten palvelut ovat kaupungin suurin menoerä: varhaiskasvatus, perusopetus, lukiot, ammatillinen koulutus ja nuorisotyö. Kasvava kaupunki tarvitsee lisää paikkoja.',
    scale:{ v:458.2, of:919.4, txt:'Lasten ja nuorten palveluiden toimintamenot 2027: 458 milj. € eli noin puolet kaupungin toimintamenoista (919 milj. €). Luku sisältää lautakunnan sisäiset erät, joten osuus on suuntaa antava.' },
    info:{ title:'Mitä rahalla saadaan (tilinpäätös 2025)', lead:'Talousarvion tunnusluvut vuodelta 2025:',
-     facts:['Lapsia ja nuoria 12/2025: 0–6-vuotiaita 11 292 (+208 vuodessa), 7–12-vuotiaita 10 371 (+46), 13–15-vuotiaita 5 386 (+133) ja 16–19-vuotiaita 8 433 (+223). Kaupungin mukaan alle kouluikäisten määrä on kääntynyt kasvuun aiempia ennusteita nopeammin. (Muutoksen tuulet 4/2025)','Valtionosuuden laskennallinen hinta on 9 109 € jokaista 0–5-vuotiasta, 8 304 € jokaista 7–12-vuotiasta ja 14 068 € jokaista 13–15-vuotiasta kohden. Kunnan omarahoitusosuus on 1 584,69 € jokaisesta asukkaasta. Kasvava lapsimäärä tuo siis myös valtionosuutta. Turussa oli 31.12.2025 0–5-vuotiaita 9 729 ja 7–12-vuotiaita 10 379. (VM, valtionosuuslaskelma 2027, joulukuu 2026)','Varhaiskasvatus: 4 809 laskennallista lasta, ulkoiset toimintakulut 15 410 € lasta kohden.','Perusopetus: 14 769 oppilasta, 6 640 € oppilasta kohden (omat koulut).','Lukiokoulutus: 3 729 opiskelijaa, 5 860 € opiskelijaa kohden (päivälukiot).','Ammatillinen koulutus: 4 510 opiskelijatyövuotta, toimintakate 11 630 € opiskelijavuotta kohden.','Kansainvälinen päiväkoti avattiin elokuussa 2026, ja Taito-kampus valmistuu elokuussa 2028.'],
+     facts:['Lapsia ja nuoria 12/2025: 0–6-vuotiaita 11 292 (+208 vuodessa), 7–12-vuotiaita 10 371 (+46), 13–15-vuotiaita 5 386 (+133) ja 16–19-vuotiaita 8 433 (+223). Kaupungin mukaan alle kouluikäisten määrä on kääntynyt kasvuun aiempia ennusteita nopeammin. (Muutoksen tuulet 4/2025)','Valtionosuuden laskennallinen hinta on 9 109 € jokaista 0–5-vuotiasta, 8 304 € jokaista 7–12-vuotiasta ja 14 068 € jokaista 13–15-vuotiasta kohden. Kunnan omarahoitusosuus on 1 584,69 € jokaisesta asukkaasta. Kasvava lapsimäärä tuo siis myös valtionosuutta. VM:n laskelmassa Turun 0–5-vuotiaita on 9 729 ja 7–12-vuotiaita 10 379 (31.12.2025; luku poikkeaa hieman kaupungin omasta tilastosta). (VM, valtionosuuslaskelma 2027, joulukuu 2026)','Varhaiskasvatus: 4 809 laskennallista lasta, ulkoiset toimintakulut 15 410 € lasta kohden.','Perusopetus: 14 769 oppilasta, 6 640 € oppilasta kohden (omat koulut).','Lukiokoulutus: 3 729 opiskelijaa, 5 860 € opiskelijaa kohden (päivälukiot).','Ammatillinen koulutus: 4 510 opiskelijatyövuotta, toimintakate 11 630 € opiskelijavuotta kohden.','Kansainvälinen päiväkoti avattiin elokuussa 2026, ja Taito-kampus valmistuu elokuussa 2028.'],
      src:'Lähde: '+TA+', s. 98, 101 ja 103.' },
    cards:[
     { id:'b1', t:'Peru perusopetuksen ryhmäkokojen pienentämisen lisäraha', y:[0.5,0.5,0.5,0.5], conf:1, src:'ta', hit:'lapset',
@@ -164,12 +164,12 @@ const TOPICS = [
      facts:['Kulttuurilautakunnan toimintamenot kasvavat 48,3 milj. eurosta (2026) 55,1 milj. euroon (2027). (s. 112–113)','Liikuntapaikoilla käytiin 1 546 500 kertaa vuonna 2025. Ulkoiset toimintakulut olivat 2,94 € käyntiä kohden. (s. 114)','Turku 800 -juhlavuoden hankebudjetti Turku 2029 -säätiössä kasvaa 0,82 milj. eurosta (2027) 3,43 milj. euroon (2029). Säätiön sijoitusvarallisuus on noin 39,7 milj. €. (s. 148)','Asukasbudjettiin on varattu 3 milj. € vuosille 2026–2027. Vuonna 2027 rakennetaan 16 asukkaiden äänestämää liikuntapaikkaa. (asukasbudjetti.turku.fi, talousarvio s. 116)','Kuutoskaupungeissa käytiin vuonna 2025 kirjastoissa keskimäärin noin 11 kertaa ja uimahalleissa 3,6 kertaa asukasta kohden. (Kuutoskaupunkien palveluvertailu)'],
      src:'Lähde: '+TA+'; Turun asukasbudjetti; Helsingin kaupunki 26.11.2026 (kuutoskaupunkivertailu).' },
    cards:[
-    { id:'k1', t:'Nosta liikuntatilojen hintoja 7–19-vuotiaiden ryhmille', y:[1.1,1.1,1.1,1.1], conf:3, src:'hist', hist:'2025', hit:'lapset',
+    { id:'k1', inc:true, t:'Nosta liikuntatilojen hintoja 7–19-vuotiaiden ryhmille', y:[1.1,1.1,1.1,1.1], conf:3, src:'hist', hist:'2025', hit:'lapset',
       talous:'Vuoden 2025 sopeutuslistan "uudet tilahinnat 7–19 v." toi Turun arvion mukaan 1,1 milj. € lisää tuloja. Peli käyttää samaa summaa, mutta uusi korotus voi tuottaa vähemmän, jos seurat vähentävät vuorojaan.',
       ihmiset:'Korotus osuu seuroihin ja niiden kautta lasten ja nuorten harrastusmaksuihin.',
       esim:'Tampere tarkisti harjoitusvuorojen hintoja (0,2 milj. €) ja nosti uimahallien kausirannekkeen hintaa 10 eurolla vuodessa (0,2 milj. €).',
       lahde:L25+', toimenpide S 87. Vertailu: '+TRE+'.' },
-    { id:'k2', t:'Korota museoiden, orkesterin ja kirjaston maksuja', y:[0.26,0.26,0.26,0.26], conf:3, src:'hist', hist:'2025', hit:'kaikki',
+    { id:'k2', inc:true, t:'Korota museoiden, orkesterin ja kirjaston maksuja', y:[0.26,0.26,0.26,0.26], conf:3, src:'hist', hist:'2025', hit:'kaikki',
       talous:'Vuonna 2025 Turku korotti Luostarinmäen ja Turun linnan pääsylippuja (0,09 milj. €), kirjaston maksuja (0,03 milj. €) sekä orkesterin lipunhintoja ja konserttitalon vuokria (0,135 milj. €). Yhteensä noin 0,26 milj. €.',
       ihmiset:'Korotus osuu kävijöihin ja matkailijoihin.',
       esim:'Tampere kasvatti museoiden pääsymaksutuloja 0,6 milj. eurolla.',
@@ -184,7 +184,7 @@ const TOPICS = [
       esim:'Tampere leikkaa suurtapahtumamäärärahaansa asteittain yhteensä 1 milj. eurolla.',
       lahde:L24+', toimenpide 13. Vertailu: '+TRE+'.' },
     { id:'k5', t:'Lopeta asukasbudjetti', y:[0,0,0,0], inv:[1.5,1.5,1.5,1.5], conf:3, src:'calc', hit:'kaikki',
-      talous:'Asukasbudjettiin on varattu 3 milj. € kahdelle vuodelle (2026–2027), eli 1,5 milj. € vuodessa. Peli ei tiedä, miten summa jakautuu käyttötalouden ja investointien kesken, joten se laskee säästön investointina: velka pienenee, ja tulos paranee vain korkojen kautta.',
+      talous:'Asukasbudjettiin on varattu 3 milj. € kahdelle vuodelle (2026–2027), eli 1,5 milj. € vuodessa. Peli olettaa, että asukasbudjetti jatkuisi samalla tasolla myös 2028–2030 (pelin oletus). Peli ei tiedä, miten summa jakautuu käyttötalouden ja investointien kesken, joten se laskee säästön investointina: velka pienenee, ja tulos paranee vain korkojen kautta.',
       ihmiset:'Asukkaat äänestävät kohteista itse, esimerkiksi penkeistä ja liikuntapaikoista. Oma määräraha on varattu muun muassa Nummi-Haliselle, Runosmäki-Raunistulalle, Pansio-Jyrkkälälle ja Varissuo-Laustelle (330 000 € kullekin).',
       aika:'Vuoden 2025 listassa oli jo kohta "osallistuvan budjetoinnin toimintamallin arviointi".',
       esim:'Tampere lopetti osallistuvan budjetoinnin perusopetuksessa (15 000 €).',
@@ -201,7 +201,7 @@ const TOPICS = [
      facts:['Turkulaiset tekivät vuonna 2025 yhteensä 24 338 924 matkaa. Joukkoliikenteen ulkoiset kustannukset olivat 1,21 € matkaa kohden. (s. 88)','Joukkoliikennelautakunnan menot kasvavat 75,7 milj. eurosta (2025) 90,0 milj. euroon (2027). (s. 93)','Föli on seudullinen joukkoliikenne, jota Turun lautakunta järjestää myös naapurikuntiin. Lipputulojen osuutta ei ole talousarviossa eritelty.'],
      src:'Lähde: '+TA+', s. 88–93.' },
    cards:[
-    { id:'f1', t:'Kasvata Fölin matkustajamäärää ja lipputuloja', y:[0.94,0.94,0.94,0.94], conf:3, src:'hist', hist:'2024', hit:'kaikki',
+    { id:'f1', inc:true, t:'Kasvata Fölin matkustajamäärää ja lipputuloja', y:[0.94,0.94,0.94,0.94], conf:3, src:'hist', hist:'2024', hit:'kaikki',
       talous:'Vuoden 2024 sopeutuslistassa "Fölin matkustajamäärän ja lipputulojen lisäys" oli Turun arvion mukaan 0,936 milj. €. Kaupunki ei ole eritellyt, mikä osa tuli hinnoista ja mikä matkustajista.',
       ihmiset:'Jos lisätulo haetaan hinnoista, se osuu niihin, jotka liikkuvat paljon bussilla. Matkustajamäärän kasvu taas riippuu palvelutasosta.',
       esim:'Tampere arvioi lipputulojen kasvun ja hinnannoston tuovan 4,3 milj. € vuosina 2026–2028 ja vuoden 2027 erillisen lipunhintojen korotuksen 1,6 milj. €. Tampereella on myös raitiotie, joten luvut eivät ole suoraan verrattavissa.',
@@ -211,12 +211,12 @@ const TOPICS = [
       ihmiset:'Vuorot harvenevat tai uudet yhteydet viivästyvät.',
       esim:'Tampere supistaa liikennöintiaikoja (0,5 milj. €) ja vähäisen kysynnän palveluja (0,4 milj. €).',
       lahde:L25+', toimenpiteet S 119, S 121 ja S 122. Vertailu: '+TRE+'.' },
-    { id:'f3', t:'Korota pysäköinnin ja lupien taksoja', y:[0.47,0.47,0.47,0.47], conf:3, src:'hist', hist:'2024', hit:'kaikki',
+    { id:'f3', inc:true, t:'Korota pysäköinnin ja lupien taksoja', y:[0.47,0.47,0.47,0.47], conf:3, src:'hist', hist:'2024', hit:'kaikki',
       talous:'Vuoden 2024 listassa ajoneuvosiirtojen, kaivu- ja aitaamislupien, lumensiirron, asukaspysäköinnin ja kaupunkipyörien taksojen korotus toi Turun arvion mukaan 0,468 milj. €.',
       ihmiset:'Korotus osuu autoileviin asukkaisiin, rakentajiin ja kaupunkipyörän käyttäjiin.',
       esim:'Tampere korottaa taksoja keskimäärin 5 % (1,05 milj. €) ja pysäköintimaksuja (0,4 milj. €).',
       lahde:L24+', toimenpide 46. Vertailu: '+TRE+'.' },
-    { id:'f4', t:'Lisää maanvuokratuloja', y:[0.3,0.3,0.3,0.3], conf:3, src:'hist', hist:'2024', hit:'tuleva',
+    { id:'f4', inc:true, t:'Lisää maanvuokratuloja', y:[0.3,0.3,0.3,0.3], conf:3, src:'hist', hist:'2024', hit:'tuleva',
       talous:'Vuoden 2024 listassa maanvuokratulojen pysyvä lisäys oli 0,3 milj. €. Vuoden 2025 listassa uusien asuintonttien maanvuokrasopimukset toivat 0,1 milj. €.',
       ihmiset:'Vuokratonteilla asuvien ja yritysten maanvuokra nousee.',
       lahde:L24+', toimenpide 49; '+L25+', toimenpide S 117.' }
@@ -243,7 +243,7 @@ const TOPICS = [
       aika:'Lykätty kunnossapito kasvattaa korjausvelkaa, joka voi tulla myöhemmin kalliimmaksi. Tätä ei ole laskettu.',
       lahde:L25+', toimenpide S 5.' },
     { id:'o4', t:'Myy kiinteistöjä ja osakkeita', y:[0,0,0,0], inv:[1,1,1,1], conf:3, src:'hist', hist:'2025', hit:'tuleva',
-      talous:'Vuoden 2025 listassa uusien kiinteistöjen ja osakkeiden myynti toi 1,0 milj. €. Peli laskee summan luovutustulona, joka pienentää velkaa. Myyntivoitto voisi parantaa myös tulosta, mutta sen osuutta ei tiedetä.',
+      talous:'Vuoden 2025 listassa uusien kiinteistöjen ja osakkeiden myynti toi 1,0 milj. €. Peli olettaa saman summan joka vuosi 2027–2030 (pelin oletus) ja laskee sen luovutustulona, joka pienentää velkaa. Myyntivoitto voisi parantaa myös tulosta, mutta sen osuutta ei tiedetä.',
       aika:'Myyty omaisuus ei enää tuota vuokraa.',
       lahde:L25+', toimenpide S 3.' }
    ] },
@@ -251,7 +251,7 @@ const TOPICS = [
    lede:'Kunnallisvero eli kunnan tulovero on kaupungin suurin yksittäinen tulo, ja kiinteistövero tuo lisäksi yli 80 milj. €. Turun veroprosentit pysyvät ennallaan vuonna 2027.',
    scale:{ v:354.9, of:953.5, txt:'Kunnan tulovero 2027: 354,9 milj. € eli 37 % kaupungin tuloista ilman lainanottoa (953,5 milj. €).' },
    info:{ title:'Verot ja vertailu', lead:'Talousarvion veroprosentit vuodelle 2027 (s. 40) ja vertailu naapureihin:',
-     facts:['Valtionosuuden verotuloihin perustuva tasaus lasketaan keskimääräisellä tuloveroprosentilla (7,54), ei kunnan omalla. Turun oma veroprosentin muutos ei siis muuta tasausta. Turun laskennalliset verotulot ovat 2 341 € asukasta kohden, hieman yli tasausrajan 2 327,50 €, joten Turku maksaa pienen tasausvähennyksen: 0,29 milj. €. (VM, valtionosuuslaskelma 2027, joulukuu 2026)','Manner-Suomen verotuloilla painotettu keskimääräinen tuloveroprosentti on 7,59 vuonna 2027. Tuloveroa nostaa 29 kuntaa, mutta niiden joukossa on poikkeuksellisen vähän suuria kaupunkeja. Naapureista Kaarina nostaa omaansa 0,2 prosenttiyksikköä. (Kuntaliitto 18.11.2026; Taloustaito)','Valtuuston talousarviokeskustelussa marraskuussa 2026 esitettiin sekä näkemys, että verotulot pitää ottaa mukaan sopeutusneuvotteluihin, että näkemys, ettei väestönkasvu lisää verotuloja ja hyvätuloiset pitää pitää kaupungissa. (Yle 16.11.2026)','Tuloveroprosentti 7,1 (2026 ja 2027). Kiinteistöveroprosentit: yleinen 1,30, vakituinen asuinrakennus 0,45, rakentamaton rakennuspaikka 4,00.','Verotulot 2027: tulovero 354,9, osuus yhteisöverosta 103,6 ja kiinteistövero 81,5 milj. €.','Naantali pitää tuloveroprosenttinsa 6,4:ssä vuonna 2027 (kaupungin tiedote 22.10.2026). Helsinki pitää omansa 5,3:ssa (pormestarin tiedotustilaisuus 19.10.2026).','Prosentit eivät ole suoraan vertailukelpoisia, koska kuntien tehtävät ja valtionosuudet eroavat.'],
+     facts:['Valtionosuuden verotuloihin perustuva tasaus lasketaan koko maan keskimääräisellä tuloveroprosentilla (7,54, VM:n laskennassa käytetty luku; vuoden 2027 keskiarvo on 7,59), ei kunnan omalla. Turun oma veroprosentin muutos ei siis muuta tasausta. Turun laskennalliset verotulot ovat 2 341 € asukasta kohden, hieman yli tasausrajan 2 327,50 €, joten Turku maksaa pienen tasausvähennyksen: 0,29 milj. €. (VM, valtionosuuslaskelma 2027, joulukuu 2026)','Manner-Suomen verotuloilla painotettu keskimääräinen tuloveroprosentti on 7,59 vuonna 2027. Tuloveroa nostaa 29 kuntaa, mutta niiden joukossa on poikkeuksellisen vähän suuria kaupunkeja. Naapureista Kaarina nostaa omaansa 0,2 prosenttiyksikköä. (Kuntaliitto 18.11.2026; Taloustaito)','Valtuuston talousarviokeskustelussa marraskuussa 2026 esitettiin sekä näkemys, että verotulot pitää ottaa mukaan sopeutusneuvotteluihin, että näkemys, ettei väestönkasvu lisää verotuloja ja hyvätuloiset pitää pitää kaupungissa. (Yle 16.11.2026)','Tuloveroprosentti 7,1 (2026 ja 2027). Kiinteistöveroprosentit: yleinen 1,30, vakituinen asuinrakennus 0,45, rakentamaton rakennuspaikka 4,00.','Verotulot 2027: tulovero 354,9, osuus yhteisöverosta 103,6 ja kiinteistövero 81,5 milj. €.','Naantali pitää tuloveroprosenttinsa 6,4:ssä vuonna 2027 (kaupungin tiedote 22.10.2026). Helsinki pitää omansa 5,3:ssa (pormestarin tiedotustilaisuus 19.10.2026).','Prosentit eivät ole suoraan vertailukelpoisia, koska kuntien tehtävät ja valtionosuudet eroavat.'],
      src:'Lähde: '+TA+', s. 40 ja 44.' },
    cards:[
     { id:'v0', slide:'ktax', pos:0, sl:'Selvä kevennys: 6,60 %', d:-0.5, conf:2, src:'calc', hit:'kaikki' },
@@ -259,13 +259,13 @@ const TOPICS = [
     { id:'v3', slide:'ktax', pos:3, sl:'Pieni korotus: 7,35 %', d:0.25, conf:2, src:'calc', hit:'kaikki' },
     { id:'v4', slide:'ktax', pos:4, sl:'Korotus: 7,60 %', d:0.5, conf:2, src:'calc', hit:'kaikki' },
     { id:'v5', slide:'ktax', pos:5, sl:'Iso korotus: 8,10 %', d:1.0, conf:2, src:'calc', hit:'kaikki' },
-    { id:'p1', t:'Nosta kaikkia kiinteistöveroprosentteja kymmenesosalla', group:'kv', y:[0,8.32,8.48,8.74], conf:2, src:'calc', hit:'kaikki',
+    { id:'p1', t:'Nosta kaikkia kiinteistöveroprosentteja 10 % (esim. 0,45 → 0,495)', group:'kv', y:[0,8.32,8.48,8.74], conf:2, src:'calc', hit:'kaikki',
       talous:'Kiinteistövero tuottaa 81,5 milj. € vuonna 2027 ja 83,2–87,4 milj. € vuosina 2028–2030. Jos jokaista prosenttia nostetaan kymmenesosalla (esimerkiksi vakituinen asuinrakennus 0,45 → 0,495 ja yleinen 1,30 → 1,43), tuotto kasvaa noin 10 %. Laskelma on staattinen. Vuoden 2027 prosentit on jo päätetty, joten korotus alkaa vuodesta 2028.',
       ihmiset:'Korotus osuu kiinteistöjen omistajiin ja vuokrien kautta myös vuokralaisiin.',
       laki:'Eduskunta säätää kiinteistöveroprosenteille ala- ja ylärajat, joiden puitteissa kunta päättää omat prosenttinsa. Korotus on mahdollinen vain rajojen sisällä.',
       esim:'Helsingissä vakituisten asuinrakennusten veroprosentti on 0,41 ja rakentamattoman rakennuspaikan 4,30 vuonna 2027. Turussa ne ovat 0,45 ja 4,00.',
       lahde:TA+', s. 40 ja 44. Laskelma on pelin oma. Helsinki: kaupungin tiedote 4.11.2026. Ala- ja ylärajat: Verohallinto.' },
-    { id:'p2', t:'Laske kaikkia kiinteistöveroprosentteja kymmenesosalla', group:'kv', y:[0,-8.32,-8.48,-8.74], conf:2, src:'calc', hit:'kaikki',
+    { id:'p2', t:'Laske kaikkia kiinteistöveroprosentteja 10 % (esim. 0,45 → 0,405)', group:'kv', y:[0,-8.32,-8.48,-8.74], conf:2, src:'calc', hit:'kaikki',
       talous:'Kymmenesosan alennus pienentää tuottoa noin 10 % eli 8,3–8,7 milj. € vuodessa vuosina 2028–2030. Laskelma on staattinen.',
       ihmiset:'Alennus hyödyttää kiinteistöjen omistajia ja mahdollisesti vuokralaisia.',
       lahde:TA+', s. 40 ja 44. Laskelma on pelin oma.' }
@@ -279,9 +279,9 @@ TOPICS.find(t=>t.id==='vero').cards.filter(c=>c.slide==='ktax').forEach(c=>{
   const up=c.d>0, a=Math.abs(c.d).toString().replace('.',','), e=(TAXBASE.yield[0]/TAXBASE.rate*Math.abs(c.d)).toFixed(1).replace('.',',');
   c.t=(up?'Nosta':'Laske')+' tuloveroprosenttia '+a+' prosenttiyksikköä';
   c.talous='Turun tulovero tuottaa 354,9 milj. € vuonna 2027 veroprosentilla 7,1. Yksi prosenttiyksikkö vastaa siis noin 50 milj. euroa, ja '+a+' prosenttiyksikköä noin '+e+' milj. euroa. Vuosina 2028–2030 summa kasvaa veropohjan mukana. Laskelma on staattinen: se olettaa, ettei veroprosentti vaikuta muuttoliikkeeseen tai tuloihin.';
-  c.ihmiset=up?'Korotus osuu kaikkiin, joilla on ansio- tai eläketuloa, samassa suhteessa verotettavaan tuloon. Kunnallisverossa ei ole progressiota, mutta vähennykset keventävät pienituloisten veroa.':'Kevennys hyödyttää kaikkia, joilla on ansio- tai eläketuloa, samassa suhteessa verotettavaan tuloon. Euroissa eniten hyötyvät suurituloiset.';
+  c.ihmiset=up?'Korotus osuu kaikkiin, joilla on ansio- tai eläketuloa, samassa suhteessa verotettavaan tuloon. Euroissa eniten maksavat suurituloiset. Kunnallisverossa ei ole progressiota, mutta vähennykset keventävät pienituloisten veroa.':'Kevennys hyödyttää kaikkia, joilla on ansio- tai eläketuloa, samassa suhteessa verotettavaan tuloon. Euroissa eniten hyötyvät suurituloiset.';
   c.aika='Muutos on pysyvä, kunnes valtuusto muuttaa prosenttia uudelleen. Vaikutusta asukkaiden ja yritysten sijoittumiseen seudulla ei ole arvioitu, joten se on epävarma.';
-  c.laki='Kunnalla on perustuslain 121 §:n mukaan verotusoikeus. Valtuusto päättää veroprosentista vuosittain, ja se on ilmoitettava Verohallinnolle marraskuun puoliväliin mennessä. Vuoden 2027 prosentti on siis jo päätetty: muutos tulisi voimaan aikaisintaan vuonna 2028. Peli laskee sen yksinkertaisuuden vuoksi vuodesta 2027.';
+  c.laki='Kunnalla on perustuslain 121 §:n mukaan verotusoikeus. Valtuusto päättää veroprosentista vuosittain, ja se on ilmoitettava Verohallinnolle marraskuun puoliväliin mennessä. Vuoden 2027 prosentti on siis jo päätetty: muutos tulisi voimaan aikaisintaan vuonna 2028.';
   c.esim='Naantali pitää veroprosenttinsa 6,4:ssä ja Helsinki 5,3:ssa vuonna 2027. Kuntien tehtävät ja valtionosuudet eroavat, joten prosentit eivät ole suoraan vertailukelpoisia.';
   c.lahde=TA+', s. 40 ja 44 (verotulot). Prosenttiyksikön tuotto on pelin laskelma: tulovero jaettuna veroprosentilla.';
 });
@@ -319,7 +319,7 @@ const ADVISORS = [
    pitch:'Kouluihin ja päiväkoteihin ei kosketa, vaan niihin lisätään. Säästö haetaan isoista hankkeista ja veroista.',
    picks:['i2','b5','b8','c3','k6','o1','v4'] },
  { id:'opi', name:'Opiskelija', role:'Muistuttaa, kuka maksaa velan', line:'Sukupolvilinja', color:'#1f4fa3',
-   pitch:'Velka on minun laskuni vuonna 2040. Investointeja karsitaan, maata myydään ja veroa nostetaan vähän. Kouluista ei leikata.',
+   pitch:'Velka on minun laskuni vuonna 2040. Investointeja karsitaan, myös avoimia koulu- ja päiväkotihankkeita lykätään, maata myydään ja veroa nostetaan vähän. Opetuksen käyttömenoista ei leikata.',
    picks:['i1','i2','i4','c1','f1','o4','v3','p1'] },
 ];
 
