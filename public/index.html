@@ -251,6 +251,12 @@ body.is-intro .hud,body.is-intro main>header,body.is-intro .steps,body.is-intro 
 .slread{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .slread b{font-size:1.08rem}
 .box.fundbox b{display:block}
+.tag.hist{border-color:#6d5a9c;color:#6d5a9c}
+:root[data-theme="dark"] .tag.hist{border-color:#b9a6e8;color:#b9a6e8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tag.hist{border-color:#b9a6e8;color:#b9a6e8}}
+table.cmp{table-layout:auto;font-size:.84rem}table.cmp td.r,table.cmp th.r{width:auto;padding-left:6px}table.cmp th{text-transform:none;letter-spacing:0;font-size:.68rem;line-height:1.2;font-family:var(--body)}table.cmp td{font-size:.8rem;padding:6px 2px}table.cmp td:first-child{white-space:normal}
+.cal{display:grid;grid-template-columns:7.5em 1fr;gap:6px 12px;font-size:.9rem}
+.cal b{font-family:var(--mono);font-size:.82rem;color:var(--accent)}
 #topicPick .btn{font-size:.9rem}
 .stat .big{font-size:1rem;white-space:nowrap}
 .scene h2{font-size:clamp(1.9rem,9.5vw,4.2rem);hyphens:manual}
@@ -293,7 +299,7 @@ table.pay td.r{padding-left:8px}
     <div><button class="btn primary" type="button" id="introBtn" data-i="go"></button></div>
   </section>
   <header style="padding-top:22px;display:flex;flex-direction:column;gap:6px">
-    <span class="eyebrow">Prototyyppi 1 · 4 aihetta · 18 korttia · tiedot 3.12.2026</span>
+    <span class="eyebrow">Prototyyppi 2 · 7 aihetta · 39 korttia · tiedot 3.12.2026</span>
     <h1 style="overflow-wrap:anywhere;font-size:clamp(1.45rem,6.6vw,2.4rem)">Turun pormestari&shy;simulaattori</h1>
   </header>
 
@@ -338,11 +344,32 @@ table.pay td.r{padding-left:8px}
     </div>
 
     <div style="display:flex;flex-direction:column;gap:8px">
+      <h3>Turku ja muut suuret kaupungit</h3>
+      <div style="overflow-x:auto"><table class="cmp" id="cmpTable"></table></div>
+      <p class="muted small">Lähteet: Kuntaliitto, kuntien tilinpäätökset 2025 (investoinnit ja tulos); Espoon tilinpäätös 2025, Tilastokeskuksen ennakkotiedot (väestönkasvu); Kuntaliitto ja Taloustaito 18.11.2026 (veroprosentit 2027). Tampereen veroprosentti on vuodelta 2026 (Yle), koska vuoden 2027 lukua ei löytynyt. Kaupunkien tehtävät ja konsernirakenteet eroavat, joten luvut ovat suuntaa antavia.</p>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <h3>Kasvu jatkuu: väestö 2045</h3>
+      <div id="popBox" style="display:flex;flex-direction:column;gap:8px"></div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <h3>Vuosikello: milloin päätetään</h3>
+      <div class="cal">
+        <b>Kevät 2027</b><span>Pormestariohjelman ja talouden puolivälitarkastelu: menot, toimintatavat, investoinnit, kehys, velkakatto ja verolinja. (Talousarviopuhe 16.11.2026)</span>
+        <b>Marraskuu 2027</b><span>Valtuusto päättää talousarviosta 2028 ja veroprosenteista. Ne on ilmoitettava Verohallinnolle marraskuun puoliväliin mennessä, joten vuoden 2027 prosentit on jo lyöty lukkoon.</span>
+        <b>2029</b><span>Turku 800 -juhlavuosi ja velkakaton tarkastelupiste. Valtuustokausi 2025–2029 päättyy.</span>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:8px">
       <h3>Miten luvut luetaan</h3>
       <div class="box small">
         <span class="conf c1"><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i></span>Budjettiluku tai oma valintasi: summa on kaupungin talousarviossa tai päätät sen itse.</span>
         <span class="conf c2"><span class="dots"><i class="f"></i><i class="f"></i><i></i></span>Staattinen arvio: peli on laskenut sen kaupungin luvuista olettaen, ettei kukaan muuta käyttäytymistään.</span>
         <span class="conf c3"><span class="dots"><i class="f"></i><i></i><i></i></span>Epävarma arvio: tulos riippuu siitä, miten ihmiset, yritykset, markkinat tai muut kunnat reagoivat.</span>
+        <span class="muted">Merkintä "Turun keino 2024" tai "Turun keino 2025" tarkoittaa, että kaupunki on jo käyttänyt samaa keinoa. Summa on kaupungin silloinen arvio. Koska keino on käytetty kerran, uusi säästö voi olla pienempi, ja siksi nämä kortit ovat epävarmoja arvioita.</span>
         <span class="muted">Merkintä "Pelin laskelma" kertoo, että peli on johtanut luvun itse kaupungin aineistosta. Vuosien 2031–2036 velkakäyrä on kokonaan pelin oma yksinkertaistus.</span>
       </div>
     </div>
@@ -394,6 +421,19 @@ table.pay td.r{padding-left:8px}
       <div class="stat"><div class="lab">Toimintakatteen kasvu 2026–2029</div><div class="big" id="sTk"></div><div class="sub" id="sTkB"></div></div>
       <div class="stat"><div class="lab">Lainakanta 2036</div><div class="big" id="sD36"></div><div class="sub" id="sD36B"></div></div>
     </div>
+    <details class="box info">
+      <summary><b>Mitä valtuustossa sanottiin marraskuussa 2026</b></summary>
+      <p class="small">Valtuusto hyväksyi talousarvion 2027 yksimielisesti. Sen sisällöstä ei äänestetty, mutta keskustelua käytiin noin puolitoista tuntia. Yle kokosi siitä esimerkiksi seuraavat näkemykset:</p>
+      <ul class="plain">
+        <li>Velaksi eläminen ei voi olla oikea toimintatapa.</li>
+        <li>Talousarvio ei korjaa tilannetta, joten vaikeimmat päätökset siirtyvät ensi vuoteen.</li>
+        <li>Sopeutusta ei pidä tehdä pelkillä leikkauksilla, vaan myös verotulot pitää ottaa mukaan neuvotteluihin.</li>
+        <li>Väestönkasvu ei lisää verotuloja, joten hyvätuloiset asukkaat pitää pitää kaupungissa.</li>
+        <li>Päätökset pitää tehdä harkiten, koska talouden elpyminen voi tuoda lisää työllisyyttä ja verotuloja.</li>
+      </ul>
+      <p class="small">Puolivälitarkastelussa keväällä 2027 vaihtoehtoina mainittiin veronkorotukset, investointien tarkistaminen ja palvelujen sopeuttaminen. Ylen mukaan velka voi lähestyä kolmea miljardia euroa vuosikymmenen lopulla.</p>
+      <p class="small muted">Lähde: Yle 16.11.2026. Peli ei nimeä puhujia eikä puolueita.</p>
+    </details>
     <details class="box info">
       <summary><b>Miten mittarit lasketaan</b></summary>
       <ul class="plain">
@@ -520,7 +560,7 @@ function project(T, dg, r, opt){
 /*END*/
 const EXP = [['Henkilöstömenot',377.8,'#1f4fa3'],['Palvelujen ostot',346.9,'#3f8f8a'],['Avustukset',94.4,'#6d5a9c'],['Vuokrat',61.7,'#5d7fb8'],['Aineet ja muut',38.5,'#8b98a8'],['Investoinnit',309.1,'#b3401c']];
 const REV = [['Kunnan tulovero',354.9,'#1f4fa3'],['Osuus yhteisöverosta',103.6,'#3f8f8a'],['Kiinteistövero',81.5,'#5d7fb8'],['Valtionosuudet',129.8,'#6d5a9c'],['Maksut, vuokrat ja myynti',257.7,'#8b98a8'],['Rahoitustulot (netto)',26.0,'#c9a227'],['Uusi velka',283.4,'#b3401c']];
-const SRC = { ta:['vm','Kaupungin luku'], calc:['calc','Pelin laskelma'], own:['own','Pelaajan valinta'] };
+const SRC = { ta:['vm','Kaupungin luku'], calc:['calc','Pelin laskelma'], own:['own','Pelaajan valinta'], hist:['hist','Turun aiempi keino'] };
 const CONF = { 1:'Varma luku', 2:'Staattinen arvio', 3:'Epävarma arvio' };
 const S = { horror:null, step:0, target:50.7, picked:new Set(), open:{}, g:0, r:3, adv:null, seen:{}, scenes:true, topics:new Set(TOPICS.map(t=>t.id)) };
 const $ = id => document.getElementById(id);
@@ -537,7 +577,7 @@ const N = () => TL().length, SUM = () => N()+1;
 function totals(ids, f){
   const T={spend:[0,0,0,0],tax:[0,0,0,0],inv:[0,0,0,0]};
   for(const id of ids){ const c=CARD[id]; if(!c) continue; const k=f?f(c):1;
-    for(let i=0;i<4;i++){ (c.topic.kind==='Tulot'?T.tax:T.spend)[i]+=(c.y?c.y[i]:0)*k; T.inv[i]+=(c.inv?c.inv[i]:0)*k; } }
+    for(let i=0;i<4;i++){ ((c.rev!==undefined?c.rev:c.topic.kind==='Tulot')?T.tax:T.spend)[i]+=(c.y?c.y[i]:0)*k; T.inv[i]+=(c.inv?c.inv[i]:0)*k; } }
   return T;
 }
 const fac = (c,s) => { if(c.src==='own') return 1; const f=c.conf===3?.35:c.conf===2?.15:0; const pos=(c.y.reduce((a,b)=>a+b,0)+(c.inv||[0]).reduce((a,b)=>a+b,0))>=0; return 1+s*(pos?f:-f); };
@@ -602,7 +642,7 @@ function cardHTML(c,topic){
     <div class="card-top"><h3>${c.t}</h3><span class="amt ${cls}">${amtTxt(c)}</span></div>
     ${Math.abs(m)>0.005?`<div class="rel"><div class="track"><div class="fill ${m<0?'neg':''}" style="width:${Math.min(100,share*100)}%"></div></div><span class="cap">${m<0?'Kasvattaa tarvetta':'Kattaa'} ${pct(share)} vuoden 2030 tavoitteesta · tulos 2030 ${fmtM(m)}${(ci||Math.abs(m-(c.y?c.y[3]:0))>0.05)?' korkovaikutus mukaan lukien':''}</span></div>`:''}
     ${c.pay?payHTML(c.pay):''}
-    <div class="tags">${confHTML(c)}<span class="tag ${SRC[c.src][0]}">${SRC[c.src][1]}</span>${c.group?'<span class="tag">Vaihtoehto: vain yksi voidaan valita</span>':''}</div>
+    <div class="tags">${confHTML(c)}<span class="tag ${SRC[c.src][0]}">${c.src==='hist'?'Turun keino '+c.hist:SRC[c.src][1]}</span>${c.group?'<span class="tag">Vaihtoehto: vain yksi voidaan valita</span>':''}</div>
     ${overlapsFor(c.id).map(x=>`<div class="note small"><b>Päällekkäinen: ${x.other.t}.</b> ${x.o.txt}</div>`).join('')}
     <div class="card-act">
       <button class="btn pick" type="button" data-pick="${c.id}" aria-pressed="${on}">${on?'Valittu · poista':'Valitse'}</button>
@@ -718,9 +758,12 @@ const ICONS = {
  ferry:'<path class="sl" d="M14 58h62l-8 12H22z M30 58V46h30v12M38 46v-6h14v6" '+W+'/><path d="M6 76c8-5 14-5 22 0s14 5 22 0 14-5 22 0 14 5 22 0" stroke="#7fa8ee" stroke-width="3" fill="none"/><path d="M6 20h84" stroke="#9aa9bc" stroke-width="1.5" stroke-dasharray="3 4"/>',
  cup:'<path d="M22 34h44v22c0 12-10 20-22 20S22 68 22 56z" '+W+'/><path d="M66 40h8a8 8 0 010 16h-8" '+W+'/><path class="st s1" d="M36 28c-4-5 4-8 0-13" '+W+'/><path class="st s2" d="M48 28c-4-5 4-8 0-13" '+W+'/>',
  slides:'<rect x="22" y="30" width="56" height="38" '+W+'/><rect class="sl" x="16" y="24" width="56" height="38" fill="#0b1422" stroke="#f3f5f7" stroke-width="3"/><path class="sl" d="M26 50l10-8 8 5 14-12" '+W+'/>',
+ castle:'<path d="M14 82V40h10v8h8v-8h10v8h8v-8h10v8h8v-8h10v42" '+W+'/><path d="M40 82V64a8 8 0 0 1 16 0v18" '+W+'/><path d="M48 40V20l14 5-14 5" stroke="#7fa8ee" stroke-width="2.5" fill="none" class="wave"/><path d="M6 82h84" '+W+'/>',
+ bus:'<g class="sl"><rect x="10" y="30" width="70" height="38" rx="6" '+W+'/><path d="M10 50h70M24 30v20M42 30v20M60 30v20" '+W+'/><circle cx="26" cy="72" r="6" '+W+'/><circle cx="64" cy="72" r="6" '+W+'/><text x="72" y="44" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#7fa8ee">1</text></g><path d="M4 82h88" '+W+'/>',
+ chimney:'<path d="M18 82V48l18-10v10l18-10v10l18-10v44z" '+W+'/><path d="M66 38V14h8v24" '+W+'/><path class="st s1" d="M70 10c-4-4 4-6 0-10" '+W+'/><path class="st s2" d="M78 12c-4-4 4-6 0-10" '+W+'/><rect x="28" y="60" width="8" height="8" fill="#7fa8ee"/><rect x="46" y="60" width="8" height="8" fill="#7fa8ee"/><path d="M6 82h84" '+W+'/>',
  phone:'<g class="ring"><rect x="32" y="16" width="32" height="64" rx="6" '+W+'/><path d="M43 70h10" '+W+'/></g><path class="st s1" d="M74 30c5 6 5 14 0 20" '+W+'/><path class="st s2" d="M22 30c-5 6-5 14 0 20" '+W+'/>'
 };
-function stage(key,s){ const mood = key==='hext'||key==='hbad' ? 'bad' : key==='vero'||key==='call' ? 'hm' : 'ok';
+function stage(key,s){ const mood = key==='hext'||key==='hbad' ? 'bad' : key==='vero'||key==='call'||key==='kons' ? 'hm' : 'ok';
   return '<svg viewBox="0 0 320 150" role="img" aria-label="Piirros: pormestari ja '+s.title.toLowerCase()+'"><path d="M8 132h304" '+W+'/>'+CATHEDRAL+MAYOR(mood)+'<g transform="translate(166,2) scale(1.12)">'+(ICONS[s.icon]||'')+'</g></svg>'; }
 function scene(key,then){
   if(!S.scenes||(S.seen[key]&&key[0]!=='h')) return then();
@@ -785,6 +828,9 @@ $('rSl').addEventListener('input',e=>{ S.r=+e.target.value; renderHud(); renderS
     <li>Pormestariohjelman perusuran mukaan toimintakate saisi kasvaa keskimäärin enintään 3,0 % vuodessa 2026–2029. Suunnitelman luvuilla kasvu on noin ${pct(Math.pow(-B.tk[2]/-B.tk25,1/4)-1,1)} vuodessa. (s. 39 ja 43, pelin laskelma)</li>
     <li>Taseeseen kertynyt ylijäämä oli 269,5 milj. € vuoden 2025 lopussa. Suunnitelman alijäämät pienentävät sen noin ${nf(BASEP[3].sur,0)} milj. euroon vuoteen 2030 mennessä, lähelle pormestariohjelman 100 milj. euron hälytysrajaa. (tilinpäätös 2025, s. 39 ja 43, pelin laskelma)</li>
   </ul><p class="small"><b>Turku ei ole kriisissä, mutta suunta on selvä: jokainen vuosi on alijäämäinen, ja velan kulut kasvavat nopeammin kuin tulot.</b></p>`;
+  const CMP=[['Turku','1 015','−9','+1,8 %','7,10'],['Helsinki','1 259','+146','..','5,30'],['Espoo','1 049','+111','+1,7 %','5,30'],['Vantaa','905','−78','+0,8 %','..'],['Tampere','872','−33','+1,3 %','7,60*'],['Oulu','785','−18','+0,6 %','..']];
+  $('cmpTable').innerHTML='<thead><tr><th>Kaupunki</th><th class="r">Investoinnit<br>€/as 2025</th><th class="r">Tulos<br>milj. € 2025</th><th class="r">Väestö<br>2025</th><th class="r">Tulovero<br>2027</th></tr></thead><tbody>'+CMP.map((r,i)=>`<tr${i?'':' style="font-weight:600"'}><td>${r[0]}</td>${r.slice(1).map(v=>`<td class="r">${v}</td>`).join('')}</tr>`).join('')+'<tr><td>Kuntien keskiarvo</td><td class="r">..</td><td class="r">..</td><td class="r">..</td><td class="r">7,59</td></tr></tbody>';
+  $('popBox').innerHTML=`<div class="rel"><span class="cap" style="color:var(--ink)"><b>Turun väestöennuste 2045</b></span>${[['Hidastuva kasvu',240000],['Perusura',263000],['Kasvu-ura',292600]].map(r=>`<div style="display:flex;gap:8px;align-items:center"><span class="small" style="flex:0 0 8.5em">${r[0]}</span><div class="track" style="flex:1;height:12px"><div class="fill" style="width:${r[1]/300000*100}%;background:var(--accent)"></div></div><span class="num small" style="flex:0 0 4.6em;text-align:right">${nf(r[1],0)}</span></div>`).join('')}</div><ul class="plain"><li>Vuoden 2025 lopussa Turussa asui 209 809 ihmistä, 3 736 enemmän kuin vuotta aiemmin (+1,8 %).</li><li>Perusuralla väestö kasvaa keskimäärin noin 2 700 hengellä vuodessa. Työikäisten (30–64-vuotiaat) määrä kasvaa 46 % ja 85 vuotta täyttäneiden 89 %. Kasvu perustuu pääosin muihin kuin suomen- tai ruotsinkielisiin.</li><li>Kasvu tuo verotuloja viiveellä, mutta päiväkoti- ja koulupaikat tarvitaan heti. Pormestarin mukaan tämä on yksi syy alijäämiin.</li></ul><p class="small muted">Lähteet: Turun kaupunki, ajankohtaiskatsaus 9.6.2026 (väestöennuste 2024–2045); Espoon tilinpäätös 2025 (Tilastokeskuksen ennakkotiedot); talousarviopuhe 16.11.2026; Muutoksen tuulet 2/2026 (kieliryhmät).</p>`;
   $('srcList').innerHTML = SOURCES.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>. ${s[2]}</li>`).join('');
 })();
 stack($('expStack'),$('expLegend'),EXP); stack($('revStack'),$('revLegend'),REV);

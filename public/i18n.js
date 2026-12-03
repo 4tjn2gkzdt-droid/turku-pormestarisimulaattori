@@ -1,6 +1,12 @@
 /* Käyttöliittymän käännökset (erä 1). Avain on suomenkielinen teksti, arvo [sv, en].
    Sisältökäännökset (kortit, aiheet, apurit) ovat tiedostossa i18n-content.js ja täydentyvät erässä 2. */
 const L_UI = {
+ 'Kulttuuri, liikunta ja tapahtumat':['Kultur, idrott och evenemang','Culture, sport and events'],'Föli, kadut ja pysäköinti':['Föli, gator och parkering','Föli buses, streets and parking'],'Konserni ja omaisuus':['Koncernen och egendom','Group companies and property'],'Verot':['Skatter','Taxes'],
+ 'Turku ja muut suuret kaupungit':['Åbo och de andra stora städerna','Turku and the other big cities'],'Kasvu jatkuu: väestö 2045':['Tillväxten fortsätter: befolkningen 2045','Growth continues: population in 2045'],'Vuosikello: milloin päätetään':['Årshjulet: när besluten fattas','The annual cycle: when decisions are made'],
+ 'Kaupunki':['Stad','City'],'Investoinnit':['Investeringar','Investment'],'Tulos':['Resultat','Result'],'Väestö':['Befolkning','Population'],'Tulovero':['Inkomstskatt','Income tax'],'€/as 2025':['€/inv. 2025','€/resident 2025'],'milj. € 2025':['mn € 2025','€m 2025'],'Investoinnit 2025, €/as':['Investeringar 2025, €/inv.','Investment 2025, €/resident'],'Tulos 2025, milj. €':['Resultat 2025, mn €','Result 2025, €m'],'Väestön kasvu 2025':['Befolkningstillväxt 2025','Population growth 2025'],'Tulovero 2027':['Inkomstskatt 2027','Income tax 2027'],'Kuntien keskiarvo':['Kommunernas medeltal','Municipal average'],
+ 'Turun väestöennuste 2045':['Åbos befolkningsprognos 2045','Turku population forecast 2045'],'Hidastuva kasvu':['Långsammare tillväxt','Slower growth'],'Perusura':['Basbana','Baseline'],'Kasvu-ura':['Tillväxtbana','High growth'],
+ 'Mitä valtuustossa sanottiin marraskuussa 2026':['Vad som sades i fullmäktige i november 2026','What was said in the council in November 2026'],
+ 'Turun aiempi keino':['Åbos tidigare åtgärd','Earlier Turku measure'],
  'Tavoite 2030':['Mål 2030','Target 2030'],
  'Ylijäämäpuskuri 2030':['Överskottsbuffert 2030','Surplus buffer 2030'],
  'Velka 2030':['Skuld 2030','Debt 2030'],
@@ -83,6 +89,7 @@ const L_RULES = [
  [/^tiedot (.+)$/, 'uppgifter $1', 'data as of $1'],
  [/^✓ (.+)$/, '✓ {1}', '✓ {1}'],
  [/^suunnitelmassa (.+)$/, 'i planen $1', 'in the plan $1'],
+ [/^Turun keino (\d{4})$/, 'Åbos åtgärd $1', 'Turku measure $1'],
  [/^(\d+): (.+)$/, '$1: $2', '$1: $2']
 ];
 let LANG = 'fi';
